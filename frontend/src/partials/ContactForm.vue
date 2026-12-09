@@ -30,7 +30,12 @@
       </div>
 
       <!-- 📬 Kontakt forma -->
-      <form @submit.prevent="submitForm" class="max-w-xl mx-auto space-y-4 relative pt-16 pb-8 md:pt-4 md:pb-16 z-10" novalidate>
+      <div v-if="selectedProduct" class="mx-auto max-w-xl pt-6 text-slate-300" role="status">
+        <h2 class="h3 mb-3 text-slate-100">{{ $t('products.formTitle') }}</h2>
+        <p>{{ $t('products.selected') }}: <strong>{{ selectedProduct.name }}</strong></p>
+        <p class="mt-3">{{ $t('products.note') }}</p>
+      </div>
+      <form @submit.prevent="submitForm" class="max-w-xl mx-auto space-y-4 relative pt-16 pb-8 md:pt-4 md:pb-16 z-10">
         <div>
           <label for="name" class="block text-sm text-slate-300 font-medium mb-1">{{ $t('contact.form.name') }}</label>
           <input id="name" v-model.trim="form.name" class="form-input w-full" type="text" required />
@@ -43,7 +48,8 @@
 
         <div>
           <label for="message" class="block text-sm text-slate-300 font-medium mb-1">{{ $t('contact.form.message') }}</label>
-          <textarea id="message" v-model.trim="form.message" class="form-textarea w-full h-32" required></textarea>
+          <p v-if="selectedProduct" id="pilot-prompt" class="mb-2 text-sm text-slate-400">{{ $t('products.prompt') }}</p>
+          <textarea :aria-describedby="selectedProduct ? 'pilot-prompt' : undefined" minlength="5" maxlength="5000" id="message" v-model.trim="form.message" class="form-textarea w-full h-32" required></textarea>
         </div>
 
         <div class="flex items-center">
@@ -51,8 +57,8 @@
           <label for="newsletter" class="ml-2 text-slate-400 text-sm">{{ $t('contact.form.newsletter') }}</label>
         </div>
 
-        <div v-if="success" class="text-green-500 text-sm">{{ success }}</div>
-        <div v-if="error" class="text-red-500 text-sm">{{ error }}</div>
+        <div v-if="success" role="status" class="text-green-500 text-sm">{{ success }}</div>
+        <div v-if="error" role="alert" class="text-red-500 text-sm">{{ error }}</div>
 
         <div class="text-center mt-6">
           <button
@@ -61,7 +67,7 @@
             :disabled="loading"
             :aria-busy="loading ? 'true' : 'false'"
           >
-            {{ loading ? ($t('contact.form.sending') || 'Slanje…') : $t('contact.form.submit') }}
+            {{ loading ? ($t('contact.form.sending') || 'Slanje…') : $t(selectedProduct ? 'products.pilot' : 'contact.form.submit') }}
           </button>
         </div>
       </form>
@@ -72,6 +78,7 @@
 <script>
 import Particles from './Particles.vue'
 import api from '@/api/http'
+import { findProduct } from '../data/products'
 
 export default {
   name: 'ContactForm',
@@ -83,6 +90,12 @@ export default {
       error: '',
       loading: false,
     }
+  },
+  computed: {
+    selectedProduct() { return findProduct(this.$route.query.product) },
+  },
+  watch: {
+    '$route.query.product'() { this.success = ''; this.error = '' },
   },
   methods: {
     async submitForm() {
@@ -102,8 +115,9 @@ export default {
           email: this.form.email.trim(),
           message: this.form.message.trim(),
           newsletter: !!this.form.newsletter,
+          ...(this.selectedProduct ? { product: this.selectedProduct.id } : {}),
         })
-        this.success = this.$t?.('contact.success') || 'Poruka uspešno poslata!'
+        this.success = this.$t(this.selectedProduct ? 'products.success' : 'contact.success')
         this.form = { name: '', email: '', message: '', newsletter: false }
       } catch (err) {
         console.error('❌ Kontakt greška:', err?.response?.data || err)

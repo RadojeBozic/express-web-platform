@@ -1,4 +1,37 @@
 {
+  "products": {
+    "nav": "Produkte",
+    "title": "Express Web Produkte",
+    "intro": "Digitale Werkzeuge für den Arbeitsalltag landwirtschaftlicher Betriebe und Bauteams.",
+    "pilot": "Interesse am Pilotprojekt anmelden",
+    "site": "Zur Produktwebsite",
+    "note": "Wir suchen einige Pilotkunden, die die Produkte im Arbeitsalltag erproben und Rückmeldungen geben möchten. Mit dem Formular bekunden Sie Ihr Interesse; die nächsten Schritte besprechen wir persönlich mit Ihnen.",
+    "homeTitle": "Entdecken Sie unsere Produkte",
+    "homeText": "Agro BiM Digital für landwirtschaftliche Betriebe und GBS Platform für Bauunternehmen und Teams.",
+    "explore": "Produkte ansehen",
+    "selected": "Ausgewähltes Produkt",
+    "formTitle": "Interesse am Pilotprojekt",
+    "prompt": "Beschreiben Sie Ihre Tätigkeit und was Sie ausprobieren möchten.",
+    "success": "Vielen Dank für Ihr Interesse am Pilotprojekt. Wir melden uns bei Ihnen, um die nächsten Schritte zu besprechen.",
+    "agrobim": {
+      "audience": "Für landwirtschaftliche Betriebe",
+      "description": "Organisieren Sie Betriebspläne und Aufzeichnungen und behalten Sie wichtige Informationen für Ihre Produktion im Blick.",
+      "features": [
+        "Moj Agro plan — saisonale Tätigkeiten, Termine und Notizen.",
+        "Produktionsaufzeichnungen — Tätigkeiten, Kosten und Erträge.",
+        "Überblick über Agrarförderungen, Märkte und Angebote aus der Cenoteka."
+      ]
+    },
+    "gbs": {
+      "audience": "Für Bauunternehmen und Teams",
+      "description": "Verbinden Sie tägliche Einträge mit dem Überblick über Bauleistungen und Materialbedarf.",
+      "features": [
+        "Tägliche Einträge zur Arbeit auf der Baustelle.",
+        "Aufmaßbuch und Übersicht der ausgeführten Mengen.",
+        "Materialanforderungen bearbeiten."
+      ]
+    }
+  },
 "welcome": "Willkommen",
 "tagline": "Der Himmel ist die Grenze. Willkommen in der Welt positiver Veränderungen.",
 "cta": {

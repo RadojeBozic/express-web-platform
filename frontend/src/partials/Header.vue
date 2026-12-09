@@ -1,6 +1,6 @@
 <template>
   <header class="absolute inset-x-0 top-0 z-30 w-full">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
       <div
         class="flex h-16 items-center justify-between gap-4 md:h-20"
       >
@@ -27,17 +27,17 @@
         <!-- ================================================= -->
 
         <nav
-          class="hidden grow justify-center md:flex"
+          class="hidden grow justify-center xl:flex"
           :aria-label="$t('header.navigationAria')"
         >
-          <ul class="flex items-center gap-1 lg:gap-2">
+          <ul class="flex items-center gap-1">
             <li
               v-for="link in navLinks"
               :key="link.to"
             >
               <router-link
                 :to="link.to"
-                class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white"
+                class="whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white"
                 active-class="bg-white/5 text-white"
                 :exact-active-class="
                   link.to === '/'
@@ -223,7 +223,7 @@
 
           <button
             type="button"
-            class="inline-flex h-10 w-10 items-center justify-center rounded-lg text-slate-300 transition hover:bg-white/5 hover:text-white md:hidden"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-lg text-slate-300 transition hover:bg-white/5 hover:text-white xl:hidden"
             :aria-expanded="mobileNavOpen"
             aria-controls="mobile-navigation"
             :aria-label="
@@ -231,7 +231,7 @@
                 ? $t('header.closeMenuAria')
                 : $t('header.openMenuAria')
             "
-            @click="toggleMobile"
+            @click.stop="toggleMobile"
           >
             <!-- Close ikonica -->
 
@@ -279,7 +279,7 @@
       <nav
         v-if="mobileNavOpen"
         id="mobile-navigation"
-        class="mt-2 overflow-hidden rounded-xl border border-slate-700 bg-slate-950/95 px-4 py-4 shadow-2xl backdrop-blur md:hidden"
+        class="mt-2 overflow-hidden rounded-xl border border-slate-700 bg-slate-950/95 px-4 py-4 shadow-2xl backdrop-blur xl:hidden"
         :aria-label="$t('header.mobileNavigationAria')"
       >
         <ul class="space-y-1">
@@ -430,6 +430,9 @@
 
 <script>
 import { api, web } from '@/api/http'
+import flagSr from '../images/flag-rs.png'
+import flagEn from '../images/flag-uk.png'
+import flagDe from '../images/flag-de.png'
 import { useCart } from '@/utils/CartService'
 import { clearAuth as clearAuthLocal } from '@/utils/auth'
 import { resetAuthCache } from '@/router' // statički import, bez TLA
@@ -449,6 +452,7 @@ export default {
       navLinks: [
         { to: '/', label: 'header.menu.home' },
         { to: '/services', label: 'header.menu.services' },
+        { to: '/products', label: 'products.nav' },
         { to: '/projects', label: 'header.menu.projects' },
         { to: '/blog', label: 'header.menu.blog' },
         { to: '/about', label: 'header.menu.about' },
@@ -461,11 +465,11 @@ export default {
     currentFlag() {
   const locale = this.$i18n?.locale || 'sr'
   const map = {
-    sr: '../images/flag-rs.png',
-    en: '../images/flag-uk.png',
-    de: '../images/flag-de.png',
+    sr: flagSr,
+    en: flagEn,
+    de: flagDe,
   }
-  return new URL(map[locale] || map.sr, import.meta.url).href
+  return map[locale] || map.sr
   },
   currentLabel() {
     const locale = this.$i18n?.locale || 'sr'

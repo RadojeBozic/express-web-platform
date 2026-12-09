@@ -56,6 +56,8 @@ class ContactController extends Controller
 
                 'newsletter' => ['nullable', 'boolean'],
 
+                'product'    => ['nullable', 'string', 'in:agrobim,gbs'],
+
             ]);
 
 
@@ -73,6 +75,12 @@ class ContactController extends Controller
 
 
             $data = $v->validated();
+
+            $products = ['agrobim' => 'Agro BiM Digital', 'gbs' => 'GBS Platform'];
+            if (!empty($data['product'])) {
+                $product = $products[$data['product']];
+                $data['message'] = "[Pilot: {$product} ({$data['product']})]\n\n".$data['message'];
+            }
 
 
             // 1) SNIMI U BAZU

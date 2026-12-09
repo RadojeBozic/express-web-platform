@@ -1,4 +1,37 @@
 {
+  "products": {
+    "nav": "Proizvodi",
+    "title": "Express Web proizvodi",
+    "intro": "Digitalni alati za svakodnevni rad gazdinstava i građevinskih timova.",
+    "pilot": "Prijavite se za pilot",
+    "site": "Posetite sajt proizvoda",
+    "note": "Tražimo nekoliko pilot klijenata koji bi isprobali proizvode u svom radu i podelili povratne informacije. Prijava izražava interesovanje; o narednim koracima dogovaramo se lično.",
+    "homeTitle": "Upoznajte naše proizvode",
+    "homeText": "Agro BiM Digital za poljoprivredna gazdinstva i GBS Platform za građevinske firme i timove.",
+    "explore": "Pogledajte proizvode",
+    "selected": "Izabrani proizvod",
+    "formTitle": "Prijava interesovanja za pilot",
+    "prompt": "Napišite čime se bavite i šta biste želeli da isprobate.",
+    "success": "Hvala na interesovanju za pilot. Javićemo vam se radi dogovora o narednim koracima.",
+    "agrobim": {
+      "audience": "Za poljoprivredna gazdinstva",
+      "description": "Organizujte planove i evidencije gazdinstva i lakše pratite informacije važne za proizvodnju.",
+      "features": [
+        "Moj Agro plan — aktivnosti, rokovi i beleške po sezoni.",
+        "Evidencija proizvodnje — aktivnosti, troškovi i prinosi.",
+        "Pregled podsticaja, tržišta i ponuda iz Cenoteke."
+      ]
+    },
+    "gbs": {
+      "audience": "Za građevinske firme i timove",
+      "description": "Povežite dnevne unose sa pregledom radova i potrebama za materijalom.",
+      "features": [
+        "Dnevni unosi za praćenje rada na gradilištu.",
+        "Građevinska knjiga i pregled izvedenih količina.",
+        "Rad sa zahtevima za materijal."
+      ]
+    }
+  },
   "welcome": "Dobrodošli",
   "tagline": "Samo nebo je granica. Dobrodošli u svet pozitivnih promena.",
   "cta": {

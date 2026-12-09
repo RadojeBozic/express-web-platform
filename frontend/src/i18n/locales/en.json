@@ -1,4 +1,37 @@
 {
+  "products": {
+    "nav": "Products",
+    "title": "Express Web products",
+    "intro": "Digital tools for the daily work of farms and construction teams.",
+    "pilot": "Apply for the pilot",
+    "site": "Visit the product website",
+    "note": "We are looking for a few pilot clients to try the products in their daily work and share feedback. This form registers your interest; we will discuss the next steps with you personally.",
+    "homeTitle": "Discover our products",
+    "homeText": "Agro BiM Digital for farms and GBS Platform for construction companies and teams.",
+    "explore": "Explore products",
+    "selected": "Selected product",
+    "formTitle": "Register your interest in the pilot",
+    "prompt": "Tell us what you do and what you would like to try.",
+    "success": "Thank you for your interest in the pilot. We will contact you to discuss the next steps.",
+    "agrobim": {
+      "audience": "For farms",
+      "description": "Organise farm plans and records and keep track of information relevant to your production.",
+      "features": [
+        "Moj Agro plan — seasonal activities, deadlines and notes.",
+        "Production records — activities, costs and yields.",
+        "Overview of agricultural incentives, markets and Cenoteka offers."
+      ]
+    },
+    "gbs": {
+      "audience": "For construction companies and teams",
+      "description": "Connect daily entries with an overview of work and material needs.",
+      "features": [
+        "Daily entries to track work on site.",
+        "Construction measurement book and completed quantities.",
+        "Manage material requests."
+      ]
+    }
+  },
   "welcome": "Welcome",
   "tagline": "The sky is the limit. Welcome to the world of positive change.",
   "cta": {

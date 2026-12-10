@@ -1,4 +1,16 @@
 {
+  "newsletter": {
+    "title": "New posts in your inbox",
+    "description": "Sign up for notifications about new Express Web blog posts. We only need your email address.",
+    "email": "Email address",
+    "submit": "Subscribe",
+    "sending": "Sending…",
+    "note": "Confirm your subscription by email. You can unsubscribe using the link in the email.",
+    "received": "Your request has been received. If confirmation is needed, we will email you. Check your inbox and spam folder. Wait at least 5 minutes before trying again.",
+    "limited": "Too many attempts. Please wait a little and try again.",
+    "invalid": "Enter a valid email address.",
+    "error": "Subscription is currently unavailable. Please try again later."
+  },
   "products": {
     "nav": "Products",
     "title": "Express Web products",

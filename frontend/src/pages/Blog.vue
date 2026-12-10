@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 
 import Header from '@/partials/Header.vue'
 import Footer from '@/partials/Footer.vue'
+import NewsletterSignup from '@/partials/NewsletterSignup.vue'
 import BlogCard from '@/blog/components/BlogCard.vue'
 
 import {
@@ -168,6 +169,7 @@ const getCategoryDescription = (category) =>
           </button>
         </div>
       </section>
+      <NewsletterSignup />
     </main>
 
     <Footer />

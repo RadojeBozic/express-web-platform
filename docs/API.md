@@ -340,3 +340,12 @@ Planned
 - Zero-downtime deployment
 - Automatic rollback
 - Deployment notifications
+
+
+## EW-003 — newsletter
+
+- POST /api/newsletter/subscribe: JSON email, locale (sr/en/de). Email is trimmed/lowercased; source is always blog. Returns 202 with {"message":"newsletter.request_received"} for all valid email states, including delivery failures. Invalid input: 422; IP limit (5/min): 429. Pending confirmation can be resent once per 300 seconds per address, enforced under a row lock.
+- GET /api/newsletter/confirm/{subscriber}: signed 24-hour URL displays a confirmation button without mutation. POST to the same signed URL confirms pending consent. Repeated confirmation is idempotent; an opted-out consent cannot be reactivated.
+- GET /api/newsletter/unsubscribe/{subscriber}: signed URL displays an opt-out button without mutation. POST to the same URL opts out; repeated opt-out gives a clear result. Opt-out links do not expire during a consent cycle. A new subscription after opt-out rotates the cycle and requires fresh confirmation, invalidating all previous links.
+- These public capability endpoints intentionally bypass Sanctum stateful middleware; they do not authenticate an account. Every management action validates the complete signed path/query and consent cycle. Do not append tracking parameters or rewrite link query strings.
+- HTML management pages and mail are localized. Management pages omit email addresses, third-party resources and referrer information, and use no-store/noindex. Contact/pilot message newsletter flags do not enroll subscribers.

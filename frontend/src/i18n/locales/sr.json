@@ -1,4 +1,16 @@
 {
+  "newsletter": {
+    "title": "Novi tekstovi u vašem sandučetu",
+    "description": "Prijavite se za obaveštenja o novim tekstovima na Express Web blogu. Potrebna nam je samo vaša mejl adresa.",
+    "email": "Mejl adresa",
+    "submit": "Prijavite se",
+    "sending": "Slanje…",
+    "note": "Prijavu potvrđujete mejlom. Možete se odjaviti putem linka u mejlu.",
+    "received": "Zahtev je primljen. Ako je potrebna potvrda, poslaćemo vam mejl. Proverite sanduče i neželjenu poštu. Za novi pokušaj sačekajte najmanje 5 minuta.",
+    "limited": "Previše pokušaja. Sačekajte malo pa pokušajte ponovo.",
+    "invalid": "Unesite ispravnu mejl adresu.",
+    "error": "Prijava trenutno nije dostupna. Pokušajte ponovo kasnije."
+  },
   "products": {
     "nav": "Proizvodi",
     "title": "Express Web proizvodi",

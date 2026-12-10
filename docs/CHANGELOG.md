@@ -6,6 +6,10 @@ The format is based on the principles of **Keep a Changelog** and follows **Sema
 
 ---
 
+# [Unreleased]
+
+- EW-003: independent blog newsletter signup, localized email confirmation and explicit unsubscribe; separate subscriber ledger, resend limits and lifecycle-safe signed links. See docs/tasks/EW-003.md for verification and release steps.
+
 # [2.0.0] - 2026-07-26
 
 ## Platform Baseline

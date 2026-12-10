@@ -57,6 +57,18 @@ Route::post('/login',    [AuthController::class, 'login']);
 Route::get('/test', fn () => response()->json(['status' => 'Laravel radi!']));
 
 
+// Anonymous newsletter endpoints use signed capabilities, not account/session authentication.
+// This also lets the HTML confirmation forms work without a Sanctum CSRF bootstrap.
+Route::prefix('newsletter')->withoutMiddleware([\Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful::class])->group(function () {
+    Route::post('/subscribe', [\App\Http\Controllers\NewsletterController::class, 'subscribe'])
+        ->middleware('throttle:newsletter-signup');
+    Route::match(['get', 'post'], '/confirm/{subscriber}', [\App\Http\Controllers\NewsletterController::class, 'manage'])
+        ->whereNumber('subscriber')->name('newsletter.confirm');
+    Route::match(['get', 'post'], '/unsubscribe/{subscriber}', [\App\Http\Controllers\NewsletterController::class, 'manage'])
+        ->whereNumber('subscriber')->name('newsletter.unsubscribe');
+});
+
+
 // Kontakt forma
 
 

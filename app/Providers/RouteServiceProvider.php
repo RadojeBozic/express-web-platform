@@ -39,6 +39,10 @@ class RouteServiceProvider extends ServiceProvider
         });
 
 
+        RateLimiter::for('newsletter-signup', function (Request $request) {
+            return Limit::perMinute(5)->by('newsletter:'.$request->ip());
+        });
+
         // Naš AI limiter (10/min po user-u ili IP-u) — BEZ decayMinutes!
 
         RateLimiter::for('ai-lite', function (Request $request) {

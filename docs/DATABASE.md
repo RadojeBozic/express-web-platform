@@ -607,3 +607,11 @@ Evaluate whether these belong in the user entity.
 Status
 
 Open
+
+## EW-003 — newsletter_subscribers
+
+Created by 2026_12_10_000001_create_newsletter_subscribers_table.php. Independent of users/messages/contact_messages; no existing message preference is imported.
+
+email (normalized lowercase, unique), status (pending/subscribed/unsubscribed), locale (sr/en/de), source (blog), cycle (random UUID per consent lifecycle), subscribed_at (latest signup request), confirmation_sent_at (latest reserved delivery attempt), confirmed_at, unsubscribed_at, created_at, updated_at.
+
+Unique email plus insertOrIgnore and lockForUpdate inside a retryable transaction prevent duplicates and competing resend reservations. Every transition locks the same row. Re-subscription resets confirmed_at and rotates cycle; previous unsubscribed_at is retained while awaiting new confirmation and cleared on confirmation. These fields describe the current consent lifecycle, not a full event history. Never use pending rows as newsletter recipients.

@@ -1,4 +1,16 @@
 {
+  "newsletter": {
+    "title": "Neue Beiträge in Ihrem Postfach",
+    "description": "Melden Sie sich für Benachrichtigungen über neue Beiträge im Express Web Blog an. Wir benötigen nur Ihre E-Mail-Adresse.",
+    "email": "E-Mail-Adresse",
+    "submit": "Anmelden",
+    "sending": "Wird gesendet…",
+    "note": "Bestätigen Sie Ihre Anmeldung per E-Mail. Über den Link in der E-Mail können Sie sich abmelden.",
+    "received": "Ihre Anfrage wurde empfangen. Falls eine Bestätigung erforderlich ist, senden wir Ihnen eine E-Mail. Prüfen Sie auch den Spamordner. Warten Sie vor einem erneuten Versuch mindestens 5 Minuten.",
+    "limited": "Zu viele Versuche. Bitte warten Sie einen Moment und versuchen Sie es erneut.",
+    "invalid": "Geben Sie eine gültige E-Mail-Adresse ein.",
+    "error": "Die Anmeldung ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut."
+  },
   "products": {
     "nav": "Produkte",
     "title": "Express Web Produkte",

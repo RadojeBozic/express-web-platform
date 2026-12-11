@@ -9,6 +9,7 @@
 
       <Hero />
       <PricingDetailed />
+      <SoftwarePackages />
       <Features />
       <!-- <Customers /> -->
       <Faqs />
@@ -31,6 +32,7 @@ import Faqs from '../partials/Faqs.vue'
 import Cta from '../partials/Cta.vue'
 import Footer from '../partials/Footer.vue'
 import PricingDetailed from '../partials/PricingDetailed.vue'
+import SoftwarePackages from '../partials/SoftwarePackages.vue'
 
 export default {
   name: 'Pricing',
@@ -38,6 +40,7 @@ export default {
     Header,
     Hero,
     PricingDetailed,
+    SoftwarePackages,
     Features,
     Customers,
     Faqs,

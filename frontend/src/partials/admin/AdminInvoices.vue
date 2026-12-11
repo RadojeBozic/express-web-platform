@@ -19,9 +19,10 @@
           <td class="px-4 py-2">{{ invoice.id }}</td>
           <td class="px-4 py-2">{{ invoice.name }}</td>
           <td class="px-4 py-2">{{ invoice.email }}</td>
-          <td class="px-4 py-2">{{ invoice.currency }}</td>
-          <td class="px-4 py-2">{{ formatPrice((invoice.total_cents ?? invoice.amount), invoice.currency) }}</td>
+          <td class="px-4 py-2">{{ invoice.currency }}<p v-if="invoice.software_snapshot">{{ invoice.software_snapshot.name }} · {{ $t('software.period.' + invoice.software_snapshot.period) }}</p></td>
+          <td class="px-4 py-2">{{ formatPrice((invoice.total_cents ?? invoice.amount), invoice.currency, !!invoice.software_snapshot) }}</td>
           <td class="px-4 py-2">
+            <p v-if="invoice.software_snapshot">{{ $t('software.created') }}</p>
             <select v-model="invoice.status" class="bg-slate-700 text-white rounded px-2 py-1 text-sm">
               <option value="pending">⏳ Na čekanju</option>
               <option value="approved">✅ Odobreno</option>
@@ -85,8 +86,8 @@ async function deleteInvoice(id) {
   }
 }
 
-function formatPrice(value, currency) {
-  const val = currency?.toLowerCase() === 'rsd' ? value * 117.5 : value
+function formatPrice(value, currency, nativeCurrency = false) {
+  const val = !nativeCurrency && currency?.toLowerCase() === 'rsd' ? value * 117.5 : value
   return new Intl.NumberFormat('sr-RS', {
     style: 'currency',
     currency: currency?.toLowerCase() === 'rsd' ? 'RSD' : 'EUR'

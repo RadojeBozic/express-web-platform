@@ -235,6 +235,9 @@ Route::post('/send-presentation/{slug}',   [FreeSiteRequestController::class, 's
 
 // Kreiranje fakture (javno)
 
+Route::get('/software-packages', [\App\Http\Controllers\Api\SoftwarePackageController::class, 'index']);
+Route::post('/software-invoice-request', [\App\Http\Controllers\Api\SoftwarePackageController::class, 'store'])->middleware('throttle:10,1');
+
 Route::post('/invoice-request',            [InvoiceRequestController::class, 'store']);
 
 Route::get('/invoice-request/{id}/pdf',    [InvoiceRequestController::class, 'download']);

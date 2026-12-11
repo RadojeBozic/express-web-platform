@@ -1,4 +1,30 @@
 {
+  "software": {
+  "title": "Software packages",
+  "payment": "Bank transfer for one selected period. No automatic charging, renewal or final invoice issuance. The service start date is agreed on activation.",
+  "ekompletNote": "All plans include six products and a 30-day trial after access approval. Start: 1, Poslovni: 3, Profesionalni: 5 additional seats plus one owner outside the limit. Internal records are available; SEF and fiscalization are not connected.",
+  "gbsNote": "Available GBS Construction features and unlimited members. Trial: 30 days, up to 10 active sites. Annual plans cover 12 months for the fixed amount shown.",
+  "source": "Official price list",
+  "custom": "Custom quote",
+  "period": {
+    "quote": "Period by quotation",
+    "month": "Monthly (1 month)",
+    "year": "Annually (12 months)"
+  },
+  "unit": {
+    "business": "per business entity",
+    "company": "per company"
+  },
+  "capacity": "Active construction sites: {count}",
+  "betaNote": "Official site: announced Beta, not yet active. A Beta offer is approved here for one monthly period, without automatic renewal.",
+  "tax": "Issuer is not VAT registered. VAT is not charged.",
+  "request": "Request proforma",
+  "inquiry": "Send inquiry",
+  "close": "Close",
+  "error": "Request failed. Please try again.",
+  "retry": "Retry",
+  "created": "Request received. Proforma created. Final invoice has not been issued."
+},
   "newsletter": {
     "title": "New posts in your inbox",
     "description": "Sign up for notifications about new Express Web blog posts. We only need your email address.",

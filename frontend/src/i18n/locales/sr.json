@@ -1,4 +1,30 @@
 {
+  "software": {
+  "title": "Softverski paketi",
+  "payment": "Uplata na poslovni račun za jedan izabrani period. Nema automatske naplate, obnavljanja ni izdavanja konačne fakture. Datum početka korišćenja dogovara se pri aktivaciji.",
+  "ekompletNote": "Svi paketi obuhvataju šest proizvoda i 30 dana besplatne probe po odobrenju pristupa. Start: 1, Poslovni: 3, Profesionalni: 5 dodatnih mesta, uz jednog vlasnika van limita. Dostupne su interne evidencije; SEF i fiskalizacija nisu povezani.",
+  "gbsNote": "Dostupne funkcije GBS Construction-a i neograničen broj članova. Proba: 30 dana, do 10 aktivnih gradilišta. Godišnji paket pokriva 12 meseci po navedenom fiksnom iznosu.",
+  "source": "Zvanični cenovnik",
+  "custom": "Po dogovoru",
+  "period": {
+    "quote": "Period po ponudi",
+    "month": "Mesečno (1 mesec)",
+    "year": "Godišnje (12 meseci)"
+  },
+  "unit": {
+    "business": "po poslovnom subjektu",
+    "company": "po kompaniji"
+  },
+  "capacity": "Broj aktivnih gradilišta: {count}",
+  "betaNote": "Javni cenovnik: najavljena Beta, još nije aktivna. Ovde je poslovno odobrena Beta ponuda za jedan mesečni period, bez automatskog produženja.",
+  "tax": "Izdavalac nije u sistemu PDV-a. PDV nije obračunat.",
+  "request": "Zatraži predračun",
+  "inquiry": "Pošalji upit",
+  "close": "Zatvori",
+  "error": "Zahtev nije uspeo. Pokušajte ponovo.",
+  "retry": "Pokušaj ponovo",
+  "created": "Zahtev je primljen. Predračun je izrađen. Konačna faktura nije izdata."
+},
   "newsletter": {
     "title": "Novi tekstovi u vašem sandučetu",
     "description": "Prijavite se za obaveštenja o novim tekstovima na Express Web blogu. Potrebna nam je samo vaša mejl adresa.",

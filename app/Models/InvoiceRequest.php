@@ -14,16 +14,18 @@ class InvoiceRequest extends Model
     protected $fillable = [
         'name',
         'email',
-        'currency',     // 'eur' ili 'rsd' (display valuta)
+        'currency',     // Legacy: display currency; software: actual document currency
         'amount',       // fallback (istorijski); u centima EUR ako se koristi
         'status',       // pending|approved|paid|cancelled
         'description',
+        'software_snapshot',
         'items',        // JSON: [{ name, quantity, unit_price_cents }]
-        'total_cents',  // UKUPNO u EUR centima (canonical)
+        'total_cents',  // Legacy: EUR cents; software: native minor units (see snapshot)
     ];
 
     protected $casts = [
         'items'       => 'array',
+        'software_snapshot' => 'array',
         'total_cents' => 'integer',
     ];
 
@@ -31,6 +33,20 @@ class InvoiceRequest extends Model
     protected static function booted(): void
     {
         static::saving(function (self $invoice) {
+            // Software amounts are native currency minor units, never EUR equivalents.
+            if ($invoice->exists && $invoice->getRawOriginal('software_snapshot')) {
+                foreach (['software_snapshot', 'currency', 'amount', 'total_cents', 'items'] as $field) {
+                    if ($invoice->isDirty($field)) {
+                        throw new \LogicException('Issued software proforma pricing is immutable.');
+                    }
+                }
+            }
+            if ($invoice->software_snapshot) {
+                $invoice->currency = strtolower($invoice->software_snapshot['currency']);
+                $invoice->total_cents = $invoice->software_snapshot['amount_minor'];
+                $invoice->amount = $invoice->total_cents;
+                return;
+            }
             // 1) Normalizuj valutu
             if ($invoice->currency) {
                 $invoice->currency = strtolower(trim($invoice->currency));
@@ -68,6 +84,9 @@ class InvoiceRequest extends Model
     # -- Pomoćni accessor: ukupno u EUR centima (canonical) --
     public function totalEurCents(): int
     {
+        if ($this->software_snapshot) {
+            throw new \LogicException('Software amounts are native currency, not EUR cents.');
+        }
         if (!empty($this->total_cents)) {
             return (int) $this->total_cents;
         }
@@ -119,7 +138,7 @@ class InvoiceRequest extends Model
         }
 
         // Render
-        $pdf = Pdf::loadView('pdf.invoice', ['invoice' => $this]);
+        $pdf = Pdf::loadView($this->software_snapshot ? 'pdf.software-invoice' : 'pdf.invoice', ['invoice' => $this]);
 
         // Snimi
         Storage::put($path, $pdf->output());

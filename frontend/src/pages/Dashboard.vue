@@ -52,8 +52,9 @@
       <ul>
         <li v-for="invoice in invoices" :key="invoice.id" class="border-b border-slate-700 pb-2 mb-2">
           {{ invoice.name }} – {{ invoice.currency.toUpperCase() }} – 
-          {{ formatPrice((invoice.total_cents ?? invoice.amount), invoice.currency) }} – 
+          {{ formatPrice((invoice.total_cents ?? invoice.amount), invoice.currency, !!invoice.software_snapshot) }} –
           Status: {{ invoice.status }}
+          <p v-if="invoice.software_snapshot">{{ invoice.software_snapshot.name }} · {{ $t('software.period.' + invoice.software_snapshot.period) }} · {{ $t('software.created') }}</p>
           <br />
           <a
             :href="`/api/invoice-request/${invoice.id}/pdf`"
@@ -162,8 +163,8 @@ export default {
       }
     },
 
-    formatPrice(value, currency) {
-      const val = currency === 'rsd' ? value * 117.5 : value;
+    formatPrice(value, currency, nativeCurrency = false) {
+      const val = !nativeCurrency && currency === 'rsd' ? value * 117.5 : value;
       return new Intl.NumberFormat('sr-RS', {
         style: 'currency',
         currency: currency === 'rsd' ? 'RSD' : 'EUR',

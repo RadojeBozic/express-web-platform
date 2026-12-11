@@ -1,4 +1,30 @@
 {
+  "software": {
+  "title": "Softwarepakete",
+  "payment": "Überweisung auf das Geschäftskonto für einen gewählten Zeitraum. Keine automatische Abbuchung, Verlängerung oder Rechnungsstellung. Der Nutzungsbeginn wird bei Aktivierung vereinbart.",
+  "ekompletNote": "Alle Pakete enthalten sechs Produkte und 30 Tage Test nach Zugangsfreigabe. Start: 1, Poslovni: 3, Profesionalni: 5 zusätzliche Plätze plus ein Inhaber außerhalb des Limits. Interne Aufzeichnungen verfügbar; SEF und Fiskalisierung sind nicht angebunden.",
+  "gbsNote": "Verfügbare Funktionen von GBS Construction und unbegrenzte Mitglieder. Test: 30 Tage, bis zu 10 aktive Baustellen. Jahrespakete decken 12 Monate zum angezeigten Festpreis ab.",
+  "source": "Offizielle Preisliste",
+  "custom": "Individuelles Angebot",
+  "period": {
+    "quote": "Zeitraum gemäß Angebot",
+    "month": "Monatlich (1 Monat)",
+    "year": "Jährlich (12 Monate)"
+  },
+  "unit": {
+    "business": "pro Unternehmen",
+    "company": "pro Unternehmen"
+  },
+  "capacity": "Aktive Baustellen: {count}",
+  "betaNote": "Offizielle Preisliste: Beta angekündigt, noch nicht aktiv. Hier ist ein Beta-Angebot für einen Monatszeitraum genehmigt, ohne automatische Verlängerung.",
+  "tax": "Der Aussteller ist nicht umsatzsteuerpflichtig. Keine Umsatzsteuer berechnet.",
+  "request": "Proforma anfordern",
+  "inquiry": "Anfrage senden",
+  "close": "Schließen",
+  "error": "Anfrage fehlgeschlagen. Bitte erneut versuchen.",
+  "retry": "Erneut versuchen",
+  "created": "Anfrage eingegangen. Proforma erstellt. Endgültige Rechnung wurde nicht ausgestellt."
+},
   "newsletter": {
     "title": "Neue Beiträge in Ihrem Postfach",
     "description": "Melden Sie sich für Benachrichtigungen über neue Beiträge im Express Web Blog an. Wir benötigen nur Ihre E-Mail-Adresse.",

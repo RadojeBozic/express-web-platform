@@ -4968,6 +4968,44 @@
         "4": "Responsives Layout und SEO-Grundlage",
         "5": "Vorbereitet für mehrere Autoren und Inhaltsformate"
       }
+    },
+    "5": {
+      "title": "GBS Platform",
+      "category": "Plattform für Bauunternehmen und Teams",
+      "description": "Ein gemeinsamer Arbeitsbereich für Baustelle und Büro: von täglichen Aufzeichnungen bis zur Übersicht über ausgeführte Arbeiten und Materialbedarf.",
+      "image_alt": "Öffentliche Startseite der GBS Platform mit einer Vorstellung des Systems GBS Construction",
+      "features": {
+        "1": "Tägliche Einträge zu Arbeiten, Arbeitskräften und eingesetzten Maschinen",
+        "2": "Aufmaßbuch und Aufzeichnungen zu den Arbeiten auf der Baustelle",
+        "3": "Übersicht der ausgeführten Mengen und zugehörigen Messungen",
+        "4": "Materialanforderungen und Übersicht des Baustellenbedarfs"
+      }
+    },
+    "6": {
+      "title": "Agro BiM Digital",
+      "category": "Digitale Werkzeuge für landwirtschaftliche Betriebe",
+      "description": "Ein digitales Zentrum zur Organisation betrieblicher Tätigkeiten, zur Dokumentation der Produktion und für Informationen zum Arbeitsalltag.",
+      "image_alt": "Öffentliche Startseite von Agro BiM Digital mit Informationen und Werkzeugen für landwirtschaftliche Betriebe",
+      "features": {
+        "1": "Moj Agro plan: saisonale Tätigkeiten, Termine und Notizen",
+        "2": "Produktionsaufzeichnungen: Tätigkeiten, Kosten und Erträge",
+        "3": "Überblick über Agrarförderungen und veröffentlichte Förderprogramme",
+        "4": "Cenoteka: Angebote für landwirtschaftliche Produkte und Betriebsmittel"
+      }
+    },
+    "7": {
+      "title": "E-KOMPLET",
+      "category": "Geschäftsplattform für elektronische Dokumente",
+      "description": "Geschäftsanwendungen für Selbstständige und kleine Unternehmen mit e-Faktura als Ausgangspunkt. Verfügbare interne Aufzeichnungen werden klar von noch nicht angebundenen Integrationen getrennt.",
+      "image_alt": "Öffentliche E-KOMPLET-Startseite mit einer Übersicht der Geschäftsanwendungen und ihres aktuellen Status",
+      "features": {
+        "1": "e-Faktura: interne Entwürfe und Dokumentenaufzeichnungen; keine SEF-Anbindung",
+        "2": "e-Otpremnica und e-Magacin: interne Versand-, Empfangs- und Mengenaufzeichnungen; keine Anbindung an das staatliche System oder Bestandsbewertung",
+        "3": "e-Fiskalna kasa: interne Verkaufsaufzeichnungen ohne angebundene Fiskalisierung, Zahlungsterminals oder Lagerabbuchung",
+        "4": "e-Arhiva: PDF-, JPG- und PNG-Dateien, Suche und Verknüpfungen; keine E-Signaturen, automatischen Importe oder Regeln zur Langzeitaufbewahrung",
+        "5": "e-Karnet im Testzeitraum: Arbeitszeit, monatlicher CSV-Export und Dienstreiseaufträge",
+        "6": "Lohnberechnungen sind Entwürfe zur Prüfung durch die Buchhaltung; der Inhaber schaltet den Zugriff frei"
+      }
     }
   },
   "cta": {

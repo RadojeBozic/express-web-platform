@@ -4899,6 +4899,44 @@
         "4": "Responsive layout and SEO foundation",
         "5": "Prepared for multiple authors and content formats"
       }
+    },
+    "5": {
+      "title": "GBS Platform",
+      "category": "Platform for construction companies and teams",
+      "description": "A shared workspace connecting the site and the office, from daily records to an overview of completed work and material needs.",
+      "image_alt": "Public GBS Platform homepage presenting the GBS Construction system",
+      "features": {
+        "1": "Daily entries for work, workers and machinery used",
+        "2": "Construction measurement book and records of work on site",
+        "3": "Overview of completed quantities and related measurements",
+        "4": "Material requests and tracking of site requirements"
+      }
+    },
+    "6": {
+      "title": "Agro BiM Digital",
+      "category": "Digital tools for farms",
+      "description": "A digital centre for organising farm activities, keeping production records and reviewing information relevant to everyday work.",
+      "image_alt": "Public Agro BiM Digital homepage with farm information and digital tools",
+      "features": {
+        "1": "Moj Agro plan: seasonal activities, deadlines and notes",
+        "2": "Production records: activities, costs and yields",
+        "3": "Overview of agricultural incentives and published support programmes",
+        "4": "Cenoteka: offers for agricultural products and supplies"
+      }
+    },
+    "7": {
+      "title": "E-KOMPLET",
+      "category": "Business platform for electronic documents",
+      "description": "Business applications for entrepreneurs and small businesses, starting with e-Faktura. Available internal records are clearly distinguished from integrations that are not yet connected.",
+      "image_alt": "Public E-KOMPLET homepage showing business applications and their current status",
+      "features": {
+        "1": "e-Faktura: internal drafts and document records; no SEF connection",
+        "2": "e-Otpremnica and e-Magacin: internal dispatch, receipt and quantity records; no state-system connection or inventory valuation",
+        "3": "e-Fiskalna kasa: internal sales records, without connected fiscalisation, payment terminals or stock deduction",
+        "4": "e-Arhiva: PDF, JPG and PNG files, search and links; no e-signatures, automatic import or long-term retention rules",
+        "5": "e-Karnet during the trial: working time, monthly CSV export and travel orders",
+        "6": "Payroll calculations are drafts for accountant review, with access enabled by the owner"
+      }
     }
   },
   "cta": {

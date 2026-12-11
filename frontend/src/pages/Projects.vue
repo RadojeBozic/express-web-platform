@@ -190,7 +190,7 @@ export default {
           id: 3,
           icon: '🌐',
           image: new URL('../images/projects/agrobim_src.png', import.meta.url).href,
-          url: 'https://agro-bim.com',
+          url: 'https://agro-bim.rs/',
           featureCount: 5,
         },
         {
@@ -199,6 +199,24 @@ export default {
           image: new URL('../images/projects/agro_bim_media_src.png', import.meta.url).href,
           url: 'https://agro-bim.media',
           featureCount: 5,
+        },
+        {
+          id: 5,
+          image: new URL('../images/projects/gbs_platform_src.png', import.meta.url).href,
+          url: 'https://gbsplatform.net/',
+          featureCount: 4,
+        },
+        {
+          id: 6,
+          image: new URL('../images/projects/agrobim_digital_src.png', import.meta.url).href,
+          url: 'https://agrobim.digital/',
+          featureCount: 4,
+        },
+        {
+          id: 7,
+          image: new URL('../images/projects/e_komplet_src.png', import.meta.url).href,
+          url: 'https://efaktura.express-web.express/',
+          featureCount: 6,
         },
       ],
     }

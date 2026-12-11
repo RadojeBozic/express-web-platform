@@ -4896,6 +4896,44 @@
         "4": "Responzivan prikaz i SEO osnova",
         "5": "Priprema za više autora i sadržajnih formata"
       }
+    },
+    "5": {
+      "title": "GBS Platform",
+      "category": "Platforma za građevinske firme i timove",
+      "description": "Zajednički radni prostor koji povezuje gradilište i kancelariju: od dnevne evidencije do pregleda izvedenih radova i potreba za materijalom.",
+      "image_alt": "Prikaz javne početne stranice GBS Platform sa predstavljanjem GBS Construction sistema",
+      "features": {
+        "1": "Dnevni unosi o radu, radnicima i angažovanoj mehanizaciji",
+        "2": "Građevinska knjiga i evidencija radova na gradilištu",
+        "3": "Pregled izvedenih količina i povezanih merenja",
+        "4": "Zahtevi za materijal i praćenje potreba gradilišta"
+      }
+    },
+    "6": {
+      "title": "Agro BiM Digital",
+      "category": "Digitalni alati za poljoprivredna gazdinstva",
+      "description": "Digitalni centar za organizaciju aktivnosti gazdinstva, vođenje evidencije proizvodnje i pregled informacija važnih za svakodnevni rad.",
+      "image_alt": "Prikaz javne početne stranice Agro BiM Digital sa informacijama i alatima za gazdinstva",
+      "features": {
+        "1": "Moj Agro plan: sezonske aktivnosti, rokovi i beleške",
+        "2": "Evidencija proizvodnje: aktivnosti, troškovi i prinosi",
+        "3": "Pregled podsticaja i objavljenih programa za gazdinstva",
+        "4": "Cenoteka: pregled ponuda poljoprivrednih proizvoda i repromaterijala"
+      }
+    },
+    "7": {
+      "title": "E-KOMPLET",
+      "category": "Poslovna platforma za elektronske dokumente",
+      "description": "Poslovne aplikacije za preduzetnike i mala preduzeća, sa e-Fakturom kao polaznom tačkom. Dostupne interne evidencije jasno su odvojene od integracija koje još nisu povezane.",
+      "image_alt": "Prikaz javne početne stranice E-KOMPLET sa pregledom poslovnih aplikacija i njihovog statusa",
+      "features": {
+        "1": "e-Faktura: interni nacrti i evidencija dokumenata; SEF nije povezan",
+        "2": "e-Otpremnica i e-Magacin: interne evidencije otpreme, prijema i količina; državni sistem i vrednovanje zaliha nisu povezani",
+        "3": "e-Fiskalna kasa: interna evidencija prodaje, bez povezane fiskalizacije, terminala i razduženja magacina",
+        "4": "e-Arhiva: PDF, JPG i PNG dokumenti, pretraga i veze; bez e-potpisa, automatskog uvoza i pravila dugoročnog čuvanja",
+        "5": "e-Karnet u okviru probe: radno vreme, mesečni CSV izvoz i putni nalozi",
+        "6": "Obračun zarada je nacrt za pregled knjigovođe, uz pristup koji uključuje vlasnik"
+      }
     }
   },
   "cta": {

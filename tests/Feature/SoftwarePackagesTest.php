@@ -26,12 +26,60 @@ class SoftwarePackagesTest extends TestCase
     public function test_catalog_codes_are_unique_and_all_fixed_prices_are_rsd(): void
     {
         $plans = $this->getJson('/api/software-packages')->assertOk()->json('packages');
-        $this->assertCount(16, $plans);
-        $this->assertCount(16, array_unique(array_column($plans, 'code')));
+        $this->assertCount(26, $plans);
+        $this->assertCount(26, array_unique(array_column($plans, 'code')));
         foreach ($plans as $plan) {
             $this->assertSame('RSD', $plan['currency']);
-            $this->assertSame($plan['amount_minor'] !== null, $plan['billable']);
+            $this->assertSame($plan['amount_minor'] !== null && $plan['amount_minor'] > 0, $plan['billable']);
         }
+    }
+
+    public function test_agrobim_public_tariffs_and_terms_flow_to_snapshot_pdf_and_admin(): void
+    {
+        $expected = [
+            'agrobim-paket-2-month' => [49000, 'month', 0],
+            'agrobim-paket-2-year' => [490000, 'year', 1],
+            'agrobim-paket-3-month' => [69000, 'month', 0],
+            'agrobim-paket-3-year' => [690000, 'year', 2],
+            'agrobim-extra-paket-3-month' => [99000, 'month', 0],
+            'agrobim-extra-paket-3-year' => [990000, 'year', 5],
+            'agrobim-listing-highlight-15days' => [29000, 'days15', null],
+        ];
+        foreach ($expected as $code => [$amount, $period, $quota]) {
+            $response = $this->postJson('/api/software-invoice-request', [
+                'name' => 'Agro Test', 'email' => 'agro@example.test', 'package_code' => $code,
+                'amount_minor' => 1, 'currency' => 'eur', 'period' => 'tampered',
+            ])->assertCreated();
+            $invoice = InvoiceRequest::findOrFail($response->json('invoice.id'));
+            $this->assertStringStartsWith('Agro BiM Digital ', $invoice->software_snapshot['name']);
+            $this->assertSame($amount, $invoice->total_cents);
+            $this->assertSame('rsd', $invoice->currency);
+            $this->assertSame($period, $invoice->software_snapshot['period']);
+            $this->assertSame($quota, $invoice->software_snapshot['assistance_quota'] ?? null);
+            $html = view('pdf.software-invoice', compact('invoice'))->render();
+            $this->assertStringContainsString(number_format($amount / 100, 2, ',', '.').' RSD', $html);
+            $this->assertStringContainsString($period === 'days15' ? '15 dana / jednokratno' : ($period === 'year' ? '12 meseci / godišnje' : '1 mesec / mesečno'), $html);
+            $this->assertStringContainsString($invoice->software_snapshot['conditions'], $html);
+            $this->get('/api/invoice-request/'.$invoice->id.'/pdf')->assertOk()->assertHeader('Content-Type', 'application/pdf');
+            $snapshot = $invoice->software_snapshot;
+            config(['software_packages' => []]);
+            $invoice->generatePDF(true);
+            $this->assertSame($snapshot, $invoice->fresh()->software_snapshot);
+            config(['software_packages' => require config_path('software_packages.php')]);
+        }
+        $admin = new \App\Models\User;
+        $admin->forceFill(['id' => 1, 'name' => 'Admin', 'email' => 'admin@example.test', 'role' => 'admin']);
+        $this->actingAs($admin, 'sanctum');
+        $this->getJson('/api/admin/invoices')->assertOk()->assertJsonCount(7);
+    }
+
+    public function test_free_agrobim_and_expert_quote_never_create_proformas(): void
+    {
+        foreach (['agrobim-free-month', 'agrobim-free-year', 'agrobim-expert-custom'] as $code) {
+            $this->postJson('/api/software-invoice-request', ['name' => 'Test', 'email' => 'test@example.test', 'package_code' => $code])
+                ->assertUnprocessable()->assertJsonValidationErrors('package_code');
+        }
+        $this->assertSame(0, InvoiceRequest::count());
     }
 
     public function test_both_products_regular_beta_and_annual_flow_to_native_currency_pdf_despite_tampering(): void

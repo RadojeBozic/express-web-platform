@@ -8,6 +8,7 @@
         <div class="rounded-2xl border border-slate-700 bg-slate-900/60 p-6 text-center sm:p-10">
           <h2 id="home-products-title" class="h3 mb-4 text-slate-100">{{ $t('products.homeTitle') }}</h2>
           <p class="mx-auto mb-6 max-w-2xl text-slate-300">{{ $t('products.homeText') }}</p>
+          <router-link to="/pricing#softverski-paketi" class="btn mb-3 mr-3 bg-slate-800 text-white hover:bg-slate-700 whitespace-normal">{{ $t('pricingPage.allPrices') }}</router-link>
           <router-link to="/products" class="btn bg-purple-600 text-white hover:bg-purple-500">{{ $t('products.explore') }}</router-link>
         </div>
       </section>

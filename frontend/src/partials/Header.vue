@@ -65,7 +65,7 @@
           >
             <span aria-hidden="true">🛒</span>
 
-            <span class="hidden lg:inline">
+            <span class="hidden 2xl:inline">
               {{ $t('header.menu.cart') }}
             </span>
 
@@ -99,7 +99,7 @@
 
           <template v-else>
             <span
-              class="hidden max-w-36 truncate rounded-lg bg-slate-700 px-2 py-1 text-sm font-medium text-white xl:inline"
+              class="hidden max-w-36 truncate rounded-lg bg-slate-700 px-2 py-1 text-sm font-medium text-white min-[1800px]:inline"
             >
               <span aria-hidden="true">👋</span>
               {{ user.name }}
@@ -115,7 +115,7 @@
 
             <button
               type="button"
-              class="hidden rounded-lg bg-slate-700 px-3 py-2 text-sm text-white transition hover:bg-slate-600 xl:inline-flex"
+              class="hidden rounded-lg bg-slate-700 px-3 py-2 text-sm text-white transition hover:bg-slate-600 min-[1800px]:inline-flex"
               @click="logout"
             >
               {{ $t('header.menu.logout') }}
@@ -127,7 +127,7 @@
           <router-link
             v-if="isAdmin"
             to="/admin/dashboard"
-            class="hidden rounded-lg border border-purple-400 px-3 py-2 text-sm text-purple-300 transition hover:bg-purple-800/50 hover:text-white xl:inline-flex"
+            class="hidden rounded-lg border border-purple-400 px-3 py-2 text-sm text-purple-300 transition hover:bg-purple-800/50 hover:text-white min-[1800px]:inline-flex"
           >
             {{ $t('header.menu.admin') }}
             <span class="ml-1" aria-hidden="true">→</span>
@@ -453,6 +453,7 @@ export default {
         { to: '/', label: 'header.menu.home' },
         { to: '/services', label: 'header.menu.services' },
         { to: '/products', label: 'products.nav' },
+        { to: '/pricing', label: 'pricingPage.title' },
         { to: '/projects', label: 'header.menu.projects' },
         { to: '/blog', label: 'header.menu.blog' },
         { to: '/about', label: 'header.menu.about' },

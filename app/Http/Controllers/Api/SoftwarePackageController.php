@@ -24,14 +24,14 @@ class SoftwarePackageController extends Controller
             'description' => 'nullable|string|max:1000',
         ]);
         $plan = collect(config('software_packages'))->firstWhere('code', $data['package_code']);
-        if (!$plan || !$plan['billable'] || $plan['amount_minor'] === null) {
+        if (!$plan || !$plan['billable'] || $plan['amount_minor'] === null || $plan['amount_minor'] <= 0) {
             throw ValidationException::withMessages(['package_code' => 'Package requires an individual offer.']);
         }
         // Never accept browser prices, currency, tax, quantity or period.
         $snapshot = array_merge($plan, [
-            'name' => ($plan['product'] === 'ekomplet' ? 'E-KOMPLET ' : 'GBS Platform / GBS Construction ').$plan['name'].($plan['offer'] === 'beta' ? ' Beta' : ''),
+            'name' => (['agrobim' => 'Agro BiM Digital ', 'ekomplet' => 'E-KOMPLET ', 'gbs' => 'GBS Platform / GBS Construction '][$plan['product']]).$plan['name'].($plan['offer'] === 'beta' ? ' Beta' : ''),
             'quantity' => 1,
-            'period_count' => $plan['period'] === 'year' ? 12 : 1,
+            'period_count' => $plan['period'] === 'year' ? 12 : ($plan['period'] === 'days15' ? 15 : 1),
             'payment_method' => 'bank_transfer',
             'auto_renew' => false,
             'tax_note' => 'Izdavalac nije evidentiran kao obveznik PDV-a. PDV nije obračunat.',

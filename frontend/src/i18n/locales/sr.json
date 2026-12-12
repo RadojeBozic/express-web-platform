@@ -1,5 +1,35 @@
 {
+  "pricingPage": {
+  "title": "Cene i paketi",
+  "intro": "Odaberite softver za poslovanje ili web rešenje za svoj sledeći korak. Jasne cene, periodi i način ugovaranja na jednom mestu.",
+  "navigation": "Sekcije cenovnika",
+  "software": "Softverski paketi",
+  "webPlans": "Web paketi",
+  "web": "Izrada sajtova i aplikacija",
+  "support": "Podrška i održavanje",
+  "digital": "Dizajn i digitalne usluge",
+  "webPlansNote": "Web paketi iz postojeće ponude. Mesečni prikaz i godišnji obračun možete izabrati ispod.",
+  "period": "Obračunski period",
+  "addCart": "Dodaj u korpu",
+  "allPrices": "Prikaži sve cene i proizvode"
+},
   "software": {
+  "agrobimNote": "Evidencija proizvodnje i Moj Agro plan. Godišnja pretplata iznosi deset mesečnih uplata i uključuje navedenu stručnu asistenciju. Nema posebno označene promotivne cene. Jedinica je izabrani paket; javni cenovnik ne precizira nalog ili gazdinstvo.",
+  "free": "Besplatno",
+  "freeAction": "Pogledaj besplatne alate",
+  "agroNames": {
+    "Paket 2": "Paket 2",
+    "Paket 3": "Paket 3",
+    "Extra Paket 3": "Extra Paket 3",
+    "Isticanje oglasa": "Isticanje oglasa",
+    "Stručna asistencija": "Stručna asistencija"
+  },
+  "agroAreas": "Broj oblasti Proizvodnje po izboru: {count}.",
+  "agroAllAreas": "Sve dostupne oblasti Proizvodnje.",
+  "agroAssistance": "Godišnja kvota zahteva za stručnu asistenciju: {count}.",
+  "agroNoAssistance": "Bez uključene stručne asistencije.",
+  "agroListing": "Jednokratno isticanje jednog oglasa. Dostupno u svim paketima, uključujući besplatni.",
+  "agroExpert": "Pojedinačna asistencija i obimniji poslovi: cena i obim prema posebnoj ponudi.",
   "title": "Softverski paketi",
   "payment": "Uplata na poslovni račun za jedan izabrani period. Nema automatske naplate, obnavljanja ni izdavanja konačne fakture. Datum početka korišćenja dogovara se pri aktivaciji.",
   "ekompletNote": "Svi paketi obuhvataju šest proizvoda i 30 dana besplatne probe po odobrenju pristupa. Start: 1, Poslovni: 3, Profesionalni: 5 dodatnih mesta, uz jednog vlasnika van limita. Dostupne su interne evidencije; SEF i fiskalizacija nisu povezani.",
@@ -9,11 +39,15 @@
   "period": {
     "quote": "Period po ponudi",
     "month": "Mesečno (1 mesec)",
-    "year": "Godišnje (12 meseci)"
+    "year": "Godišnje (12 meseci)",
+    "days15": "Jednokratno (15 dana)"
   },
   "unit": {
     "business": "po poslovnom subjektu",
-    "company": "po kompaniji"
+    "company": "po kompaniji",
+    "package": "po izabranom paketu",
+    "listing": "po oglasu",
+    "quote": "prema ponudi"
   },
   "capacity": "Broj aktivnih gradilišta: {count}",
   "betaNote": "Javni cenovnik: najavljena Beta, još nije aktivna. Ovde je poslovno odobrena Beta ponuda za jedan mesečni period, bez automatskog produženja.",

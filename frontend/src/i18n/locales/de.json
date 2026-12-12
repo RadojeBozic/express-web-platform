@@ -1,5 +1,35 @@
 {
+  "pricingPage": {
+  "title": "Preise und Pakete",
+  "intro": "Wählen Sie Unternehmenssoftware oder eine Weblösung für Ihren nächsten Schritt. Preise, Abrechnungszeiträume und Angebote an einem Ort.",
+  "navigation": "Preisbereiche",
+  "software": "Softwarepakete",
+  "webPlans": "Webpakete",
+  "web": "Websites und Anwendungen",
+  "support": "Support und Wartung",
+  "digital": "Design und digitale Dienste",
+  "webPlansNote": "Webpakete aus dem bestehenden Angebot. Wählen Sie monatliche oder jährliche Abrechnung.",
+  "period": "Abrechnungszeitraum",
+  "addCart": "In den Warenkorb",
+  "allPrices": "Alle Preise und Produkte ansehen"
+},
   "software": {
+  "agrobimNote": "Produktionsaufzeichnungen und Moj Agro plan. Das Jahresabo kostet zehn Monatszahlungen und enthält die angegebene Fachassistenz. Kein gesonderter Aktionspreis ausgewiesen. Einheit: gewähltes Paket; die öffentliche Liste nennt keinen Konto- oder Betriebsumfang.",
+  "free": "Kostenlos",
+  "freeAction": "Kostenlose Werkzeuge ansehen",
+  "agroNames": {
+    "Paket 2": "Paket 2",
+    "Paket 3": "Paket 3",
+    "Extra Paket 3": "Extra Paket 3",
+    "Isticanje oglasa": "Anzeige hervorheben",
+    "Stručna asistencija": "Fachassistenz"
+  },
+  "agroAreas": "Produktionsbereiche nach Wahl: {count}.",
+  "agroAllAreas": "Alle verfügbaren Produktionsbereiche.",
+  "agroAssistance": "Jährliches Kontingent für Fachassistenzanfragen: {count}.",
+  "agroNoAssistance": "Keine Fachassistenz enthalten.",
+  "agroListing": "Einmalige Hervorhebung einer Anzeige. In allen Paketen einschließlich des kostenlosen Pakets verfügbar.",
+  "agroExpert": "Einzelassistenz und umfangreiche Aufgaben: Umfang und Preis nach gesondertem Angebot.",
   "title": "Softwarepakete",
   "payment": "Überweisung auf das Geschäftskonto für einen gewählten Zeitraum. Keine automatische Abbuchung, Verlängerung oder Rechnungsstellung. Der Nutzungsbeginn wird bei Aktivierung vereinbart.",
   "ekompletNote": "Alle Pakete enthalten sechs Produkte und 30 Tage Test nach Zugangsfreigabe. Start: 1, Poslovni: 3, Profesionalni: 5 zusätzliche Plätze plus ein Inhaber außerhalb des Limits. Interne Aufzeichnungen verfügbar; SEF und Fiskalisierung sind nicht angebunden.",
@@ -9,11 +39,15 @@
   "period": {
     "quote": "Zeitraum gemäß Angebot",
     "month": "Monatlich (1 Monat)",
-    "year": "Jährlich (12 Monate)"
+    "year": "Jährlich (12 Monate)",
+    "days15": "Einmalig (15 Tage)"
   },
   "unit": {
     "business": "pro Unternehmen",
-    "company": "pro Unternehmen"
+    "company": "pro Unternehmen",
+    "package": "pro gewähltem Paket",
+    "listing": "pro Anzeige",
+    "quote": "gemäß Angebot"
   },
   "capacity": "Aktive Baustellen: {count}",
   "betaNote": "Offizielle Preisliste: Beta angekündigt, noch nicht aktiv. Hier ist ein Beta-Angebot für einen Monatszeitraum genehmigt, ohne automatische Verlängerung.",

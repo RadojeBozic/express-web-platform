@@ -43,7 +43,7 @@
         </div>
         <div class="pb-4 border-b border-slate-800">
            <router-link
-                    to="/services/saas" class="btn-sm text-slate-900 bg-linear-to-r from-white/80 via-white to-white/80 hover:bg-white w-full transition duration-150 ease-in-out group" href="#0">
+                    to="/services/saas" class="btn-sm text-slate-900 bg-linear-to-r from-white/80 via-white to-white/80 hover:bg-white w-full transition duration-150 ease-in-out group">
             {{ $t('pricing.plans.pro.get_started') }}<span class="tracking-normal text-purple-500 group-hover:translate-x-0.5 transition-transform duration-150 ease-in-out ml-1">-&gt;</span>
            </router-link>
         </div>
@@ -59,7 +59,7 @@
         </div>
         <div class="pb-4 border-b border-slate-800">
           <router-link
-                    to="/services/onlineshop" class="btn-sm text-white bg-purple-500 hover:bg-purple-600 w-full transition duration-150 ease-in-out group" href="#0">
+                    to="/services/onlineshop" class="btn-sm text-white bg-purple-500 hover:bg-purple-600 w-full transition duration-150 ease-in-out group">
             {{ $t('pricing.plans.team.get_started') }}<span class="tracking-normal text-purple-300 group-hover:translate-x-0.5 transition-transform duration-150 ease-in-out ml-1">-&gt;</span>
           </router-link>
         </div>
@@ -75,7 +75,7 @@
         </div>
         <div class="pb-4 border-b border-slate-800">
           <router-link
-                    to="/services/onlineshop" class="btn-sm text-slate-900 bg-linear-to-r from-white/80 via-white to-white/80 hover:bg-white w-full transition duration-150 ease-in-out group" href="#0">
+                    to="/services/onlineshop" class="btn-sm text-slate-900 bg-linear-to-r from-white/80 via-white to-white/80 hover:bg-white w-full transition duration-150 ease-in-out group">
             {{ $t('pricing.plans.enterprise.get_started') }}<span class="tracking-normal text-purple-500 group-hover:translate-x-0.5 transition-transform duration-150 ease-in-out ml-1">-&gt;</span>
           </router-link>
         </div>

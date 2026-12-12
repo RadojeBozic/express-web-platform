@@ -1,38 +1,14 @@
 <template>
-  <section class="max-w-4xl mx-auto py-12 px-4 text-white relative">
-    <!-- Radial gradient -->
-    <div class="absolute flex items-center justify-center top-0 -translate-y-1/2 left-1/2 -translate-x-1/2 pointer-events-none -z-10 w-[800px] aspect-square" aria-hidden="true">
-      <div class="absolute inset-0 bg-purple-500 rounded-full blur-[120px] opacity-30"></div>
-      <div class="absolute w-64 h-64 bg-purple-400 rounded-full blur-[80px] opacity-70"></div>
+  <section class="max-w-6xl mx-auto py-12 px-4 text-white relative">
+    <div class="mb-6">
+      <h2 class="text-3xl font-bold mb-3">{{ sectionTitle || $t('pricing_global.title') }}</h2>
+      <p class="text-slate-400">{{ $t('pricing_global.note') }}</p>
     </div>
-
-    <Particles class="absolute inset-0 h-96 -z-11" />
-
-    <!-- Illustration -->
-    <div class="md:block absolute left-1/2 -translate-x-1/2 -mt-16 blur-2xl opacity-90 pointer-events-none -z-10" aria-hidden="true">
-      <img src="../images/page-illustration.svg" class="max-w-none" width="1440" height="427" alt="Page Illustration">
-    </div>
-
-    <!-- Section header -->
-    <div class="text-center pb-12 md:pb-20">
-      <div class="inline-flex font-medium bg-clip-text text-transparent bg-gradient-to-r from-purple-500 to-purple-200 pb-3">
-        <p>{{ $t('pricing_global.intro') }}</p>
-      </div>
-      <h1 class="h1 bg-clip-text text-transparent bg-gradient-to-r from-slate-200/60 via-slate-200 to-slate-200/60 pb-4">
-        {{ $t('pricing_global.title') }}
-      </h1>
-      <div class="max-w-3xl mx-auto">
-        <p class="text-lg text-slate-400">
-          {{ $t('pricing_global.note') }}
-        </p>
-      </div>
-    </div>
-
     <!-- Pricing list -->
     <ul class="space-y-4">
-      <li v-for="(item, index) in services" :key="index"
+      <li v-for="item in visibleServices" :key="item.id"
           class="border border-slate-700 rounded p-4 bg-slate-800 shadow hover:border-purple-500 transition">
-        <button @click="toggle(index)" class="w-full text-left flex justify-between items-center">
+        <button @click="toggle(item.id - 1)" class="w-full text-left flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-center">
           <div>
             <span class="font-semibold text-white">{{ item.title }}</span>
             <span class="ml-2 text-xs text-purple-400 hover:underline">[{{ $t('pricing_global.more') }}]</span>
@@ -51,10 +27,10 @@
 
             <!-- <StripeCheckout /> -->
             <button
-              @click="addProductToCart(item, index)"
+              @click="addProductToCart(item, item.id - 1)"
               class="inline-block px-3 py-1 text-sm bg-purple-600 hover:bg-purple-700 text-white rounded"
             >
-              🛒 Dodaj u korpu
+              {{ $t('pricingPage.addCart') }}
             </button>
            <!--  <button
             @click="handleStripePayment"
@@ -84,6 +60,8 @@ import { addToCart } from '../utils/CartService'
 
 export default {
   name: 'PricingDetailed',
+  props: { serviceIds: { type: Array, default: () => [] }, sectionTitle: { type: String, default: '' } },
+  computed: { visibleServices() { return this.services.filter(item => !this.serviceIds.length || this.serviceIds.includes(item.id)).map(item => ({ ...item, title: this.$t(`pricing_global.services.${item.id}.title`), price: this.$t(`pricing_global.services.${item.id}.price`), description: this.$t(`pricing_global.services.${item.id}.description`) })) } },
   components: {
     Particles,
     RequestOfferModal,
@@ -97,6 +75,7 @@ export default {
       services: Array.from({ length: 23 }, (_, i) => {
         const id = i + 1
         return {
+          id,
           title: this.$t(`pricing_global.services.${id}.title`),
           price: this.$t(`pricing_global.services.${id}.price`),
           description: this.$t(`pricing_global.services.${id}.description`),

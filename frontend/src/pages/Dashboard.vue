@@ -52,9 +52,9 @@
       <ul>
         <li v-for="invoice in invoices" :key="invoice.id" class="border-b border-slate-700 pb-2 mb-2">
           {{ invoice.name }} – {{ invoice.currency.toUpperCase() }} – 
-          {{ formatPrice((invoice.total_cents ?? invoice.amount), invoice.currency, !!invoice.software_snapshot) }} –
+          {{ formatPrice((invoice.total_cents ?? invoice.amount), invoice.currency, !!invoice.software_snapshot, invoice.software_snapshot?.document_type === 'web_package' ? 2 : undefined) }} –
           Status: {{ invoice.status }}
-          <p v-if="invoice.software_snapshot">{{ invoice.software_snapshot.name }} · {{ $t('software.period.' + invoice.software_snapshot.period) }} · {{ $t('software.created') }}</p><p v-if="invoice.software_snapshot?.document_type === 'web_package'">{{ $t('webPackages.months') }}: {{ invoice.software_snapshot.months }} · {{ $t('webPackages.unitPrice') }}: {{ formatPrice(invoice.software_snapshot.unit_price_cents, invoice.currency, true) }}</p>
+          <p v-if="invoice.software_snapshot">{{ invoice.software_snapshot.name }} · {{ $t('software.period.' + invoice.software_snapshot.period) }} · {{ $t('software.created') }}</p><p v-if="invoice.software_snapshot?.document_type === 'web_package'">{{ $t('webPackages.months') }}: {{ invoice.software_snapshot.months }} · {{ $t('webPackages.unitPrice') }}: {{ formatPrice(invoice.software_snapshot.unit_price_cents, invoice.currency, true, 2) }}</p>
           <br />
           <a
             :href="`/api/invoice-request/${invoice.id}/pdf`"
@@ -163,10 +163,11 @@ export default {
       }
     },
 
-    formatPrice(value, currency, nativeCurrency = false) {
+    formatPrice(value, currency, nativeCurrency = false, fractionDigits) {
       const val = !nativeCurrency && currency === 'rsd' ? value * 117.5 : value;
       return new Intl.NumberFormat('sr-RS', {
         style: 'currency',
+        ...(fractionDigits === undefined ? {} : { minimumFractionDigits: fractionDigits, maximumFractionDigits: fractionDigits }),
         currency: currency === 'rsd' ? 'RSD' : 'EUR',
       }).format(val / 100);
     },

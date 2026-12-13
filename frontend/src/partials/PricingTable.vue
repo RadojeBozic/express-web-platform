@@ -8,9 +8,9 @@
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6 items-stretch">
       <article v-for="plan in plans" :key="plan.code" :data-web-plan="plan.code" :class="plan.key === 'pro' ? 'border-purple-400 bg-purple-500/10 ring-1 ring-purple-400' : 'border-slate-700 bg-slate-900'" class="flex min-w-0 flex-col rounded-2xl border p-5 lg:p-7">
         <h3 class="text-xl font-semibold uppercase tracking-wide text-purple-200">{{ planName(plan) }}</h3>
-        <p class="mt-5 mb-2"><strong class="text-4xl font-bold tracking-tight text-white">{{ money(tariff(plan).total_cents) }}</strong><span class="block mt-2 text-sm text-slate-300">{{ t('webPackages.per.' + period) }}</span></p>
+        <p class="mt-5 mb-2"><strong class="text-2xl lg:text-3xl xl:text-4xl font-bold tracking-tight text-white">{{ money(tariff(plan).total_cents, 0) }}</strong><span class="block mt-2 text-sm text-slate-300">{{ t('webPackages.per.' + period) }}</span></p>
         <div class="mb-5 min-h-24 text-sm text-slate-400">
-          <template v-if="period === 'year'"><p>{{ t('webPackages.monthlyEquivalent', { price: money(tariff(plan).unit_price_cents) }) }}</p><p class="mt-2 text-teal-300">{{ t('webPackages.savingsAmount', { price: money(tariff(plan).savings_cents) }) }}</p><p class="mt-2">{{ t('webPackages.annualPayment') }}</p></template>
+          <template v-if="period === 'year'"><p>{{ t('webPackages.monthlyEquivalent', { price: money(tariff(plan).unit_price_cents, 0) }) }}</p><p class="mt-2 text-teal-300">{{ t('webPackages.savingsAmount', { price: money(tariff(plan).savings_cents, 0) }) }}</p><p class="mt-2">{{ t('webPackages.annualPayment') }}</p></template>
           <p v-else>{{ t('webPackages.monthlyPayment') }}</p>
         </div>
         <p class="mb-6 font-medium text-slate-200">{{ t('webPackages.plans.' + plan.key + '.description') }}</p>
@@ -40,7 +40,6 @@
         <label class="block text-sm font-medium">{{ t('webPackages.period') }}<select v-model="period" :disabled="sending" class="mt-2 w-full rounded-lg border-slate-600 bg-slate-900 text-white"><option value="month">{{ t('webPackages.periods.month') }}</option><option value="year">{{ t('webPackages.periods.year') }}</option></select></label>
         <dl class="mt-4 space-y-3 text-sm"><div class="flex flex-wrap justify-between gap-2"><dt>{{ t('webPackages.months') }}</dt><dd>{{ tariff(selected).months }}</dd></div><div class="flex flex-wrap justify-between gap-2"><dt>{{ t('webPackages.unitPrice') }}</dt><dd>{{ money(tariff(selected).unit_price_cents) }}</dd></div><div v-if="period === 'year'" class="flex flex-wrap justify-between gap-2 text-teal-300"><dt>{{ t('webPackages.savings') }}</dt><dd>{{ money(tariff(selected).savings_cents) }}</dd></div><div class="border-t border-slate-600 pt-3"><dt>{{ t('webPackages.total') }}</dt><dd class="text-2xl font-bold text-white mt-2">{{ money(tariff(selected).total_cents) }}</dd></div></dl>
         <p class="text-sm mt-4 text-slate-300">{{ t('webPackages.' + (period === 'year' ? 'annualPayment' : 'monthlyPayment')) }}</p>
-        <p class="text-xs mt-3 text-slate-400">{{ t('webPackages.rsdEquivalent') }}: {{ money(Math.round(tariff(selected).total_cents * rate), 'RSD') }} · 1 EUR = {{ rate }} RSD</p>
       </div>
       <button v-if="mode === 'details'" type="button" class="w-full rounded-lg bg-purple-600 py-3 px-4 font-semibold hover:bg-purple-500" @click="mode = 'request'; focusName()">{{ t('webPackages.request') }}</button>
       <form v-else-if="!result" novalidate class="space-y-5" @submit.prevent="submit">
@@ -66,19 +65,19 @@ import { useI18n } from 'vue-i18n'
 import api from '@/api/http'
 import WebPackageDialog from './WebPackageDialog.vue'
 const { t, locale } = useI18n()
-const plans = ref([]), rate = ref(0), period = ref('year'), selected = ref(null), mode = ref('details')
+const plans = ref([]), currency = ref('RSD'), period = ref('year'), selected = ref(null), mode = ref('details')
 const loadError = ref(false), sending = ref(false), result = ref(null), errors = ref({}), submitError = ref(false), nameInput = ref(null), downloadLink = ref(null)
 const form = ref({ name: '', email: '', description: '' })
 const featureKeys = computed(() => Object.keys(plans.value[0]?.features || {}))
 const planName = plan => t('webPackages.plans.' + plan.key + '.name')
 const tariff = plan => plan.tariffs[period.value]
-const money = (value, currency = 'EUR') => new Intl.NumberFormat({ sr: 'sr-RS', en: 'en-GB', de: 'de-DE' }[locale.value] || 'sr-RS', { style: 'currency', currency, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value / 100)
+const money = (value, digits = 2, documentCurrency = currency.value) => new Intl.NumberFormat({ sr: 'sr-RS', en: 'en-GB', de: 'de-DE' }[locale.value] || 'sr-RS', { style: 'currency', currency: documentCurrency, minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value / 100)
 const includedKeys = plan => Object.keys(plan.features).filter(key => !['no', 'extra'].includes(plan.features[key]))
 const additionalKeys = plan => Object.keys(plan.features).filter(key => plan.features[key] === 'extra')
 const firstError = error => Array.isArray(error) ? error[0] : error
 async function load() {
   loadError.value = false
-  try { const { data } = await api.get('/web-packages'); plans.value = data.plans; rate.value = data.exchange_rate } catch { loadError.value = true }
+  try { const { data } = await api.get('/web-packages'); plans.value = data.plans; currency.value = data.currency } catch { loadError.value = true }
 }
 function open(plan, target) { selected.value = plan; mode.value = target; result.value = null; errors.value = {}; submitError.value = false; form.value = { name: '', email: '', description: '' }; if (target === 'request') focusName() }
 async function focusName() { await nextTick(); nameInput.value?.focus() }

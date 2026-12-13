@@ -3,7 +3,14 @@
     <!-- Particles animation -->
     <Particles class="absolute inset-0 -z-10" />
 
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div v-if="!te('hosting.title')" class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+      <h1 class="h1 text-white mb-5">{{ t('serviceCatalog.hostingTitle') }}</h1>
+      <p class="text-slate-300 mb-5">{{ t('serviceCatalog.hostingQuote') }}</p>
+      <p class="text-slate-300 mb-5">{{ t('serviceCatalog.maintenanceQuote') }}</p>
+      <p class="text-purple-300 text-2xl font-semibold mb-7">{{ t('serviceCatalog.negotiated') }}</p>
+      <router-link to="/contact" class="btn bg-purple-600 text-white">{{ t('pricing_global.request') }}</router-link>
+    </div>
+    <div v-else class="max-w-6xl mx-auto px-4 sm:px-6">
 
       <!-- Hero -->
       <div class="max-w-3xl mx-auto text-center mb-14">
@@ -32,7 +39,7 @@
           </h2>
 
           <p class="text-purple-300 font-semibold mb-4">
-            {{ t(`hosting.plans.${plan.key}.price`) }}
+            {{ t('serviceCatalog.negotiated') }}
           </p>
 
           <p class="text-slate-300 mb-5">
@@ -64,9 +71,9 @@
 
         <div class="max-w-2xl mx-auto">
           <ul class="space-y-4 text-lg text-slate-200">
-            <li>✔ {{ t('hosting.starter.feature1') }}</li>
-            <li>✔ {{ t('hosting.starter.feature2') }}</li>
-            <li>✔ {{ t('hosting.starter.feature3') }}</li>
+            <li>✔ {{ t('serviceCatalog.freeWebsite') }}</li>
+            <li>✔ {{ t('serviceCatalog.hostingQuote') }}</li>
+            <li>✔ {{ t('serviceCatalog.maintenanceQuote') }}</li>
           </ul>
 
           <div class="mt-8 text-center">
@@ -109,7 +116,7 @@
 import { useI18n } from 'vue-i18n'
 import Particles from './Particles.vue'
 
-const { t } = useI18n()
+const { t, te } = useI18n()
 
 const plans = [
   { key: 'basic' },

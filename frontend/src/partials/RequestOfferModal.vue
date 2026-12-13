@@ -1,6 +1,7 @@
 <template>
   <div
     v-if="visible"
+    role="dialog" aria-modal="true" :aria-label="$t('requestModal.title')"
     class="fixed inset-0 bg-black bg-opacity-60 backdrop-blur-sm flex items-center justify-center z-50"
   >
     <div class="bg-slate-900 p-6 rounded-lg w-full max-w-lg shadow-lg relative">
@@ -52,7 +53,8 @@ export default {
   name: 'RequestOfferModal',
   props: {
     visible: Boolean,
-    selectedService: String
+    selectedService: String,
+    serviceCode: String
   },
   data() {
     return {
@@ -69,6 +71,7 @@ export default {
     async submitRequest() {
       try {
         const payload = {
+          service_code: this.serviceCode || undefined,
           name: this.form.name,
           email: this.form.email,
           message: `[Upit za: ${this.selectedService}] ${this.form.message}`

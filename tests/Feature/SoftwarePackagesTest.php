@@ -168,11 +168,13 @@ class SoftwarePackagesTest extends TestCase
 
     public function test_existing_web_service_request_and_eur_to_rsd_pdf_remain_compatible(): void
     {
-        $id = $this->postJson('/api/invoice-request', [
+        // Legacy creation is no longer public; seed the historical fixture explicitly.
+        $invoice = InvoiceRequest::create([
             'name' => 'Web Test', 'email' => 'web@example.test', 'currency' => 'rsd',
             'items' => [['name' => 'Starter', 'qty' => 1, 'unit_price_cents' => 1000]],
-        ])->assertCreated()->json('invoice.id');
-        $invoice = InvoiceRequest::findOrFail($id);
+            'amount' => 1000, 'total_cents' => 1000, 'status' => 'pending',
+        ]);
+        $id = $invoice->id;
         $this->assertNull($invoice->software_snapshot);
         $this->assertSame(1000, $invoice->total_cents);
         $this->assertStringContainsString('1.175,00', view('pdf.invoice', compact('invoice'))->render());

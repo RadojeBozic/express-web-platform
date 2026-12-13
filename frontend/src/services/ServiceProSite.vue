@@ -16,10 +16,10 @@
 
       <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-32 pb-10 md:pt-40 text-center">
         <div class="inline-flex font-medium bg-clip-text text-transparent bg-gradient-to-r from-purple-500 to-purple-200 pb-3">
-          {{ $t('service.pro.badge') }}
+          {{ serviceText('service.pro.badge') }}
         </div>
         <h1 class="h1 bg-clip-text text-transparent bg-gradient-to-r from-slate-200/60 via-slate-200 to-slate-200/60 pb-6">
-          {{ $t('service.pro.title') }}
+          {{ serviceText('service.pro.title') }}
         </h1>
       </div>
     </section>
@@ -30,14 +30,14 @@
         <div class="max-w-5xl mx-auto pb-20">
           <div class="max-w-3xl mx-auto text-center pb-12">
             <h2 class="h2 bg-clip-text text-transparent bg-gradient-to-r from-slate-200/60 via-slate-200 to-slate-200/60">
-              {{ $t('service.pro.featuresTitle') }}
+              {{ serviceText('service.pro.featuresTitle') }}
             </h2>
           </div>
           <div class="text-slate-400 space-y-6 max-w-3xl mx-auto text-lg">
             <p v-for="i in 6" :key="i">
-              <span>{{ $t(`service.pro.features.${i}.icon`) }}</span>
-              <strong> {{ $t(`service.pro.features.${i}.title`) }} </strong>
-              {{ $t(`service.pro.features.${i}.text`) }}
+              <span>{{ serviceText(`service.pro.features.${i}.icon`) }}</span>
+              <strong> {{ serviceText(`service.pro.features.${i}.title`) }} </strong>
+              {{ serviceText(`service.pro.features.${i}.text`) }}
             </p>
           </div>
         </div>
@@ -61,24 +61,24 @@
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-20 border-t border-slate-800">
         <div class="max-w-3xl mx-auto text-center pb-12 md:pb-20">
           <div class="inline-flex font-medium bg-clip-text text-transparent bg-gradient-to-r from-purple-500 to-purple-200 pb-3">
-            {{ $t('service.pro.faq.badge') }}
+            {{ serviceText('service.pro.faq.badge') }}
           </div>
           <h2 class="h2 bg-clip-text text-transparent bg-gradient-to-r from-slate-200/60 via-slate-200 to-slate-200/60 pb-4">
-            {{ $t('service.pro.faq.title') }}
+            {{ serviceText('service.pro.faq.title') }}
           </h2>
         </div>
 
         <div class="md:flex md:space-x-12 space-y-8 md:space-y-0">
           <div class="w-full md:w-1/2 space-y-8">
             <div v-for="i in 3" :key="i" class="space-y-2">
-              <h4 class="font-semibold">{{ $t(`service.pro.faq.items.${i}.q`) }}</h4>
-              <p class="text-slate-400">{{ $t(`service.pro.faq.items.${i}.a`) }}</p>
+              <h4 class="font-semibold">{{ serviceText(`service.pro.faq.items.${i}.q`) }}</h4>
+              <p class="text-slate-400">{{ serviceText(`service.pro.faq.items.${i}.a`) }}</p>
             </div>
           </div>
           <div class="w-full md:w-1/2 space-y-8">
             <div v-for="i in [4, 5, 6]" :key="i" class="space-y-2">
-              <h4 class="font-semibold">{{ $t(`service.pro.faq.items.${i}.q`) }}</h4>
-              <p class="text-slate-400">{{ $t(`service.pro.faq.items.${i}.a`) }}</p>
+              <h4 class="font-semibold">{{ serviceText(`service.pro.faq.items.${i}.q`) }}</h4>
+              <p class="text-slate-400">{{ serviceText(`service.pro.faq.items.${i}.a`) }}</p>
             </div>
           </div>
         </div>
@@ -87,15 +87,15 @@
 
     <!-- CTA -->
     <section class="w-full bg-purple-900 text-white text-center py-6 px-4 mt-10 rounded shadow-lg">
-      <h3 class="text-xl font-semibold mb-2">{{ $t('service.pro.cta.title') }}</h3>
-      <p class="mb-4">{{ $t('service.pro.cta.text') }}</p>
+      <h3 class="text-xl font-semibold mb-2">{{ serviceText('service.pro.cta.title') }}</h3>
+      <p class="mb-4">{{ serviceText('service.pro.cta.text') }}</p>
 
       <router-link
         to="/pro-site-form"
         class="inline-block bg-white text-purple-700 font-bold px-6 py-2 rounded hover:bg-slate-100 transition mb-3"
       >
         <button type="button" class="btn text-sm text-white bg-purple-500 hover:bg-purple-600 w-full shadow-xs group">
-          {{ $t('service.pro.cta.button') }}
+          {{ serviceText('service.pro.cta.button') }}
           <span class="tracking-normal text-purple-300 group-hover:translate-x-0.5 transition-transform duration-150 ease-in-out ml-1">→</span>
         </button>
       </router-link>
@@ -104,7 +104,7 @@
         to="/demo"
         class="inline-block bg-transparent text-white font-medium px-6 py-2 rounded border border-white hover:bg-white hover:text-purple-700 transition"
       >
-        {{ $t('service.pro.cta.demo') }}
+        {{ serviceText('service.pro.cta.demo') }}
       </router-link>
     </section>
 
@@ -115,12 +115,14 @@
 
 
 <script>
+import { servicePricingMixin } from '@/utils/ServiceCatalog'
 import Particles from '../partials/Particles.vue'
 import Header from '../partials/Header.vue'
 import Footer from '../partials/Footer.vue'
 import SupportCTA from '../partials/SupportCTA.vue'
 
 export default {
+  mixins: [servicePricingMixin],
   name: 'ServiceProSite',
   components: {
     Particles,

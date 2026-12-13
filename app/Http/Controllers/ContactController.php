@@ -56,6 +56,8 @@ class ContactController extends Controller
 
                 'newsletter' => ['nullable', 'boolean'],
 
+                'service_code' => ['nullable', 'string', 'in:'.implode(',', array_keys(\App\Services\ServiceCatalog::all()))],
+
                 'product'    => ['nullable', 'string', 'in:agrobim,gbs'],
 
             ]);
@@ -75,6 +77,11 @@ class ContactController extends Controller
 
 
             $data = $v->validated();
+
+            if (!empty($data['service_code'])) {
+                $service = \App\Services\ServiceCatalog::get($data['service_code']);
+                $data['message'] = '[Usluga: '.$service['names']['sr'].' ('.$service['code'].")]\n\n".$data['message'];
+            }
 
             $products = ['agrobim' => 'Agro BiM Digital', 'gbs' => 'GBS Platform'];
             if (!empty($data['product'])) {

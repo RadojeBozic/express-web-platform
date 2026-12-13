@@ -96,52 +96,7 @@
   "addCart": "Dodaj u korpu",
   "allPrices": "Prikaži sve cene i proizvode"
 },
-  "software": {
-  "agrobimNote": "Evidencija proizvodnje i Moj Agro plan. Godišnja pretplata iznosi deset mesečnih uplata i uključuje navedenu stručnu asistenciju. Nema posebno označene promotivne cene. Jedinica je izabrani paket; javni cenovnik ne precizira nalog ili gazdinstvo.",
-  "free": "Besplatno",
-  "freeAction": "Pogledaj besplatne alate",
-  "agroNames": {
-    "Paket 2": "Paket 2",
-    "Paket 3": "Paket 3",
-    "Extra Paket 3": "Extra Paket 3",
-    "Isticanje oglasa": "Isticanje oglasa",
-    "Stručna asistencija": "Stručna asistencija"
-  },
-  "agroAreas": "Broj oblasti Proizvodnje po izboru: {count}.",
-  "agroAllAreas": "Sve dostupne oblasti Proizvodnje.",
-  "agroAssistance": "Godišnja kvota zahteva za stručnu asistenciju: {count}.",
-  "agroNoAssistance": "Bez uključene stručne asistencije.",
-  "agroListing": "Jednokratno isticanje jednog oglasa. Dostupno u svim paketima, uključujući besplatni.",
-  "agroExpert": "Pojedinačna asistencija i obimniji poslovi: cena i obim prema posebnoj ponudi.",
-  "title": "Softverski paketi",
-  "payment": "Uplata na poslovni račun za jedan izabrani period. Nema automatske naplate, obnavljanja ni izdavanja konačne fakture. Datum početka korišćenja dogovara se pri aktivaciji.",
-  "ekompletNote": "Svi paketi obuhvataju šest proizvoda i 30 dana besplatne probe po odobrenju pristupa. Start: 1, Poslovni: 3, Profesionalni: 5 dodatnih mesta, uz jednog vlasnika van limita. Dostupne su interne evidencije; SEF i fiskalizacija nisu povezani.",
-  "gbsNote": "Dostupne funkcije GBS Construction-a i neograničen broj članova. Proba: 30 dana, do 10 aktivnih gradilišta. Godišnji paket pokriva 12 meseci po navedenom fiksnom iznosu.",
-  "source": "Zvanični cenovnik",
-  "custom": "Po dogovoru",
-  "period": {
-    "quote": "Period po ponudi",
-    "month": "Mesečno (1 mesec)",
-    "year": "Godišnje (12 meseci)",
-    "days15": "Jednokratno (15 dana)"
-  },
-  "unit": {
-    "business": "po poslovnom subjektu",
-    "company": "po kompaniji",
-    "package": "po izabranom paketu",
-    "listing": "po oglasu",
-    "quote": "prema ponudi"
-  },
-  "capacity": "Broj aktivnih gradilišta: {count}",
-  "betaNote": "Javni cenovnik: najavljena Beta, još nije aktivna. Ovde je poslovno odobrena Beta ponuda za jedan mesečni period, bez automatskog produženja.",
-  "tax": "Izdavalac nije u sistemu PDV-a. PDV nije obračunat.",
-  "request": "Zatraži predračun",
-  "inquiry": "Pošalji upit",
-  "close": "Zatvori",
-  "error": "Zahtev nije uspeo. Pokušajte ponovo.",
-  "retry": "Pokušaj ponovo",
-  "created": "Zahtev je primljen. Predračun je izrađen. Konačna faktura nije izdata."
-},
+  "software": {"agrobimNote": "Evidencija proizvodnje i Moj Agro plan. Godišnja pretplata iznosi deset mesečnih uplata i uključuje navedenu stručnu asistenciju. Nema posebno označene promotivne cene. Jedinica je izabrani paket; javni cenovnik ne precizira nalog ili gazdinstvo.", "free": "Besplatno", "freeAction": "Pogledaj besplatne alate", "agroNames": {"Paket 2": "Paket 2", "Paket 3": "Paket 3", "Extra Paket 3": "Extra Paket 3", "Isticanje oglasa": "Isticanje oglasa", "Stručna asistencija": "Stručna asistencija"}, "agroAreas": "Broj oblasti Proizvodnje po izboru: {count}.", "agroAllAreas": "Sve dostupne oblasti Proizvodnje.", "agroAssistance": "Godišnja kvota zahteva za stručnu asistenciju: {count}.", "agroNoAssistance": "Bez uključene stručne asistencije.", "agroListing": "Jednokratno isticanje jednog oglasa. Dostupno u svim paketima, uključujući besplatni.", "agroExpert": "Pojedinačna asistencija i obimniji poslovi: cena i obim prema posebnoj ponudi.", "title": "Softverski paketi", "payment": "Uplata na poslovni račun za jedan izabrani period. Nema automatske naplate, obnavljanja ni izdavanja konačne fakture. Datum početka korišćenja dogovara se pri aktivaciji.", "ekompletNote": "Svi paketi obuhvataju šest proizvoda i 30 dana besplatne probe po odobrenju pristupa. Start: 1, Poslovni: 3, Profesionalni: 5 dodatnih mesta, uz jednog vlasnika van limita. Dostupne su interne evidencije; SEF i fiskalizacija nisu povezani.", "gbsNote": "Dostupne funkcije GBS Construction-a i neograničen broj članova. Proba: 30 dana, do 10 aktivnih gradilišta. Godišnji paket pokriva 12 meseci po navedenom fiksnom iznosu.", "source": "Zvanični cenovnik", "custom": "Po dogovoru", "period": {"quote": "Period po ponudi", "month": "Mesečno (1 mesec)", "year": "Godišnje (12 meseci)", "days15": "Jednokratno (15 dana)"}, "unit": {"business": "po poslovnom subjektu", "company": "po kompaniji", "package": "po izabranom paketu", "listing": "po oglasu", "quote": "prema ponudi"}, "capacity": "Broj aktivnih gradilišta: {count}", "betaNote": "Javni cenovnik: najavljena Beta, još nije aktivna. Ovde je poslovno odobrena Beta ponuda za jedan mesečni period, bez automatskog produženja.", "tax": "Izdavalac nije u sistemu PDV-a. PDV nije obračunat.", "request": "Zatraži predračun", "inquiry": "Pošalji upit", "close": "Zatvori", "error": "Zahtev nije uspeo. Pokušajte ponovo.", "retry": "Pokušaj ponovo", "created": "Zahtev je primljen. Predračun je izrađen. Konačna faktura nije izdata.", "packagesTrial": "Paketi i besplatna proba", "packagesLink": "Paketi i cene", "openProject": "Otvori projekat"},
   "newsletter": {
     "title": "Novi tekstovi u vašem sandučetu",
     "description": "Prijavite se za obaveštenja o novim tekstovima na Express Web blogu. Potrebna nam je samo vaša mejl adresa.",
@@ -283,11 +238,11 @@
             "description": "Besplatan sajt za 5–10 minuta – jednostavno, brzo, bez programiranja. Ovo su mini prezentacije koje se mogu koristiti za lične projekte, prezentacije malog biznisa i slično."
           },
           {
-            "title": "Express PRO sajt (od 10 € godišnje)",
+            "title": "Express PRO sajt (od {starterPrice} godišnje)",
             "description": "Napredna prezentacija sa dodatnim sekcijama, PDF, mapom i kontakt formom."
           },
           {
-            "title": "Express W3 sajt (od 199 € godišnje)",
+            "title": "Express W3Schools sajt — po dogovoru",
             "description": "Unikatna poslovna prezentacija za jedan dan - hosting i domen uključeni."
           }
         ]
@@ -4027,7 +3982,7 @@
         },
         "5": {
           "title": "Cena:",
-          "text": "Od 360 € – zavisi od kompleksnosti i sekcija."
+          "text": "Po dogovoru, prema kompleksnosti i obimu. Zatražite ponudu."
         }
       }
     },
@@ -4168,7 +4123,7 @@
         "6": {
           "icon": "💰",
           "title": "Cena:",
-          "text": "Od 490 €, u zavisnosti od obima i zahteva (ponuda po upitu)."
+          "text": "Po dogovoru, prema obimu i zahtevima. Zatražite ponudu."
         }
       }
     },
@@ -4214,7 +4169,7 @@
         "items": {
           "1": {
             "q": "Koliko košta PRO verzija?",
-            "a": "Cena je od 10 do 50 € godišnje i uključuje sve dodatne funkcije i podršku."
+            "a": "Osnovne prezentacije: od {proRange} godišnje, prema izabranom nivou iz kataloga. Dodatni obim i hosting ugovaraju se zasebno."
           },
           "2": {
             "q": "Mogu li povezati svoj domen?",
@@ -4254,7 +4209,7 @@
         "2": "🎯 W3Schools šabloni prilagođeni potrebama korisnika – vizuelno dopadljivi, SEO friendly, responzivni.",
         "3": "🧩 Mogućnost dodatnog proširenja – kontakt forme, galerije, reference, Google mapa.",
         "4": "💡 Odlična opcija za zanatlije, mikro-preduzetnike i hobiste.",
-        "5": "🛠 Cena fiksna, rešenja od 199 € – sve uračunato u ponudu. Plaćanje nakon dostave sajta."
+        "5": "Prilagođena W3Schools izrada: po dogovoru. Nije isto što i godišnji W3C šablon iz cenovnika. Zatražite ponudu."
       },
       "ctaTitle": "Spreman si za unikatni sajt?",
       "ctaText": "Pošalji nam sadržaj i želje – mi radimo sve ostalo. Bez čekanja, bez komplikacija.",
@@ -4470,121 +4425,98 @@
   "pricing_global": {
     "intro": "Transparentan pregled svih naših usluga i cena",
     "title": "Detaljan Cenovnik naših usluga",
-    "note": "Cenovnik odražava našu trenutnu ponudu i važi za sve nove korisnike. Dodatni popusti su mogući u zavisnosti od vrste i količine naručenih usluga.",
+    "note": "Sve brojčane cene su početne, u RSD. Predračun za osnovnu uslugu, a za individualni obim posebna ponuda.",
     "services": {
       "1": {
         "title": "Poslovna prezentacija  (Starter)",
-        "price": "od 10 € godišnje",
         "description": "Idealno za CV, portfolio, jednu stranicu. Prikaz po šablonu, generiše se automatski. Uređivanje putem forme."
       },
       "2": {
         "title": "Poslovna prezentacija (Basic)",
-        "price": "od 20 € godišnje",
-        "description": "Sadrži: kontakt formu, Google mapu, PDF, linkove, dodatne sekcije. Poddomen, domen i hosting cca. 60 € godišnje."
+        "description": "Sadrži: kontakt formu, Google mapu, PDF, linkove, dodatne sekcije. Poddomen, domen i hosting {hosting} godišnje."
       },
       "3": {
         "title": "Poslovna prezentacija (Pro)",
-        "price": "od 30 € godišnje",
-        "description": "Sadrži: kontakt formu, Google mapu, PDF, linkove, dodatne sekcije. Poddomen, domen i hosting cca. 60 € godišnje."
+        "description": "Sadrži: kontakt formu, Google mapu, PDF, linkove, dodatne sekcije. Poddomen, domen i hosting {hosting} godišnje."
       },
       "4": {
         "title": "Poslovna prezentacija (Premium)",
-        "price": "od 40 € godišnje",
-        "description": "Sadrži: kontakt formu, Google mapu, PDF, linkove, dodatne sekcije. Poddomen, domen i hosting cca. 60 € godišnje."
+        "description": "Sadrži: kontakt formu, Google mapu, PDF, linkove, dodatne sekcije. Poddomen, domen i hosting {hosting} godišnje."
       },
       "5": {
         "title": "Poslovna prezentacija (Business)",
-        "price": "od 50 € godišnje",
-        "description": "Sadrži: kontakt formu, Google mapu, PDF, linkove, dodatne sekcije. Poddomen, domen i hosting cca. 60 € godišnje. Mogućnost dodatnih funkcionalnosti."
+        "description": "Sadrži: kontakt formu, Google mapu, PDF, linkove, dodatne sekcije. Poddomen, domen i hosting {hosting} godišnje. Mogućnost dodatnih funkcionalnosti."
       },
       "6": {
         "title": "Poslovna prezentacija (W3C)",
-        "price": "od 190 € godišnje",
         "description": "Prezentacije W3C standarda. Idealni šabloni za poslovne prezentacije. Sadrži: kontakt formu, Google mapu, PDF, linkove, dodatne sekcije. Besplatan domen i hosting prve godine."
       },
       "7": {
         "title": "Biznis unikatne prezentacija (Business)",
-        "price": "od 390 € godišnje",
         "description": "Unikatna prezentacija po vašoj meri. Sadrži: kontakt formu, Google mapu, PDF, linkove, dodatne sekcije. Besplatan domen *.rs i SSL uključen."
       },
       "8": {
         "title": "Blog (Blog)",
-        "price": "od 390 € mesečno",
         "description": "Blog sa mogućnošću dodavanja članaka, kategorija, tagova. Uređivanje putem admin panela."
       },
       "9": {
         "title": "Jednostavna prodavnica (Shop)",
-        "price": "od 490 € godišnje",
         "description": "Jednostavna prodavnica sa podrškom za proizvode, narudžbe i plaćanja. Mogućnost dodatnih funkcionalnosti."
       },
       "10": {
         "title": "Online prodavnica (Shop)",
-        "price": "od 590 € godišnje",
         "description": "Online prodavnica sa podrškom za proizvode, narudžbe i plaćanja. Mogućnost dodatnih funkcionalnosti."
       },
       "11": {
         "title": "Web aplikacija (App)",
-        "price": "od 990 € godišnje",
         "description": "Web aplikacija po meri sa svim potrebnim funkcionalnostima. Mogućnost dodatnih funkcionalnosti."
       },
       "12": {
         "title": "Web platforma (Platform)",
-        "price": "od 1990 € godišnje",
         "description": "Web platforma sa svim potrebnim funkcionalnostima. Mogućnost dodatnih funkcionalnosti."
       },
       "13": {
         "title": "Web portal (Portal)",
-        "price": "od 2990 € godišnje",
         "description": "Web portal sa svim potrebnim funkcionalnostima. Mogućnost dodatnih funkcionalnosti."
       },
       "14": {
         "title": "Multi-vendor prodavnica (Shop)",
-        "price": "od 890 € godišnje",
         "description": "Multi-vendor platforma sa podrškom za više prodavaca, upravljanje proizvodima, narudžbama i plaćanjima. Mogućnost dodatnih funkcionalnosti. Ako želiš Amazon ili eBay sajt, ovo je idealno rešenje."
       },
       "15": {
         "title": "Web servis - API osnovno (Service)",
-        "price": "od 3990 € godišnje",
         "description": "Web servis sa svim potrebnim funkcionalnostima. Mogućnost dodatnih funkcionalnosti."
       },
       "16": {
         "title": "Web sistem (System)",
-        "price": "od 4990 € godišnje",
         "description": "Web sistem sa svim potrebnim funkcionalnostima. Mogućnost dodatnih funkcionalnosti."
       },
       "17": {
         "title": "Web rešenje (Solution)",
-        "price": "od 5990 € godišnje",
         "description": "Web rešenje sa svim potrebnim funkcionalnostima. Mogućnost dodatnih funkcionalnosti."
       },
       "18": {
         "title": "Profesionalni logo dizajn",
-        "price": "od 10 €",
         "description": "Izrada logotipa putem AI + Canva uz konsultaciju. Finalni fajlovi: PNG, SVG, PDF."
       },
       "19": {
         "title": "Tehnička podrška (mesečna)",
-        "price": "od 10 € mesečno",
         "description": "Ažuriranje sajta, sigurnost, SEO preporuke, dodavanje slika ili sekcija – 1h podrške mesečno."
       },
       "20": {
         "title": "Održavanje sajta (po intervenciji)",
-        "price": "od 25 €/sat",
         "description": "Jednokratna pomoć: upload sadržaja, izmena teksta, SEO optimizacija, backup sajta itd."
       },
       "21": {
         "title": "Online prevodi (Translations)",
-        "price": "dogovor",
         "description": "Online prevodi svih vrsta tekstova, sa mogućnošću prilagođavanja specifičnim potrebama klijenata."
       },
       "22": {
         "title": "SEO optimizacija",
-        "price": "od 50 € mesečno",
         "description": "Optimizacija sajta za pretraživače, analiza ključnih reči, izveštaji i preporuke."
       },
       "23": {
         "title": "Društvene mreže (Social Media)",
-        "price": "od 40 € mesečno",
         "description": "Upravljanje profilima na društvenim mrežama, kreiranje sadržaja, analitika."
       }
     },
@@ -4601,8 +4533,8 @@
     "proSiteButton": "🚀 Kreiraj svoju PRO prezentaciju",
     "title_free": "FREE - besplatna varijanta",
     "title_pro": "PRO - plaćena varijanta",
-    "description_free": "Primer besplatne verzije. Dodatna izrada logoa 990,00 din",
-    "description_pro": "Primer pro prezentacije, sa izradom logoa. Cena od 10 € do 50 € u zavisnosti od nivoa dodatnih usluga. Moguća kupovina domena po najpovoljnijim uslovima."
+    "description_free": "Primer besplatne verzije. Opcioni logo dizajn: od {logoPrice} po logotipu.",
+    "description_pro": "Primer poslovne prezentacije. Osnovni nivoi od {proRange} godišnje; sadržaj i dodatne usluge prema izabranom nivou. Domen i hosting ugovaraju se zasebno."
   },
   "demoBox": {
     "demo_button": "Pogledajte prezentaciju"
@@ -4631,7 +4563,7 @@
       "contact": "Kontakt"
     },
     "activity": "📋 Opis delatnosti",
-    "note": "Ova prezentacija je deo PRO paketa i može se dodatno uređivati nakon uplate (10 € / godišnje).",
+    "note": "Primer PRO prezentacije. Osnovna usluga od {starterPrice} godišnje; dostupnost funkcija zavisi od izabranog nivoa.",
     "video": "🎥 Video prezentacija",
     "pdf": "📄 Priloženi dokument",
     "contact": "📞 Kontakt",
@@ -4655,7 +4587,7 @@
       "contact": "Kontakt"
     },
     "activity": "📋 Opis delatnosti",
-    "note": "Ovo je PRO prezentacija – sadržaj se može uređivati nakon aktivacije (10 € / godišnje).",
+    "note": "Primer PRO prezentacije. Osnovna usluga od {starterPrice} godišnje; dostupnost funkcija zavisi od izabranog nivoa.",
     "video": "🎥 Video",
     "pdf": "📄 Priloženi dokument",
     "contact": "📬 Kontakt",
@@ -4676,7 +4608,7 @@
       "contact": "Kontakt"
     },
     "activity": "📋 Opis delatnosti",
-    "note": "Ovo je PRO prezentacija – dodatna izmena je moguća nakon uplate (10 € / godišnje).",
+    "note": "Primer PRO prezentacije. Osnovna usluga od {starterPrice} godišnje; dostupnost funkcija zavisi od izabranog nivoa.",
     "video": "🎥 Video prezentacija",
     "pdf": "📄 Priloženi dokument",
     "contact": "📞 Kontakt",
@@ -4699,7 +4631,7 @@
       "contact": "Kontakt"
     },
     "activity": "📋 Opis delatnosti",
-    "note": "Ovo je PRO prezentacija – dodatna izmena je moguća nakon uplate (10 € / godišnje).",
+    "note": "Primer PRO prezentacije. Osnovna usluga od {starterPrice} godišnje; dostupnost funkcija zavisi od izabranog nivoa.",
     "video": "🎥 Video prezentacija",
     "pdf": "📄 Priloženi dokument",
     "contact": "📞 Kontakt",
@@ -4722,7 +4654,7 @@
       "contact": "Kontakt"
     },
     "activity": "📋 Opis delatnosti",
-    "note": "Ovo je PRO prezentacija – dodatna izmena je moguća nakon uplate (10 € / godišnje).",
+    "note": "Primer PRO prezentacije. Osnovna usluga od {starterPrice} godišnje; dostupnost funkcija zavisi od izabranog nivoa.",
     "video": "🎥 Video prezentacija",
     "pdf": "📄 Priloženi dokument",
     "contact": "📞 Kontakt",
@@ -4809,11 +4741,11 @@
       "fetch": "⚠️ Nije moguće učitati podatke iz šablona."
     },
     "plans": {
-      "starter": "Starter (10 € godišnje)",
-      "basic": "Basic (20 € godišnje)",
-      "pro": "Pro (30 € godišnje)",
-      "premium": "Premium (40 € godišnje)",
-      "business": "Business (50 € godišnje)"
+      "starter": "Starter (od {starterPrice} godišnje)",
+      "basic": "Basic (od {basicPrice} godišnje)",
+      "pro": "Pro (od {proPrice} godišnje)",
+      "premium": "Premium (od {premiumPrice} godišnje)",
+      "business": "Business (od {businessPrice} godišnje)"
     }
   },
   "adminSites": {
@@ -5364,4 +5296,46 @@
   }
 }
 
+,
+  "serviceCatalog": {
+  "note": "Sve brojčane cene su početne, u RSD. Predračun za osnovnu uslugu, a za individualni obim posebna ponuda.",
+  "loading": "Učitavanje cenovnika…",
+  "unavailable": "Cene trenutno nisu dostupne. Pokušajte ponovo.",
+  "negotiated": "Po dogovoru",
+  "from": "od",
+  "projectTerms": "Individualna izrada, jednokratno. Hosting i održavanje ugovaraju se zasebno; bez automatske naplate ili obnove.",
+  "baseScope": "Početna cena za navedenu osnovnu uslugu. Za dodatni ili neodređeni obim zatražite ponudu.",
+  "review": "Korpa je prešla na važeći RSD cenovnik ili je cenovnik promenjen. Pregledajte cene, periode i stavke izuzete iz zbira pre slanja.",
+  "confirm": "Pregledao/la sam i prihvatam ove RSD cene",
+  "previous": "Ranije sačuvano",
+  "previousPeriod": "prethodni model obračuna; pogledajte važeći period iznad",
+  "excluded": "Stavke za ponudu i nepoznate/neispravne stavke nisu uključene u zbir. Nepoznate ili neispravne stavke treba rešiti ili ukloniti pre slanja.",
+  "payment": "Uplata na poslovni račun. Plaća se samo izabrana količina i period osnovne usluge. Nema automatske obnove ni naplate.",
+  "units": {
+    "year": "godišnji period",
+    "month": "mesec",
+    "hour": "sat",
+    "logo": "logotip",
+    "project": "projekat",
+    "quote": "po dogovoru"
+  },
+  "periods": {
+    "year": "godišnje",
+    "month": "mesečno",
+    "hour": "po satu",
+    "logo": "po logotipu",
+    "once": "jednokratno",
+    "quote": "po dogovoru"
+  },
+  "status": {
+    "loading": "Provera važećeg cenovnika.",
+    "quote": "Potrebna je ponuda. Stavka je sačuvana, bez uključivanja u zbir.",
+    "unknown": "Nepoznata šifra: nije moguće bezbedno obračunati ovu stavku.",
+    "invalid": "Količina mora biti ceo broj od 1 do 100."
+  },
+  "hostingTitle": "Domen i hosting — posebna ponuda",
+  "hostingQuote": "Domen i hosting ugovaraju se zasebno, prema potrebama projekta.",
+  "maintenanceQuote": "Održavanje se ugovara zasebno; nema automatskog dodavanja ili obnove.",
+  "freeWebsite": "Osnovna izrada prema uslovima besplatne ponude."
+}
 }

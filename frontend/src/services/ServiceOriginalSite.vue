@@ -6,13 +6,13 @@
     <section class="relative">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-32 pb-10 md:pt-40 text-center">
         <div class="inline-flex font-medium bg-clip-text text-transparent bg-gradient-to-r from-purple-500 to-purple-200 pb-3">
-          🎨 {{ $t('service.original.badge') }}
+          🎨 {{ serviceText('service.original.badge') }}
         </div>
         <h1 class="h1 bg-clip-text text-transparent bg-gradient-to-r from-slate-200/60 via-slate-200 to-slate-200/60 pb-6">
-          {{ $t('service.original.title') }}
+          {{ serviceText('service.original.title') }}
         </h1>
         <p class="text-slate-400 max-w-2xl mx-auto text-lg">
-          {{ $t('service.original.subtitle') }}
+          {{ serviceText('service.original.subtitle') }}
         </p>
       </div>
 
@@ -25,9 +25,9 @@
     <section class="relative py-16 px-6 max-w-5xl mx-auto">
       <div class="text-slate-400 space-y-6 text-lg">
         <p v-for="i in 6" :key="i">
-          <span>{{ $t(`service.original.points.${i}.icon`) }}</span>
-          <strong> {{ $t(`service.original.points.${i}.title`) }} </strong>
-          {{ $t(`service.original.points.${i}.text`) }}
+          <span>{{ serviceText(`service.original.points.${i}.icon`) }}</span>
+          <strong> {{ serviceText(`service.original.points.${i}.title`) }} </strong>
+          {{ serviceText(`service.original.points.${i}.text`) }}
         </p>
       </div>
     </section>
@@ -38,7 +38,7 @@
         to="/contact"
         class="inline-block bg-purple-600 hover:bg-purple-700 text-white font-bold px-6 py-3 rounded shadow transition"
       >
-        {{ $t('service.original.cta') }}
+        {{ serviceText('service.original.cta') }}
       </router-link>
     </section>
 
@@ -49,11 +49,13 @@
 
 
 <script>
+import { servicePricingMixin } from '@/utils/ServiceCatalog'
 import Header from '../partials/Header.vue'
 import Footer from '../partials/Footer.vue'
 import SupportCTA from '../partials/SupportCTA.vue'
 
 export default {
+  mixins: [servicePricingMixin],
   name: 'ServiceOriginalSite',
   components: {
     Header,

@@ -23,6 +23,13 @@ class InvoiceRequest extends Model
         'total_cents',  // Legacy: EUR cents; software: native minor units (see snapshot)
     ];
 
+    protected $appends = ['pricing_version'];
+
+    public function getPricingVersionAttribute(): string
+    {
+        return $this->software_snapshot['pricing_version'] ?? ($this->software_snapshot ? ($this->software_snapshot['document_type'] ?? 'software_package') : 'legacy-eur-v1');
+    }
+
     protected $casts = [
         'items'       => 'array',
         'software_snapshot' => 'array',
@@ -133,14 +140,16 @@ class InvoiceRequest extends Model
 
         $path = $this->pdfRelativePath();
 
-        if (!$force && Storage::exists($path)) {
+        if ((!$force || !$this->software_snapshot) && Storage::exists($path)) {
             return; // već postoji – ne renderujemo ponovo
         }
 
         // Render
-        $view = ($this->software_snapshot['document_type'] ?? null) === 'web_package'
+        $view = ($this->software_snapshot['document_type'] ?? null) === 'service_order'
+            ? 'pdf.service-invoice'
+            : (($this->software_snapshot['document_type'] ?? null) === 'web_package'
             ? 'pdf.web-package'
-            : ($this->software_snapshot ? 'pdf.software-invoice' : 'pdf.invoice');
+            : ($this->software_snapshot ? 'pdf.software-invoice' : 'pdf.invoice'));
         $pdf = Pdf::loadView($view, ['invoice' => $this]);
 
         // Snimi

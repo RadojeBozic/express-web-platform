@@ -14,9 +14,9 @@
         <h1 v-else class="text-xl font-bold">{{ data.name || 'Vaša firma' }}</h1>
       </div>
       <nav class="space-x-4 text-sm">
-        <a href="#about"   class="hover:underline text-gray-600">{{ $t('businessPreviewPro.nav.about') }}</a>
-        <a href="#ponuda"  class="hover:underline text-gray-600">{{ $t('businessPreviewPro.nav.offer') }}</a>
-        <a href="#kontakt" class="hover:underline text-gray-600">{{ $t('businessPreviewPro.nav.contact') }}</a>
+        <a href="#about"   class="hover:underline text-gray-600">{{ serviceText('businessPreviewPro.nav.about') }}</a>
+        <a href="#ponuda"  class="hover:underline text-gray-600">{{ serviceText('businessPreviewPro.nav.offer') }}</a>
+        <a href="#kontakt" class="hover:underline text-gray-600">{{ serviceText('businessPreviewPro.nav.contact') }}</a>
       </nav>
     </header>
 
@@ -39,7 +39,7 @@
 
     <!-- Opis delatnosti -->
     <section v-if="isNonEmpty(data.description)" class="mb-10">
-      <h2 class="text-xl font-semibold mb-2 text-blue-800">{{ $t('businessPreviewPro.activity') }}</h2>
+      <h2 class="text-xl font-semibold mb-2 text-blue-800">{{ serviceText('businessPreviewPro.activity') }}</h2>
       <p class="text-gray-700 text-sm whitespace-pre-line break-words">
         {{ data.description }}
       </p>
@@ -66,7 +66,7 @@
     <!-- Ponuda -->
     <section id="ponuda" class="mb-10" v-if="normalizedOfferItems.length">
       <h2 class="text-2xl font-semibold mb-4 text-blue-800">
-        {{ data.offer_title || $t('businessPreview.offerTitle') }}
+        {{ data.offer_title || serviceText('businessPreview.offerTitle') }}
       </h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div
@@ -89,7 +89,7 @@
 
     <!-- Video -->
     <section v-if="embedVideoUrl" class="my-10">
-      <h2 class="text-2xl font-semibold mb-4 text-blue-800">{{ $t('businessPreviewPro.video') }}</h2>
+      <h2 class="text-2xl font-semibold mb-4 text-blue-800">{{ serviceText('businessPreviewPro.video') }}</h2>
       <div class="aspect-w-16 aspect-h-9">
         <iframe
           :src="embedVideoUrl"
@@ -106,7 +106,7 @@
 
     <!-- PDF -->
     <section v-if="data.pdf_file" class="my-10">
-      <h2 class="text-2xl font-semibold mb-4 text-blue-800">{{ $t('businessPreviewPro.pdf') }}</h2>
+      <h2 class="text-2xl font-semibold mb-4 text-blue-800">{{ serviceText('businessPreviewPro.pdf') }}</h2>
       <iframe
         :src="getFileUrl(data.pdf_file)"
         width="100%"
@@ -122,19 +122,19 @@
           target="_blank"
           rel="noopener noreferrer"
           class="text-blue-700 hover:underline"
-        >{{ $t('businessPreviewPro.openPdfInNewTab') || 'Otvori PDF u novom tabu' }}</a>
+        >{{ serviceText('businessPreviewPro.openPdfInNewTab') || 'Otvori PDF u novom tabu' }}</a>
         <span class="mx-1 text-gray-400">|</span>
         <a
           :href="getFileUrl(data.pdf_file)"
           download
           class="text-blue-700 hover:underline"
-        >{{ $t('businessPreviewPro.downloadPdf') || 'Preuzmi PDF' }}</a>
+        >{{ serviceText('businessPreviewPro.downloadPdf') || 'Preuzmi PDF' }}</a>
       </div>
     </section>
 
     <!-- Kontakt -->
     <section id="kontakt" class="my-10">
-      <h2 class="text-2xl font-semibold mb-4 text-blue-800">{{ $t('businessPreviewPro.contact') }}</h2>
+      <h2 class="text-2xl font-semibold mb-4 text-blue-800">{{ serviceText('businessPreviewPro.contact') }}</h2>
       <div class="text-sm space-y-2 text-gray-700">
         <p v-if="isNonEmpty(data.address)"><strong>Adresa:</strong> {{ data.address }}</p>
         <p v-if="isNonEmpty(data.phone)"><strong>Telefon:</strong> {{ data.phone }}</p>
@@ -161,7 +161,7 @@
 
     <!-- Društvene mreže -->
     <section class="mb-6 text-center">
-      <p class="text-sm mb-2 text-gray-700">{{ $t('businessPreviewPro.social') }}</p>
+      <p class="text-sm mb-2 text-gray-700">{{ serviceText('businessPreviewPro.social') }}</p>
       <div class="flex justify-center gap-6 text-2xl text-gray-600">
         <a
           :href="isValidUrl(data.facebook) ? data.facebook : fallbackFacebook"
@@ -187,13 +187,15 @@
     <!-- Footer -->
     <footer class="text-center text-sm text-gray-500 pt-4 border-t border-gray-300 mt-10">
       © {{ currentYear }} {{ data.name || 'Vaša firma' }} —
-      <a href="#page-top" class="text-purple-600 hover:underline">{{ $t('businessPreviewPro.backToTop') }}</a>
+      <a href="#page-top" class="text-purple-600 hover:underline">{{ serviceText('businessPreviewPro.backToTop') }}</a>
     </footer>
   </div>
 </template>
 
 <script>
+import { servicePricingMixin } from '@/utils/ServiceCatalog'
 export default {
+  mixins: [servicePricingMixin],
   name: 'BusinessPreviewPro',
   props: {
     data: { type: Object, required: true }

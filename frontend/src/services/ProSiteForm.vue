@@ -3,9 +3,9 @@
     <Header />
 
     <div class="min-h-screen bg-slate-900 text-white py-10 px-4 flex flex-col items-center">
-      <h1 class="text-3xl font-bold mb-6 text-center mt-8">🚀 {{ $t('proform.title') }}</h1>
+      <h1 class="text-3xl font-bold mb-6 text-center mt-8">🚀 {{ serviceText('proform.title') }}</h1>
       <p class="text-slate-400 mb-8 text-center max-w-2xl text-sm">
-        {{ $t('proform.note') }} <span class="text-red-400">*</span>
+        {{ serviceText('proform.note') }} <span class="text-red-400">*</span>
       </p>
 
       <form @submit.prevent="submitForm" class="bg-slate-800 p-6 rounded-lg shadow max-w-3xl w-full space-y-6">
@@ -16,7 +16,7 @@
             @click="showHelp = !showHelp"
             class="mb-4 text-blue-400 hover:text-blue-200 underline-none font-medium transition cursor-pointer"
           >
-            ❓ {{ $t('proform.help.toggle') }}
+            ❓ {{ serviceText('proform.help.toggle') }}
           </button>
 
           <div
@@ -25,21 +25,21 @@
           >
             <div class="absolute -top-2 left-4 w-4 h-4 bg-blue-100 border-l border-t border-blue-300 rotate-45"></div>
             <p class="text-sm whitespace-pre-line">
-              {{ $t('proform.help.text') }}
+              {{ serviceText('proform.help.text') }}
             </p>
           </div>
         </div>
 
         <!-- ŠABLON + demo/pre-fill kontrole -->
         <div class="space-y-3">
-          <label class="block mb-1">{{ $t('proform.sections.template') }} *</label>
+          <label class="block mb-1">{{ serviceText('proform.sections.template') }} *</label>
           <div class="flex gap-2 items-center flex-wrap">
             <select v-model="form.template" required class="input cursor-pointer">
-              <option value="klasicni-pro">{{ $t('proform.templates.classic') }}</option>
-              <option value="moderni-pro">{{ $t('proform.templates.modern') }}</option>
-              <option value="galerija-pro">{{ $t('proform.templates.gallery') }}</option>
-              <option value="biznis-pro">{{ $t('proform.templates.biznis') }}</option>
-              <option value="dark-pro">{{ $t('proform.templates.dark') }}</option>
+              <option value="klasicni-pro">{{ serviceText('proform.templates.classic') }}</option>
+              <option value="moderni-pro">{{ serviceText('proform.templates.modern') }}</option>
+              <option value="galerija-pro">{{ serviceText('proform.templates.gallery') }}</option>
+              <option value="biznis-pro">{{ serviceText('proform.templates.biznis') }}</option>
+              <option value="dark-pro">{{ serviceText('proform.templates.dark') }}</option>
             </select>
 
             <!-- (Re)popuni polja iz šablona (ne dira polja koja već imaju vrednost) -->
@@ -66,13 +66,13 @@
 
         <!-- PLAN USLUGE -->
         <div class="space-y-2">
-          <label class="block mb-1">{{ $t('proform.sections.plan') }} *</label>
+          <label class="block mb-1">{{ serviceText('proform.sections.plan') }} *</label>
           <select v-model="form.plan" required class="input cursor-pointer">
-            <option value="starter">{{ $t('proform.plans.starter') }}</option>
-            <option value="basic">{{ $t('proform.plans.basic') }}</option>
-            <option value="pro">{{ $t('proform.plans.pro') }}</option>
-            <option value="premium">{{ $t('proform.plans.premium') }}</option>
-            <option value="business">{{ $t('proform.plans.business') }}</option>
+            <option value="starter">{{ serviceText('proform.plans.starter') }}</option>
+            <option value="basic">{{ serviceText('proform.plans.basic') }}</option>
+            <option value="pro">{{ serviceText('proform.plans.pro') }}</option>
+            <option value="premium">{{ serviceText('proform.plans.premium') }}</option>
+            <option value="business">{{ serviceText('proform.plans.business') }}</option>
           </select>
 
           <div class="text-xs text-slate-400">
@@ -88,62 +88,62 @@
 
         <!-- 📇 OPŠTI PODACI -->
         <fieldset>
-          <legend class="text-xl font-semibold text-purple-400 mb-4">📇 {{ $t('proform.sections.general') }}</legend>
+          <legend class="text-xl font-semibold text-purple-400 mb-4">📇 {{ serviceText('proform.sections.general') }}</legend>
           <div class="space-y-4">
-            <input v-model="form.name" required maxlength="255" :placeholder="$t('proform.fields.name')" class="input cursor-pointer" />
-            <textarea v-model="form.description" required maxlength="1000" :placeholder="$t('proform.fields.description')" rows="3" class="input cursor-pointer" />
+            <input v-model="form.name" required maxlength="255" :placeholder="serviceText('proform.fields.name')" class="input cursor-pointer" />
+            <textarea v-model="form.description" required maxlength="1000" :placeholder="serviceText('proform.fields.description')" rows="3" class="input cursor-pointer" />
             <div class="flex gap-2 items-start">
-              <input v-model="form.email" required type="email" :placeholder="$t('proform.fields.email')" class="input cursor-pointer" />
+              <input v-model="form.email" required type="email" :placeholder="serviceText('proform.fields.email')" class="input cursor-pointer" />
               <!-- Ostavili smo generičan AiHelper ovde; prompt malo pojačan -->
               <AiHelper :prompt="promptGeneral()" />
             </div>
-            <input v-model="form.phone" required maxlength="50" :placeholder="$t('proform.fields.phone')" class="input cursor-pointer" />
-            <input v-model="form.facebook" maxlength="255" :placeholder="$t('proform.fields.facebook')" class="input cursor-pointer" />
-            <input v-model="form.instagram" maxlength="255" :placeholder="$t('proform.fields.instagram')" class="input cursor-pointer" />
-            <label class="block text-sm mb-1 cursor-pointer">{{ $t('proform.fields.logo') }}</label>
+            <input v-model="form.phone" required maxlength="50" :placeholder="serviceText('proform.fields.phone')" class="input cursor-pointer" />
+            <input v-model="form.facebook" maxlength="255" :placeholder="serviceText('proform.fields.facebook')" class="input cursor-pointer" />
+            <input v-model="form.instagram" maxlength="255" :placeholder="serviceText('proform.fields.instagram')" class="input cursor-pointer" />
+            <label class="block text-sm mb-1 cursor-pointer">{{ serviceText('proform.fields.logo') }}</label>
             <input type="file" accept="image/*" @change="e => handleFile(e, 'logo')" class="cursor-pointer" />
           </div>
         </fieldset>
 
         <!-- 🎯 HERO -->
         <fieldset>
-          <legend class="text-xl font-semibold text-purple-400 mb-4">🎯 {{ $t('proform.sections.hero') }}</legend>
+          <legend class="text-xl font-semibold text-purple-400 mb-4">🎯 {{ serviceText('proform.sections.hero') }}</legend>
           <div class="space-y-4">
-            <label>{{ $t('proform.fields.heroImage') }} <span class="text-red-400 cursor-pointer">*</span></label>
+            <label>{{ serviceText('proform.fields.heroImage') }} <span class="text-red-400 cursor-pointer">*</span></label>
             <input type="file" :required="!isSample" accept="image/*" @change="e => handleFile(e, 'heroImage')" class="cursor-pointer"/>
-            <input v-model="form.heroTitle" required maxlength="255" :placeholder="$t('proform.fields.heroTitle')" class="input cursor-pointer" />
-            <textarea v-model="form.heroSubtitle" required maxlength="250" :placeholder="$t('proform.fields.heroSubtitle')" rows="3" class="input cursor-pointer" />
+            <input v-model="form.heroTitle" required maxlength="255" :placeholder="serviceText('proform.fields.heroTitle')" class="input cursor-pointer" />
+            <textarea v-model="form.heroSubtitle" required maxlength="250" :placeholder="serviceText('proform.fields.heroSubtitle')" rows="3" class="input cursor-pointer" />
             <AiHelper v-if="allowAiHero" :prompt="promptHero()" />
           </div>
         </fieldset>
 
         <!-- 👥 O NAMA -->
         <fieldset>
-          <legend class="text-xl font-semibold text-purple-400 mb-4">👥 {{ $t('proform.sections.about') }}</legend>
+          <legend class="text-xl font-semibold text-purple-400 mb-4">👥 {{ serviceText('proform.sections.about') }}</legend>
           <div class="space-y-4">
-            <label>{{ $t('proform.fields.aboutImage') }} <span class="text-red-400 cursor-pointer">*</span></label>
+            <label>{{ serviceText('proform.fields.aboutImage') }} <span class="text-red-400 cursor-pointer">*</span></label>
             <input type="file" :required="!isSample" accept="image/*" @change="e => handleFile(e, 'aboutImage')" class="cursor-pointer" />
-            <input v-model="form.aboutTitle" required maxlength="255" :placeholder="$t('proform.fields.aboutTitle')" class="input cursor-pointer" />
-            <textarea v-model="form.aboutText" required maxlength="1000" :placeholder="$t('proform.fields.aboutText')" rows="4" class="input cursor-pointer"/>
+            <input v-model="form.aboutTitle" required maxlength="255" :placeholder="serviceText('proform.fields.aboutTitle')" class="input cursor-pointer" />
+            <textarea v-model="form.aboutText" required maxlength="1000" :placeholder="serviceText('proform.fields.aboutText')" rows="4" class="input cursor-pointer"/>
             <AiHelper v-if="allowAiAbout" :prompt="promptAbout()" />
           </div>
         </fieldset>
 
         <!-- 🛍️ NAŠA PONUDA -->
         <fieldset>
-          <legend class="text-xl font-semibold text-purple-400 mb-4">🛍️ {{ $t('proform.sections.offer') }}</legend>
+          <legend class="text-xl font-semibold text-purple-400 mb-4">🛍️ {{ serviceText('proform.sections.offer') }}</legend>
           <div class="space-y-4">
-            <input v-model="form.offerTitle" required maxlength="255" :placeholder="$t('proform.fields.offerTitle')" class="input cursor-pointer" />
+            <input v-model="form.offerTitle" required maxlength="255" :placeholder="serviceText('proform.fields.offerTitle')" class="input cursor-pointer" />
             <div class="space-y-2">
               <div v-for="(item, index) in form.offerItems" :key="index" class="space-y-2 border border-slate-600 p-3 rounded cursor-pointer">
-                <input v-model="item.title" required maxlength="255" :placeholder="$t('proform.fields.offerItemTitle')" class="input cursor-pointer" />
+                <input v-model="item.title" required maxlength="255" :placeholder="serviceText('proform.fields.offerItemTitle')" class="input cursor-pointer" />
                 <input type="file" :required="!isSample" accept="image/*" @change="e => handleOfferImageUpload(e, index)" class="cursor-pointer" />
                 <button v-if="form.offerItems.length > 1" type="button" @click="removeItem(index)" class="text-red-400 text-sm hover:text-red-600 cursor-pointer">
-                  {{ $t('proform.fields.remove') }}
+                  {{ serviceText('proform.fields.remove') }}
                 </button>
               </div>
               <button type="button" @click="addItem" class="text-sm text-purple-300 hover:text-purple-500 cursor-pointer">
-                {{ $t('proform.fields.addOffer') }}
+                {{ serviceText('proform.fields.addOffer') }}
               </button>
             </div>
           </div>
@@ -151,14 +151,14 @@
 
         <!-- 📎 DODATNI SADRŽAJ -->
         <fieldset>
-          <legend class="text-xl font-semibold text-purple-400 mb-4">📎 {{ $t('proform.sections.extra') }}</legend>
+          <legend class="text-xl font-semibold text-purple-400 mb-4">📎 {{ serviceText('proform.sections.extra') }}</legend>
           <div class="space-y-4">
-            <label>{{ $t('proform.fields.pdfDocument') }}</label>
+            <label>{{ serviceText('proform.fields.pdfDocument') }}</label>
             <input type="file" accept="application/pdf" @change="e => handleFile(e, 'pdfDocument')" />
-            <input v-model="form.youtubeLink" maxlength="255" :placeholder="$t('proform.fields.youtube')" class="input cursor-pointer" />
+            <input v-model="form.youtubeLink" maxlength="255" :placeholder="serviceText('proform.fields.youtube')" class="input cursor-pointer" />
 
             <div v-if="allowAiPdf">
-              <h3 class="text-sm font-semibold text-purple-400">📄 {{ $t('aihelper.pdfSuggestion') }}</h3>
+              <h3 class="text-sm font-semibold text-purple-400">📄 {{ serviceText('aihelper.pdfSuggestion') }}</h3>
               <AiHelper :prompt="promptPdf()" />
             </div>
           </div>
@@ -166,32 +166,32 @@
 
         <!-- 📬 KONTAKT PODACI -->
         <fieldset>
-          <legend class="text-xl font-semibold text-purple-400 mb-4">📬 {{ $t('proform.sections.contact') }}</legend>
+          <legend class="text-xl font-semibold text-purple-400 mb-4">📬 {{ serviceText('proform.sections.contact') }}</legend>
           <div class="space-y-4">
-            <input v-model="form.address_city" required maxlength="255" :placeholder="$t('proform.fields.city')" class="input cursor-pointer" />
-            <input v-model="form.address_street" required maxlength="255" :placeholder="$t('proform.fields.street')" class="input cursor-pointer" />
-            <input v-model="form.google_map_link" maxlength="255" :placeholder="$t('proform.fields.map')" class="input cursor-pointer" />
-            <input v-model="form.phone2" maxlength="50" :placeholder="$t('proform.fields.phone2')" class="input cursor-pointer" />
-            <input v-model="form.phone3" maxlength="50" :placeholder="$t('proform.fields.phone3')" class="input cursor-pointer" />
-            <input v-model="form.email2" maxlength="255" :placeholder="$t('proform.fields.email2')" class="input cursor-pointer" />
-            <input v-model="form.email3" maxlength="255" :placeholder="$t('proform.fields.email3')" class="input cursor-pointer" />
+            <input v-model="form.address_city" required maxlength="255" :placeholder="serviceText('proform.fields.city')" class="input cursor-pointer" />
+            <input v-model="form.address_street" required maxlength="255" :placeholder="serviceText('proform.fields.street')" class="input cursor-pointer" />
+            <input v-model="form.google_map_link" maxlength="255" :placeholder="serviceText('proform.fields.map')" class="input cursor-pointer" />
+            <input v-model="form.phone2" maxlength="50" :placeholder="serviceText('proform.fields.phone2')" class="input cursor-pointer" />
+            <input v-model="form.phone3" maxlength="50" :placeholder="serviceText('proform.fields.phone3')" class="input cursor-pointer" />
+            <input v-model="form.email2" maxlength="255" :placeholder="serviceText('proform.fields.email2')" class="input cursor-pointer" />
+            <input v-model="form.email3" maxlength="255" :placeholder="serviceText('proform.fields.email3')" class="input cursor-pointer" />
           </div>
         </fieldset>
 
         <!-- CTA -->
         <button type="submit" :disabled="loading" class="w-full bg-purple-600 hover:bg-purple-700 py-3 px-4 rounded text-white font-semibold">
-          {{ loading ? $t('proform.loading') : $t('proform.submit') }}
+          {{ loading ? serviceText('proform.loading') : serviceText('proform.submit') }}
         </button>
 
         <p class="text-slate-400 text-xs mt-2 text-center">
-          ℹ️ {{ $t('proform.noticeAfterSubmit') }}
+          ℹ️ {{ serviceText('proform.noticeAfterSubmit') }}
         </p>
 
-        <p v-if="successMessage" class="text-green-400 text-sm mt-4">{{ $t('proform.success') }}</p>
-        <p v-if="errorMessage" class="text-red-400 text-sm mt-4">{{ $t('proform.error') }}</p>
+        <p v-if="successMessage" class="text-green-400 text-sm mt-4">{{ serviceText('proform.success') }}</p>
+        <p v-if="errorMessage" class="text-red-400 text-sm mt-4">{{ serviceText('proform.error') }}</p>
 
         <p v-if="resData?.slug" class="text-blue-400 text-sm mt-2">
-          {{ $t('proform.preview') }}
+          {{ serviceText('proform.preview') }}
           <a :href="`/prezentacije/${resData.slug}`" class="underline cursor-pointer" target="_blank">{{ resData.slug }}</a>
         </p>
       </form>
@@ -202,6 +202,7 @@
 </template>
 
 <script>
+import { servicePricingMixin } from '@/utils/ServiceCatalog'
 import Header from '../partials/Header.vue'
 import Footer from '../partials/Footer.vue'
 import AiHelper from '../partials/AiHelper.vue'
@@ -257,6 +258,7 @@ const TEMPLATE_PRESETS = {
 }
 
 export default {
+  mixins: [servicePricingMixin],
   name: 'ProSiteForm',
   components: { Header, Footer, AiHelper },
   data() {

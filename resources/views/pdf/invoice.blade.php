@@ -22,7 +22,7 @@
     use Carbon\Carbon;
 
     // Datumi
-    $today   = Carbon::now();
+    $today   = $invoice->created_at ? $invoice->created_at->copy() : Carbon::now();
     $dueDate = $today->copy()->addDays(3);
 
     // Kurs konverzije (fiksni za profakturu)

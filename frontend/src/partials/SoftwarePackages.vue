@@ -11,7 +11,7 @@
       <div class="mb-6 max-w-3xl">
         <h3 class="text-2xl font-semibold mb-3">{{ productName(product) }}</h3>
         <p class="text-slate-400 mb-3 text-sm leading-relaxed">{{ t('software.' + product + 'Note') }}</p>
-        <a :href="sources[product]" target="_blank" rel="noopener noreferrer" class="text-purple-300 underline text-sm">{{ t('software.source') }} ↗</a>
+        <a :href="sources[product]" target="_blank" rel="noopener noreferrer" class="text-purple-300 underline text-sm">{{ t(product === 'ekomplet' ? 'software.packagesTrial' : 'software.packagesLink') }} ↗</a>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
         <article v-for="group in groups(product)" :key="group.key" :data-plan-code="chosen(group).code" class="min-w-0 flex flex-col rounded-xl border border-slate-700 bg-slate-900 p-5 hover:border-purple-400/60 transition">

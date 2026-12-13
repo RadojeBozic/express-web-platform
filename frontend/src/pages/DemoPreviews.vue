@@ -1,9 +1,11 @@
 <script>
+import { servicePricingMixin } from '@/utils/ServiceCatalog'
 import DemoBox from '../components/DemoBox.vue'
 import Header from '../partials/Header.vue'
 import Footer from '../partials/Footer.vue'
 
 export default {
+  mixins: [servicePricingMixin],
   name: 'DemoPreviews',
   components: { DemoBox, Header, Footer },
   computed: {
@@ -44,10 +46,10 @@ export default {
   },
   methods: {
     tFree(name) {
-      return `🏡 ${name} / ${this.$t('demoPreviews.title_free')}`
+      return `🏡 ${name} / ${this.serviceText('demoPreviews.title_free')}`
     },
     tPro(name) {
-      return `🏡 ${name} / ${this.$t('demoPreviews.title_pro')}`
+      return `🏡 ${name} / ${this.serviceText('demoPreviews.title_pro')}`
     },
   },
 }
@@ -60,17 +62,17 @@ export default {
     <section class="min-h-screen bg-slate-900 text-white py-16 px-4 sm:px-6">
       <div class="max-w-6xl mx-auto">
         <h1 class="text-3xl font-bold text-center mb-6 mt-[100px]">
-          {{ $t('demoPreviews.title') }}
+          {{ serviceText('demoPreviews.title') }}
         </h1>
 
         <p class="text-slate-400 text-center mb-12 max-w-2xl mx-auto">
-          {{ $t('demoPreviews.subtitle') }}
+          {{ serviceText('demoPreviews.subtitle') }}
         </p>
 
         <div class="grid md:grid-cols-2 gap-6">
           <template v-for="d in demos" :key="d.name">
-            <DemoBox :title="tFree(d.name)" :description="$t('demoPreviews.description_free')" :link="d.free" />
-            <DemoBox :title="tPro(d.name)"  :description="$t('demoPreviews.description_pro')"  :link="d.pro"  />
+            <DemoBox :title="tFree(d.name)" :description="serviceText('demoPreviews.description_free')" :link="d.free" />
+            <DemoBox :title="tPro(d.name)"  :description="serviceText('demoPreviews.description_pro')"  :link="d.pro"  />
           </template>
         </div>
 
@@ -80,14 +82,14 @@ export default {
               to="/free-site-form"
               class="bg-green-600 hover:bg-green-700 text-white px-5 py-3 rounded font-medium text-sm shadow transition"
             >
-              {{ $t('demoPreviews.freeSiteButton') }}
+              {{ serviceText('demoPreviews.freeSiteButton') }}
             </router-link>
 
             <router-link
               to="/pro-site-form"
               class="bg-yellow-500 hover:bg-yellow-600 text-slate-900 px-5 py-3 rounded font-medium text-sm shadow transition"
             >
-              {{ $t('demoPreviews.proSiteButton') }}
+              {{ serviceText('demoPreviews.proSiteButton') }}
             </router-link>
           </div>
         </div>

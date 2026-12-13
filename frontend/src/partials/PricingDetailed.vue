@@ -1,115 +1,40 @@
 <template>
-  <section class="max-w-6xl mx-auto py-12 px-4 text-white relative">
-    <div class="mb-6">
-      <h2 class="text-3xl font-bold mb-3">{{ sectionTitle || $t('pricing_global.title') }}</h2>
-      <p class="text-slate-400">{{ $t('pricing_global.note') }}</p>
-    </div>
-    <!-- Pricing list -->
-    <ul class="space-y-4">
-      <li v-for="item in visibleServices" :key="item.id"
-          class="border border-slate-700 rounded p-4 bg-slate-800 shadow hover:border-purple-500 transition">
-        <button @click="toggle(item.id - 1)" class="w-full text-left flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-center">
-          <div>
-            <span class="font-semibold text-white">{{ item.title }}</span>
-            <span class="ml-2 text-xs text-purple-400 hover:underline">[{{ $t('pricing_global.more') }}]</span>
-          </div>
-          <span class="text-sm text-slate-400">{{ item.price }}</span>
+  <section class="max-w-6xl mx-auto py-12 px-4 text-white relative" data-service-pricing>
+    <div class="mb-6"><h2 class="text-3xl font-bold mb-3">{{ sectionTitle || t('pricing_global.title') }}</h2><p class="text-slate-400">{{ t('serviceCatalog.note') }}</p></div>
+    <p v-if="error" role="alert">{{ t('serviceCatalog.unavailable') }} <button class="underline" @click="load">{{ t('webPackages.retry') }}</button></p>
+    <p v-else-if="!catalog" role="status">{{ t('serviceCatalog.loading') }}</p>
+    <ul v-else class="space-y-4">
+      <li v-for="item in visibleServices" :key="item.code" :data-service-code="item.code" class="border border-slate-700 rounded p-4 bg-slate-800 shadow hover:border-purple-500 transition">
+        <button @click="opened[item.code] = !opened[item.code]" :aria-expanded="!!opened[item.code]" class="w-full text-left flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-center">
+          <span><span class="font-semibold">{{ serviceName(item, locale) }}</span> <span class="text-xs text-purple-400">[{{ t('pricing_global.more') }}]</span></span>
+          <span class="text-sm text-slate-300"><ServicePrice :code="item.code" /></span>
         </button>
-        <transition name="fade">
-          <div v-if="item.open" class="mt-3 text-sm text-slate-300 border-t border-slate-600 pt-3">
-            <p class="mb-2">{{ item.description }}</p>
-            <button
-              @click="openRequestForm(item)"
-              class="inline-block px-3 py-1 text-sm bg-purple-600 hover:bg-purple-700 text-white rounded"
-            >
-              📩 {{ $t('pricing_global.request') }}
-            </button>
-
-            <button
-              @click="addProductToCart(item, item.id - 1)"
-              class="inline-block px-3 py-1 text-sm bg-purple-600 hover:bg-purple-700 text-white rounded"
-            >
-              {{ $t('pricingPage.addCart') }}
-            </button>
+        <div v-if="opened[item.code]" class="mt-3 text-sm text-slate-300 border-t border-slate-600 pt-3">
+          <p class="mb-2">{{ t('pricing_global.services.' + item.id + '.description', { hosting: serviceMoney(catalog.domain_hosting_estimate_minor, locale) }) }}</p>
+          <p v-if="item.mode === 'quote' && item.amount_minor" class="mb-3">{{ t('serviceCatalog.projectTerms') }}</p>
+          <p v-else-if="item.mode === 'base'" class="mb-3">{{ t('serviceCatalog.baseScope') }}</p>
+          <div class="flex flex-wrap gap-3">
+            <button @click="inquire(item)" class="px-3 py-2 bg-purple-600 hover:bg-purple-700 rounded">{{ t('pricing_global.request') }}</button>
+            <button v-if="item.mode === 'base'" @click="addToCart({ service_code: item.code, quantity: 1 })" class="px-3 py-2 bg-purple-600 hover:bg-purple-700 rounded">{{ t('pricingPage.addCart') }}</button>
           </div>
-        </transition>
+        </div>
       </li>
     </ul>
-
-    <RequestOfferModal
-      :visible="showModal"
-      :selectedService="selectedService"
-      @close="showModal = false"
-    />
+    <RequestOfferModal :visible="!!selected" :selected-service="selected ? serviceName(selected, locale) : ''" :service-code="selected?.code" @close="selected = null" />
   </section>
 </template>
-
-<script>
-import Particles from './Particles.vue'
+<script setup>
+import { ref, computed, onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { serviceCatalog as catalog, serviceCatalogError as error, loadServiceCatalog, serviceName, serviceMoney } from '@/utils/ServiceCatalog'
+import { addToCart } from '@/utils/CartService'
+import ServicePrice from './ServicePrice.vue'
 import RequestOfferModal from './RequestOfferModal.vue'
-import { addToCart } from '../utils/CartService'
-
-export default {
-  name: 'PricingDetailed',
-  props: { serviceIds: { type: Array, default: () => [] }, sectionTitle: { type: String, default: '' } },
-  computed: { visibleServices() { return this.services.filter(item => !this.serviceIds.length || this.serviceIds.includes(item.id)).map(item => ({ ...item, title: this.$t(`pricing_global.services.${item.id}.title`), price: this.$t(`pricing_global.services.${item.id}.price`), description: this.$t(`pricing_global.services.${item.id}.description`) })) } },
-  components: {
-    Particles,
-    RequestOfferModal
-
-  },
-  data() {
-    return {
-      showModal: false,
-      selectedService: '',
-      services: Array.from({ length: 23 }, (_, i) => {
-        const id = i + 1
-        return {
-          id,
-          title: this.$t(`pricing_global.services.${id}.title`),
-          price: this.$t(`pricing_global.services.${id}.price`),
-          description: this.$t(`pricing_global.services.${id}.description`),
-          open: false
-        }
-      })
-    }
-  },
-  methods: {
-    toggle(index) {
-      this.services[index].open = !this.services[index].open
-    },
-    openRequestForm(service) {
-      this.selectedService = service.title
-      this.showModal = true
-    },
-    addProductToCart(item, index) {
-      addToCart({
-        id: `svc-${index + 1}`,
-        variantKey: this.$i18n?.locale || 'sr',
-        name: item.title,
-        price: this.getPriceNumber(item.price),
-        quantity: 1
-      })
-      alert(`Dodato u korpu: ${item.title}`)
-    },
-    getPriceNumber(priceString) {
-      // Pretvara "od 20 € godišnje" u broj (npr. 20 * 100 = 2000 centi)
-      const raw = (priceString || '').toString().replace(/\s/g, '')
-      const m = raw.match(/(\d+([.,]\d{1,2})?)/)
-      if (!m) return 0
-      const normalized = m[1].replace(',', '.')
-      return Math.round(parseFloat(normalized) * 100) || 0
-    }
-  }
-}
+const props = defineProps({ serviceIds: { type: Array, default: () => [] }, sectionTitle: { type: String, default: '' } })
+const { t, locale } = useI18n()
+const opened = ref({}), selected = ref(null)
+const visibleServices = computed(() => catalog.value?.services.filter(s => !props.serviceIds.length || props.serviceIds.includes(s.id)) || [])
+function inquire(item) { selected.value = item }
+function load() { loadServiceCatalog(true).catch(() => {}) }
+onMounted(() => loadServiceCatalog().catch(() => {}))
 </script>
-
-<style scoped>
-.fade-enter-active, .fade-leave-active {
-  transition: all 0.3s ease;
-}
-.fade-enter-from, .fade-leave-to {
-  opacity: 0;
-  transform: translateY(-5px);
-}
-</style>

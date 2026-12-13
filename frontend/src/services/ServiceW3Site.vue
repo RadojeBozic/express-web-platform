@@ -18,10 +18,10 @@
         <div class="pt-32 pb-10 md:pt-40">
           <div class="text-center">
             <div class="inline-flex font-medium bg-clip-text text-transparent bg-gradient-to-r from-purple-500 to-purple-200 pb-3">
-              {{ $t('service.w3site.badge') }}
+              {{ serviceText('service.w3site.badge') }}
             </div>
             <h1 class="h1 bg-clip-text text-transparent bg-gradient-to-r from-slate-200/60 via-slate-200 to-slate-200/60 pb-6">
-              {{ $t('service.w3site.title') }}
+              {{ serviceText('service.w3site.title') }}
             </h1>
 
             <div class="inline-flex items-center justify-center relative">
@@ -41,15 +41,15 @@
         <div class="max-w-5xl mx-auto pb-20">
           <div class="max-w-3xl mx-auto text-center pb-12">
             <h2 class="h2 bg-clip-text text-transparent bg-gradient-to-r from-slate-200/60 via-slate-200 to-slate-200/60">
-              {{ $t('service.w3site.sectionTitle') }}
+              {{ serviceText('service.w3site.sectionTitle') }}
             </h2>
           </div>
           <div class="text-slate-400 space-y-6 max-w-3xl mx-auto">
-            <p>{{ $t('service.w3site.points.1') }}</p>
-            <p>{{ $t('service.w3site.points.2') }}</p>
-            <p>{{ $t('service.w3site.points.3') }}</p>
-            <p>{{ $t('service.w3site.points.4') }}</p>
-            <p>{{ $t('service.w3site.points.5') }}</p>
+            <p>{{ serviceText('service.w3site.points.1') }}</p>
+            <p>{{ serviceText('service.w3site.points.2') }}</p>
+            <p>{{ serviceText('service.w3site.points.3') }}</p>
+            <p>{{ serviceText('service.w3site.points.4') }}</p>
+            <p>{{ serviceText('service.w3site.points.5') }}</p>
           </div>
         </div>
       </div>
@@ -57,13 +57,13 @@
 
     <section class="text-center py-12 bg-slate-900 border-t border-slate-700">
       <div class="max-w-xl mx-auto">
-        <h2 class="text-xl font-semibold text-white mb-4">{{ $t('service.w3site.ctaTitle') }}</h2>
-        <p class="text-slate-400 mb-6">{{ $t('service.w3site.ctaText') }}</p>
+        <h2 class="text-xl font-semibold text-white mb-4">{{ serviceText('service.w3site.ctaTitle') }}</h2>
+        <p class="text-slate-400 mb-6">{{ serviceText('service.w3site.ctaText') }}</p>
         <router-link
           to="/contact"
           class="inline-block bg-purple-600 hover:bg-purple-700 text-white font-bold px-6 py-2 rounded"
         >
-          {{ $t('service.w3site.ctaButton') }}
+          {{ serviceText('service.w3site.ctaButton') }}
         </router-link>
       </div>
     </section>
@@ -74,12 +74,14 @@
 </template>
 
 <script>
+import { servicePricingMixin } from '@/utils/ServiceCatalog'
 import Particles from '../partials/Particles.vue'
 import Header from '../partials/Header.vue'
 import Footer from '../partials/Footer.vue'
 import SupportCTA from '../partials/SupportCTA.vue'
 
 export default {
+  mixins: [servicePricingMixin],
   name: 'ServiceW3Site',
   components: {
     Particles,

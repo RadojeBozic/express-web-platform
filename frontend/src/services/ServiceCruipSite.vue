@@ -5,13 +5,13 @@
     <section class="relative pt-32 pb-10 md:pt-40 text-center">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="inline-flex font-medium bg-clip-text text-transparent bg-gradient-to-r from-purple-500 to-purple-200 pb-3">
-          💡 {{ $t('service.cruipsite.badge') }}
+          💡 {{ serviceText('service.cruipsite.badge') }}
         </div>
         <h1 class="h1 bg-clip-text text-transparent bg-gradient-to-r from-slate-200/60 via-slate-200 to-slate-200/60 pb-6">
-          {{ $t('service.cruipsite.title') }}
+          {{ serviceText('service.cruipsite.title') }}
         </h1>
         <p class="text-slate-400 max-w-2xl mx-auto text-lg">
-          {{ $t('service.cruipsite.subtitle') }}
+          {{ serviceText('service.cruipsite.subtitle') }}
         </p>
       </div>
 
@@ -22,11 +22,11 @@
 
     <section class="relative py-16 px-6 max-w-5xl mx-auto">
       <div class="text-slate-400 space-y-6 text-lg">
-        <p>⚡ <strong>{{ $t('service.cruipsite.points.1.title') }}</strong> {{ $t('service.cruipsite.points.1.text') }}</p>
-        <p>🎯 <strong>{{ $t('service.cruipsite.points.2.title') }}</strong> {{ $t('service.cruipsite.points.2.text') }}</p>
-        <p>🎨 <strong>{{ $t('service.cruipsite.points.3.title') }}</strong> {{ $t('service.cruipsite.points.3.text') }}</p>
-        <p>🔧 <strong>{{ $t('service.cruipsite.points.4.title') }}</strong> {{ $t('service.cruipsite.points.4.text') }}</p>
-        <p>💰 <strong>{{ $t('service.cruipsite.points.5.title') }}</strong> {{ $t('service.cruipsite.points.5.text') }}</p>
+        <p>⚡ <strong>{{ serviceText('service.cruipsite.points.1.title') }}</strong> {{ serviceText('service.cruipsite.points.1.text') }}</p>
+        <p>🎯 <strong>{{ serviceText('service.cruipsite.points.2.title') }}</strong> {{ serviceText('service.cruipsite.points.2.text') }}</p>
+        <p>🎨 <strong>{{ serviceText('service.cruipsite.points.3.title') }}</strong> {{ serviceText('service.cruipsite.points.3.text') }}</p>
+        <p>🔧 <strong>{{ serviceText('service.cruipsite.points.4.title') }}</strong> {{ serviceText('service.cruipsite.points.4.text') }}</p>
+        <p>💰 <strong>{{ serviceText('service.cruipsite.points.5.title') }}</strong> {{ serviceText('service.cruipsite.points.5.text') }}</p>
       </div>
     </section>
 
@@ -35,7 +35,7 @@
         to="/contact"
         class="inline-block bg-purple-600 hover:bg-purple-700 text-white font-bold px-6 py-3 rounded shadow transition"
       >
-        {{ $t('service.cruipsite.cta') }}
+        {{ serviceText('service.cruipsite.cta') }}
       </router-link>
     </section>
 
@@ -46,11 +46,13 @@
 
 
 <script>
+import { servicePricingMixin } from '@/utils/ServiceCatalog'
 import Header from '../partials/Header.vue'
 import Footer from '../partials/Footer.vue'
 import SupportCTA from '../partials/SupportCTA.vue'
 
 export default {
+  mixins: [servicePricingMixin],
   name: 'ServiceCruipSite',
   components: {
     Header,

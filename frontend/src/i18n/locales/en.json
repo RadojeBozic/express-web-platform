@@ -96,52 +96,7 @@
   "addCart": "Add to cart",
   "allPrices": "View all prices and products"
 },
-  "software": {
-  "agrobimNote": "Production records and Moj Agro plan. Annual subscriptions cost ten monthly payments and include the stated expert assistance. No separate promotional price is shown. Billing unit: selected package; the public list does not specify account or holding scope.",
-  "free": "Free",
-  "freeAction": "Explore free tools",
-  "agroNames": {
-    "Paket 2": "Paket 2",
-    "Paket 3": "Paket 3",
-    "Extra Paket 3": "Extra Paket 3",
-    "Isticanje oglasa": "Listing highlight",
-    "Stručna asistencija": "Expert assistance"
-  },
-  "agroAreas": "Production areas of your choice: {count}.",
-  "agroAllAreas": "All available production areas.",
-  "agroAssistance": "Annual expert assistance request allowance: {count}.",
-  "agroNoAssistance": "No expert assistance included.",
-  "agroListing": "One-time highlight for one listing. Available with all plans, including the free plan.",
-  "agroExpert": "Individual assistance and larger assignments: scope and price by separate quotation.",
-  "title": "Software packages",
-  "payment": "Bank transfer for one selected period. No automatic charging, renewal or final invoice issuance. The service start date is agreed on activation.",
-  "ekompletNote": "All plans include six products and a 30-day trial after access approval. Start: 1, Poslovni: 3, Profesionalni: 5 additional seats plus one owner outside the limit. Internal records are available; SEF and fiscalization are not connected.",
-  "gbsNote": "Available GBS Construction features and unlimited members. Trial: 30 days, up to 10 active sites. Annual plans cover 12 months for the fixed amount shown.",
-  "source": "Official price list",
-  "custom": "Custom quote",
-  "period": {
-    "quote": "Period by quotation",
-    "month": "Monthly (1 month)",
-    "year": "Annually (12 months)",
-    "days15": "One-time (15 days)"
-  },
-  "unit": {
-    "business": "per business entity",
-    "company": "per company",
-    "package": "per selected package",
-    "listing": "per listing",
-    "quote": "by quotation"
-  },
-  "capacity": "Active construction sites: {count}",
-  "betaNote": "Official site: announced Beta, not yet active. A Beta offer is approved here for one monthly period, without automatic renewal.",
-  "tax": "Issuer is not VAT registered. VAT is not charged.",
-  "request": "Request proforma",
-  "inquiry": "Send inquiry",
-  "close": "Close",
-  "error": "Request failed. Please try again.",
-  "retry": "Retry",
-  "created": "Request received. Proforma created. Final invoice has not been issued."
-},
+  "software": {"agrobimNote": "Production records and Moj Agro plan. Annual subscriptions cost ten monthly payments and include the stated expert assistance. No separate promotional price is shown. Billing unit: selected package; the public list does not specify account or holding scope.", "free": "Free", "freeAction": "Explore free tools", "agroNames": {"Paket 2": "Paket 2", "Paket 3": "Paket 3", "Extra Paket 3": "Extra Paket 3", "Isticanje oglasa": "Listing highlight", "Stručna asistencija": "Expert assistance"}, "agroAreas": "Production areas of your choice: {count}.", "agroAllAreas": "All available production areas.", "agroAssistance": "Annual expert assistance request allowance: {count}.", "agroNoAssistance": "No expert assistance included.", "agroListing": "One-time highlight for one listing. Available with all plans, including the free plan.", "agroExpert": "Individual assistance and larger assignments: scope and price by separate quotation.", "title": "Software packages", "payment": "Bank transfer for one selected period. No automatic charging, renewal or final invoice issuance. The service start date is agreed on activation.", "ekompletNote": "All plans include six products and a 30-day trial after access approval. Start: 1, Poslovni: 3, Profesionalni: 5 additional seats plus one owner outside the limit. Internal records are available; SEF and fiscalization are not connected.", "gbsNote": "Available GBS Construction features and unlimited members. Trial: 30 days, up to 10 active sites. Annual plans cover 12 months for the fixed amount shown.", "source": "Official price list", "custom": "Custom quote", "period": {"quote": "Period by quotation", "month": "Monthly (1 month)", "year": "Annually (12 months)", "days15": "One-time (15 days)"}, "unit": {"business": "per business entity", "company": "per company", "package": "per selected package", "listing": "per listing", "quote": "by quotation"}, "capacity": "Active construction sites: {count}", "betaNote": "Official site: announced Beta, not yet active. A Beta offer is approved here for one monthly period, without automatic renewal.", "tax": "Issuer is not VAT registered. VAT is not charged.", "request": "Request proforma", "inquiry": "Send inquiry", "close": "Close", "error": "Request failed. Please try again.", "retry": "Retry", "created": "Request received. Proforma created. Final invoice has not been issued.", "packagesTrial": "Packages and free trial", "packagesLink": "Packages and prices", "openProject": "Open project"},
   "newsletter": {
     "title": "New posts in your inbox",
     "description": "Sign up for notifications about new Express Web blog posts. We only need your email address.",
@@ -283,11 +238,11 @@
             "description": "Free website in 5–10 minutes – simple, fast, no coding. Suitable for personal projects, small business presentations, and more."
           },
           {
-            "title": "Express PRO Website (from €10/year)",
+            "title": "Express PRO website (from {starterPrice} annually)",
             "description": "Advanced presentation with extra sections, PDF, map, and contact form."
           },
           {
-            "title": "Express W3 Website (from €199/year)",
+            "title": "Express W3Schools website — by agreement",
             "description": "Unique business presentation in one day – includes hosting and domain."
           }
         ]
@@ -4029,7 +3984,7 @@
         },
         "5": {
           "title": "Price:",
-          "text": "From 360 € – depending on complexity and number of sections."
+          "text": "By agreement, depending on complexity and scope. Request a quote."
         }
       }
     },
@@ -4172,7 +4127,7 @@
         "6": {
           "icon": "💰",
           "title": "Price:",
-          "text": "From €490 depending on complexity and scope (quoted upon request)."
+          "text": "By agreement, depending on scope and requirements. Request a quote."
         }
       }
     },
@@ -4218,7 +4173,7 @@
         "items": {
           "1": {
             "q": "What is the price of the PRO version?",
-            "a": "The annual price is from 10 to 50 € and includes all PRO features and priority support."
+            "a": "Base websites start from {proRange} annually, depending on the catalog level. Additional scope and hosting are agreed separately."
           },
           "2": {
             "q": "Can I connect my own domain?",
@@ -4258,7 +4213,7 @@
         "2": "🎯 W3Schools templates customized – visually appealing, SEO friendly, responsive.",
         "3": "🧩 Optional add-ons – contact forms, galleries, testimonials, Google Maps.",
         "4": "💡 Great option for artisans, micro-entrepreneurs, and hobbyists.",
-        "5": "🛠 Fixed price, from €199 – all included. Payment after delivery."
+        "5": "Custom W3Schools development: by agreement. This is separate from the annual W3C template in the price list. Request a quote."
       },
       "ctaTitle": "Ready for a unique website?",
       "ctaText": "Send us your content and wishes – we’ll handle everything else. No delays, no hassle.",
@@ -4475,123 +4430,100 @@
     "services": {
       "1": {
         "title": "Business Presentation (Starter)",
-        "price": "from 10€ per year",
         "description": "Ideal for a CV, portfolio, or a one-page site. Template-based, auto-generated. Editable via form."
       },
       "2": {
         "title": "Business Presentation (Basic)",
-        "price": "from 20 € per year",
-        "description": "Includes: contact form, Google map, PDF, links, extra sections. Subdomain, domain & hosting approx. 60 € per year."
+        "description": "Includes: contact form, Google map, PDF, links, extra sections. Subdomain, domain & hosting {hosting} per year."
       },
       "3": {
         "title": "Business Presentation (Pro)",
-        "price": "from 30 € per year",
-        "description": "Includes all from Basic plus more features. Domain & hosting approx. 60 € per year."
+        "description": "Includes all from Basic plus more features. Domain & hosting {hosting} per year."
       },
       "4": {
         "title": "Business Presentation (Premium)",
-        "price": "from 40 € per year",
         "description": "Includes all from Pro with SEO support and advanced visual blocks. Hosting billed separately."
       },
       "5": {
         "title": "Business Presentation (Business)",
-        "price": "from 50 € per year",
         "description": "Full-featured business website. Includes hosting, contact, map, and expansion options."
       },
       "6": {
         "title": "Business Presentation (W3C)",
-        "price": "from 190 € per year",
         "description": "W3C-compliant site with W3Schools templates. Includes free domain & hosting for the first year."
       },
       "7": {
         "title": "Custom Business Presentation",
-        "price": "from 390 € per year",
         "description": "Tailored business website. Includes contact, map, PDF, links, domain *.rs and SSL."
       },
       "8": {
         "title": "Blog",
-        "price": "from 390 € per month",
         "description": "Create posts, categories, tags. Admin panel included. SEO-ready structure."
       },
       "9": {
         "title": "Simple Online Store (Shop)",
-        "price": "from 490 € per year",
         "description": "Basic shop with product, order, and payment support. Expandable."
       },
       "10": {
         "title": "Online Store (Shop)",
-        "price": "from 590 € per year",
         "description": "Advanced shop system with admin panel and full e-commerce support."
       },
       "11": {
         "title": "Web App (App)",
-        "price": "from 990 € per year",
         "description": "Custom web application with full functionality and expansion options."
       },
       "12": {
         "title": "Web Platform",
-        "price": "from 1990 € per year",
         "description": "Multi-functional platform. Ideal for SaaS, management, or marketplaces."
       },
       "13": {
         "title": "Web Portal",
-        "price": "from 2990 € per year",
         "description": "Information portal with news, user accounts, categories. Flexible layout."
       },
       "14": {
         "title": "Multi-vendor Store (Shop)",
-        "price": "from 890 € per year",
         "description": "Multi-seller e-commerce like Amazon. Vendor dashboards, payments, inventory. Ideal for large-scale sales."
       },
       "15": {
         "title": "Web Service - Basic API",
-        "price": "from 3990 € per year",
         "description": "REST API with docs, tokens, authentication. Expandable modules available."
       },
       "16": {
         "title": "Web System",
-        "price": "from 4990 € per year",
         "description": "Complex business system (ERP/CRM/etc.) with full backend structure."
       },
       "17": {
         "title": "Web Solution",
-        "price": "from 5990 € per year",
         "description": "Enterprise-grade solution for demanding projects. Fully extensible."
       },
       "18": {
         "title": "Professional Logo Design",
-        "price": "from 10 €",
         "description": "Logo via AI + Canva with consultation. Final files: PNG, SVG, PDF."
       },
       "19": {
         "title": "Technical Support (monthly)",
-        "price": "from 10 € per month",
         "description": "1 hour/month: content updates, SEO fixes, site speed, section tweaks."
       },
       "20": {
         "title": "Site Maintenance (per request)",
-        "price": "from 25 €/hour",
         "description": "One-time updates: uploads, SEO, content changes, backups."
       },
       "21": {
         "title": "Online Translations",
-        "price": "negotiable",
         "description": "Text translations tailored to your needs. Multiple languages supported."
       },
       "22": {
         "title": "SEO Optimization",
-        "price": "from 50 € per month",
         "description": "Search engine optimization, keyword research, reporting & insights."
       },
       "23": {
         "title": "Social Media Management",
-        "price": "from 40 € per month",
         "description": "Account management, content creation, analytics on Facebook, Instagram, etc."
       }
     },
     "intro": "Transparent overview of all our services and pricing",
     "title": "Detailed Price List of Our Services",
-    "note": "The price list reflects our current offer and applies to all new clients. Additional discounts may apply depending on the type and volume of ordered services.",
+    "note": "All numeric prices are starting prices in RSD. Request a pro forma for a base service or a separate quote for custom scope.",
     "more": "More details ⌄",
     "request": "Request offer"
   },
@@ -4605,8 +4537,8 @@
     "proSiteButton": "🚀 Create your PRO presentation",
     "title_free": "FREE - free version",
     "title_pro": "PRO - paid version",
-    "description_free": "Example of the free version. Optional logo design: 10 €",
-    "description_pro": "Example of the PRO presentation with logo design. Price from 10 € to 50 € depending on the level of additional services. Domain purchase available at the best rates."
+    "description_free": "Example of the free version. Optional logo design: from {logoPrice} per logo.",
+    "description_pro": "Business website preview. Base levels start from {proRange} annually; content and extras depend on the chosen level. Domain and hosting are agreed separately."
   },
   "demoBox": {
     "demo_button": "View presentation"
@@ -4635,7 +4567,7 @@
       "contact": "Contact"
     },
     "activity": "📋 Business Activity",
-    "note": "This presentation is part of the PRO package and can be edited after payment (10 € / year).",
+    "note": "PRO website preview. Base service from {starterPrice} annually; available features depend on the selected level.",
     "video": "🎥 Video Presentation",
     "pdf": "📄 Attached Document",
     "contact": "📞 Contact",
@@ -4659,7 +4591,7 @@
       "contact": "Contact"
     },
     "activity": "📋 Business Activity",
-    "note": "This is a PRO presentation – content can be edited after activation (10 € / year).",
+    "note": "PRO website preview. Base service from {starterPrice} annually; available features depend on the selected level.",
     "video": "🎥 Video",
     "pdf": "📄 Attached Document",
     "contact": "📬 Contact",
@@ -4680,7 +4612,7 @@
       "contact": "Contact"
     },
     "activity": "📋 Business Activity",
-    "note": "This is a PRO presentation – further editing is available after payment (10 € / year).",
+    "note": "PRO website preview. Base service from {starterPrice} annually; available features depend on the selected level.",
     "video": "🎥 Video Presentation",
     "pdf": "📄 Attached Document",
     "contact": "📞 Contact",
@@ -4703,7 +4635,7 @@
       "contact": "Contact"
     },
     "activity": "📋 Business Activity",
-    "note": "This is a PRO presentation – further editing is available after payment (10 € / year).",
+    "note": "PRO website preview. Base service from {starterPrice} annually; available features depend on the selected level.",
     "video": "🎥 Video Presentation",
     "pdf": "📄 Attached Document",
     "contact": "📞 Contact",
@@ -4726,7 +4658,7 @@
       "contact": "Contact"
     },
     "activity": "📋 Business Activity",
-    "note": "This is a PRO presentation – further editing is available after payment (10 € / year).",
+    "note": "PRO website preview. Base service from {starterPrice} annually; available features depend on the selected level.",
     "video": "🎥 Video Presentation",
     "pdf": "📄 Attached Document",
     "contact": "📞 Contact",
@@ -4813,11 +4745,11 @@
       "fetch": "⚠️ Unable to load data from template."
     },
     "plans": {
-      "starter": "Starter (€10/year)",
-      "basic": "Basic (€20/year)",
-      "pro": "Pro (€30/year)",
-      "premium": "Premium (€40/year)",
-      "business": "Business (€50/year)"
+      "starter": "Starter (from {starterPrice} annually)",
+      "basic": "Basic (from {basicPrice} annually)",
+      "pro": "Pro (from {proPrice} annually)",
+      "premium": "Premium (from {premiumPrice} annually)",
+      "business": "Business (from {businessPrice} annually)"
     }
   },
   "adminSites": {
@@ -5365,5 +5297,47 @@
     "description": "Opišite nam kako trenutno radite, gde nastaju zastoji i šta biste želeli da ubrzate. Procenićemo da li AI i automatizacija mogu da donesu stvarnu korist.",
     "button": "Pošaljite zahtev za AI procenu"
   }
+}
+,
+  "serviceCatalog": {
+  "note": "All numeric prices are starting prices in RSD. Request a pro forma for a base service or a separate quote for custom scope.",
+  "loading": "Loading prices…",
+  "unavailable": "Prices are currently unavailable. Please try again.",
+  "negotiated": "By agreement",
+  "from": "from",
+  "projectTerms": "Custom development, one-off. Hosting and maintenance are agreed separately, with no automatic charging or renewal.",
+  "baseScope": "Starting price for the listed base service. Request a quote for additional or unspecified scope.",
+  "review": "Your cart now uses the current RSD price list, or prices have changed. Review prices, periods and excluded items before submitting.",
+  "confirm": "I have reviewed and accept these RSD prices",
+  "previous": "Previously saved",
+  "previousPeriod": "previous billing model; see the current period above",
+  "excluded": "Quote-only, unknown and invalid items are excluded from the total. Resolve or remove unknown/invalid items before submitting.",
+  "payment": "Bank transfer. Only the selected quantity and period of the base service is charged. No automatic renewal or charging.",
+  "units": {
+    "year": "annual period",
+    "month": "month",
+    "hour": "hour",
+    "logo": "logo",
+    "project": "project",
+    "quote": "by agreement"
+  },
+  "periods": {
+    "year": "annually",
+    "month": "monthly",
+    "hour": "per hour",
+    "logo": "per logo",
+    "once": "one-off",
+    "quote": "by agreement"
+  },
+  "status": {
+    "loading": "Checking current prices.",
+    "quote": "A quote is required. This item is retained and excluded from the total.",
+    "unknown": "Unknown code: this item cannot be safely priced.",
+    "invalid": "Quantity must be a whole number from 1 to 100."
+  },
+  "hostingTitle": "Domain and hosting — separate quote",
+  "hostingQuote": "Domain and hosting are agreed separately according to the project requirements.",
+  "maintenanceQuote": "Maintenance is agreed separately, without automatic additions or renewal.",
+  "freeWebsite": "Base website creation under the terms of the free offer."
 }
 }

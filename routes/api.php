@@ -241,6 +241,9 @@ Route::post('/web-invoice-request', [\App\Http\Controllers\Api\WebPackageControl
 Route::get('/software-packages', [\App\Http\Controllers\Api\SoftwarePackageController::class, 'index']);
 Route::post('/software-invoice-request', [\App\Http\Controllers\Api\SoftwarePackageController::class, 'store'])->middleware('throttle:10,1');
 
+Route::get('/service-catalog', fn () => response()->json(\App\Services\ServiceCatalog::response()));
+Route::post('/service-invoice-request', [InvoiceRequestController::class, 'store']);
+
 Route::post('/invoice-request',            [InvoiceRequestController::class, 'store']);
 
 Route::get('/invoice-request/{id}/pdf',    [InvoiceRequestController::class, 'download']);

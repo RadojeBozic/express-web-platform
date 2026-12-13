@@ -14,9 +14,9 @@
         <h1 v-else class="text-xl font-bold">{{ data.name || 'Vaša firma' }}</h1>
       </div>
       <nav class="space-x-4 text-sm">
-        <a href="#about"   class="hover:underline text-gray-600">{{ $t('modernPreviewPro.nav.about') }}</a>
-        <a href="#ponuda"  class="hover:underline text-gray-600">{{ $t('modernPreviewPro.nav.offer') }}</a>
-        <a href="#kontakt" class="hover:underline text-gray-600">{{ $t('modernPreviewPro.nav.contact') }}</a>
+        <a href="#about"   class="hover:underline text-gray-600">{{ serviceText('modernPreviewPro.nav.about') }}</a>
+        <a href="#ponuda"  class="hover:underline text-gray-600">{{ serviceText('modernPreviewPro.nav.offer') }}</a>
+        <a href="#kontakt" class="hover:underline text-gray-600">{{ serviceText('modernPreviewPro.nav.contact') }}</a>
       </nav>
     </header>
 
@@ -40,7 +40,7 @@
 
     <!-- Opis delatnosti -->
     <section v-if="isNonEmpty(data.description)" class="mb-10">
-      <h2 class="text-xl font-semibold mb-2 text-blue-700">{{ $t('modernPreviewPro.activity') }}</h2>
+      <h2 class="text-xl font-semibold mb-2 text-blue-700">{{ serviceText('modernPreviewPro.activity') }}</h2>
       <p class="text-gray-700 text-sm whitespace-pre-line break-words">
         {{ data.description }}
       </p>
@@ -66,7 +66,7 @@
     <!-- Ponuda -->
     <section id="ponuda" class="mb-10" v-if="normalizedOfferItems.length">
       <h2 class="text-2xl font-semibold text-blue-700 mb-4">
-        {{ data.offer_title || $t('modernPreview.offerTitle') }}
+        {{ data.offer_title || serviceText('modernPreview.offerTitle') }}
       </h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div v-for="(item, index) in normalizedOfferItems" :key="index" class="flex flex-col items-center text-center">
@@ -86,7 +86,7 @@
 
     <!-- Video -->
     <section v-if="embedVideoUrl" class="my-10">
-      <h2 class="text-2xl font-semibold mb-4 text-blue-700">{{ $t('modernPreviewPro.video') }}</h2>
+      <h2 class="text-2xl font-semibold mb-4 text-blue-700">{{ serviceText('modernPreviewPro.video') }}</h2>
       <div class="aspect-w-16 aspect-h-9">
         <iframe
           :src="embedVideoUrl"
@@ -103,7 +103,7 @@
 
     <!-- PDF -->
     <section v-if="data.pdf_file" class="my-10">
-      <h2 class="text-2xl font-semibold mb-4 text-blue-700">{{ $t('modernPreviewPro.pdf') }}</h2>
+      <h2 class="text-2xl font-semibold mb-4 text-blue-700">{{ serviceText('modernPreviewPro.pdf') }}</h2>
       <iframe
         :src="getFileUrl(data.pdf_file)"
         width="100%" height="600"
@@ -114,18 +114,18 @@
       ></iframe>
       <div class="mt-2 text-sm">
         <a :href="getFileUrl(data.pdf_file)" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">
-          {{ $t('modernPreviewPro.openPdfInNewTab') || 'Otvori PDF u novom tabu' }}
+          {{ serviceText('modernPreviewPro.openPdfInNewTab') || 'Otvori PDF u novom tabu' }}
         </a>
         <span class="mx-1 text-slate-400">|</span>
         <a :href="getFileUrl(data.pdf_file)" download class="text-blue-600 hover:underline">
-          {{ $t('modernPreviewPro.downloadPdf') || 'Preuzmi PDF' }}
+          {{ serviceText('modernPreviewPro.downloadPdf') || 'Preuzmi PDF' }}
         </a>
       </div>
     </section>
 
     <!-- Kontakt -->
     <section id="kontakt" class="my-10">
-      <h2 class="text-2xl font-semibold mb-4 text-blue-700">{{ $t('modernPreviewPro.contact') }}</h2>
+      <h2 class="text-2xl font-semibold mb-4 text-blue-700">{{ serviceText('modernPreviewPro.contact') }}</h2>
       <div class="text-sm space-y-2 text-gray-700">
         <p v-if="isNonEmpty(data.address)"><strong>Adresa:</strong> {{ data.address }}</p>
         <p v-if="isNonEmpty(data.phone)"><strong>Telefon:</strong> {{ data.phone }}</p>
@@ -153,7 +153,7 @@
 
     <!-- Društvene mreže -->
     <section class="mb-6 text-center">
-      <p class="text-sm mb-2 text-gray-700">{{ $t('modernPreviewPro.social') }}</p>
+      <p class="text-sm mb-2 text-gray-700">{{ serviceText('modernPreviewPro.social') }}</p>
       <div class="flex justify-center gap-6 text-2xl text-gray-600">
         <a
           :href="isValidUrl(data.facebook) ? data.facebook : fallbackFacebook"
@@ -173,13 +173,15 @@
     <!-- Footer -->
     <footer class="text-center text-sm text-gray-500 pt-4 border-t border-gray-300 mt-10">
       © {{ currentYear }} {{ data.name || 'Vaša firma' }} —
-      <a href="#page-top" class="text-blue-600 hover:underline">{{ $t('modernPreviewPro.backToTop') }}</a>
+      <a href="#page-top" class="text-blue-600 hover:underline">{{ serviceText('modernPreviewPro.backToTop') }}</a>
     </footer>
   </div>
 </template>
 
 <script>
+import { servicePricingMixin } from '@/utils/ServiceCatalog'
 export default {
+  mixins: [servicePricingMixin],
   name: 'ModernPreviewPro',
   props: { data: { type: Object, required: true } },
   data() {

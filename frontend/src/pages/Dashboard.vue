@@ -52,9 +52,10 @@
       <ul>
         <li v-for="invoice in invoices" :key="invoice.id" class="border-b border-slate-700 pb-2 mb-2">
           {{ invoice.name }} – {{ invoice.currency.toUpperCase() }} – 
-          {{ formatPrice((invoice.total_cents ?? invoice.amount), invoice.currency, !!invoice.software_snapshot, invoice.software_snapshot?.document_type === 'web_package' ? 2 : undefined) }} –
+          {{ formatPrice((invoice.total_cents ?? invoice.amount), invoice.currency, !!invoice.software_snapshot, ['web_package','service_order'].includes(invoice.software_snapshot?.document_type) ? 2 : undefined) }} –
           Status: {{ invoice.status }}
-          <p v-if="invoice.software_snapshot">{{ invoice.software_snapshot.name }} · {{ $t('software.period.' + invoice.software_snapshot.period) }} · {{ $t('software.created') }}</p><p v-if="invoice.software_snapshot?.document_type === 'web_package'">{{ $t('webPackages.months') }}: {{ invoice.software_snapshot.months }} · {{ $t('webPackages.unitPrice') }}: {{ formatPrice(invoice.software_snapshot.unit_price_cents, invoice.currency, true, 2) }}</p>
+          <ServiceOrderLines v-if="invoice.software_snapshot?.document_type === 'service_order'" :invoice="invoice" />
+          <p v-if="invoice.software_snapshot && invoice.software_snapshot.document_type !== 'service_order'">{{ invoice.software_snapshot.name }} · {{ $t('software.period.' + invoice.software_snapshot.period) }} · {{ $t('software.created') }}</p><p v-if="invoice.software_snapshot?.document_type === 'web_package'">{{ $t('webPackages.months') }}: {{ invoice.software_snapshot.months }} · {{ $t('webPackages.unitPrice') }}: {{ formatPrice(invoice.software_snapshot.unit_price_cents, invoice.currency, true, 2) }}</p>
           <br />
           <a
             :href="`/api/invoice-request/${invoice.id}/pdf`"
@@ -104,6 +105,7 @@
 
 
 <script>
+import ServiceOrderLines from '../partials/ServiceOrderLines.vue';
 import api from '../api/http';
 import { getCurrentUser, clearAuth } from '../utils/auth';
 import Header from '../partials/Header.vue';
@@ -111,7 +113,7 @@ import Footer from '../partials/Footer.vue';
 
 export default {
   name: 'Dashboard',
-  components: { Header, Footer },
+  components: { Header, Footer, ServiceOrderLines },
   data() {
     const user = getCurrentUser();
     return {

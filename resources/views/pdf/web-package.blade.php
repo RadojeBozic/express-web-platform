@@ -2,7 +2,7 @@
  $s = $invoice->software_snapshot;
  $locale = $s['locale'];
  $tr = fn ($key, $args = []) => __('web_packages.'.$key, $args, $locale);
- $money = fn ($cents, $currency = 'EUR') => number_format($cents / 100, 2, ',', '.').' '.$currency;
+ $money = fn ($cents, $currency = null) => number_format($cents / 100, 2, ',', '.').' '.($currency ?? $s['currency']);
 @endphp
 <!DOCTYPE html><html lang="{{ $locale }}"><head><meta charset="UTF-8"><style>
 body { font-family: DejaVu Sans, sans-serif; font-size: 11px; line-height: 1.5; color: #172033; }
@@ -23,8 +23,10 @@ VITEZOVA KARAĐORĐEVE ZVEZDE 50, 11050 Beograd<br>MB: 68170168 | PIB: 115191597
 <p>{{ $s['months'] }} × {{ $money($s['unit_price_cents']) }} = {{ $money($s['amount_minor']) }}</p>
 @if ($s['period'] === 'year')<p>{{ $tr('annualPayment') }}<br>{{ $tr('savings') }}: {{ $money($s['savings_cents']) }}</p>@endif
 <p class="total">{{ $tr('total') }}: {{ $money($s['amount_minor']) }}</p>
+@if ($s['currency'] === 'EUR')
 <p>{{ $tr('rsdEquivalent') }}: <strong>{{ $money($s['payment_amount_minor'], 'RSD') }}</strong><br>
 {{ $tr('rate') }}: 1 EUR = {{ number_format($s['exchange_rate'], 2, ',', '.') }} RSD</p>
+@endif
 <p>{{ $tr('tax') }}</p>
 @if ($invoice->description)<div class="box">{{ $tr('note') }}: {{ $invoice->description }}</div>@endif
 <div class="box">{{ $tr('bank') }}: <strong>105000000331557669</strong><br>{{ $tr('reference') }}: {{ $invoice->id }}<br>{{ $tr('payment') }}</div>

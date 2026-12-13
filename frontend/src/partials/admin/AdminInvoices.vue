@@ -19,8 +19,8 @@
           <td class="px-4 py-2">{{ invoice.id }}</td>
           <td class="px-4 py-2">{{ invoice.name }}</td>
           <td class="px-4 py-2">{{ invoice.email }}</td>
-          <td class="px-4 py-2">{{ invoice.currency }}<p v-if="invoice.software_snapshot">{{ invoice.software_snapshot.name }} · {{ $t('software.period.' + invoice.software_snapshot.period) }}</p><p v-if="invoice.software_snapshot?.document_type === 'web_package'">{{ $t('webPackages.months') }}: {{ invoice.software_snapshot.months }} · {{ $t('webPackages.unitPrice') }}: {{ formatPrice(invoice.software_snapshot.unit_price_cents, invoice.currency, true) }}</p></td>
-          <td class="px-4 py-2">{{ formatPrice((invoice.total_cents ?? invoice.amount), invoice.currency, !!invoice.software_snapshot) }}</td>
+          <td class="px-4 py-2">{{ invoice.currency }}<p v-if="invoice.software_snapshot">{{ invoice.software_snapshot.name }} · {{ $t('software.period.' + invoice.software_snapshot.period) }}</p><p v-if="invoice.software_snapshot?.document_type === 'web_package'">{{ $t('webPackages.months') }}: {{ invoice.software_snapshot.months }} · {{ $t('webPackages.unitPrice') }}: {{ formatPrice(invoice.software_snapshot.unit_price_cents, invoice.currency, true, 2) }}</p></td>
+          <td class="px-4 py-2">{{ formatPrice((invoice.total_cents ?? invoice.amount), invoice.currency, !!invoice.software_snapshot, invoice.software_snapshot?.document_type === 'web_package' ? 2 : undefined) }}</td>
           <td class="px-4 py-2">
             <p v-if="invoice.software_snapshot">{{ $t('software.created') }}</p>
             <select v-model="invoice.status" class="bg-slate-700 text-white rounded px-2 py-1 text-sm">
@@ -86,10 +86,11 @@ async function deleteInvoice(id) {
   }
 }
 
-function formatPrice(value, currency, nativeCurrency = false) {
+function formatPrice(value, currency, nativeCurrency = false, fractionDigits) {
   const val = !nativeCurrency && currency?.toLowerCase() === 'rsd' ? value * 117.5 : value
   return new Intl.NumberFormat('sr-RS', {
     style: 'currency',
+        ...(fractionDigits === undefined ? {} : { minimumFractionDigits: fractionDigits, maximumFractionDigits: fractionDigits }),
     currency: currency?.toLowerCase() === 'rsd' ? 'RSD' : 'EUR'
   }).format((val || 0) / 100)
 }

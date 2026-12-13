@@ -1,4 +1,88 @@
 {
+  "webPackages": {
+  "intro": "Izaberite web paket koji odgovara vašem poslovanju. Plaćajte mesečno ili ostvarite uštedu godišnjim plaćanjem.",
+  "period": "Obračunski period",
+  "periods": {
+    "month": "Mesečno",
+    "year": "Godišnje"
+  },
+  "per": {
+    "month": "/ mesečno",
+    "year": "/ godišnje"
+  },
+  "monthlyEquivalent": "{price} mesečno uz godišnje plaćanje",
+  "savingsAmount": "Ušteda {price} godišnje",
+  "annualPayment": "Godišnji iznos plaća se odjednom za svih 12 meseci.",
+  "monthlyPayment": "Jedan izabrani mesečni period, bez automatske obnove.",
+  "details": "Opis paketa",
+  "request": "Zatraži predračun",
+  "detailsTitle": "Opis paketa — {plan}",
+  "requestTitle": "Web paket {plan} — predračun",
+  "close": "Zatvori",
+  "audience": "Kome je paket namenjen",
+  "included": "Uključeno u cenu",
+  "additional": "Uz dodatnu naknadu",
+  "noListedExtras": "Hosting, domen i održavanje uključeni su u ovaj paket.",
+  "comparison": "Poređenje funkcionalnosti",
+  "feature": "Funkcionalnost",
+  "features": {
+    "html": "HTML stranice",
+    "css": "CSS stilizacija",
+    "bootstrap": "Bootstrap stilizacija",
+    "javascript": "JavaScript funkcionalnosti",
+    "frameworks": "React / Vue / Angular prema potrebama projekta",
+    "effects": "Vizuelni efekti i animacije",
+    "logo": "Izrada logotipa",
+    "photos": "Obrada fotografija",
+    "responsive": "Responzivan dizajn",
+    "hosting": "Hosting i domen",
+    "maintenance": "Održavanje"
+  },
+  "values": {
+    "included": "Uključeno",
+    "no": "Nije uključeno",
+    "five": "Do 5 stranica",
+    "limited": "Osnovno / ograničeno",
+    "unlimited": "Napredno / neograničeno",
+    "extra": "Uz dodatnu naknadu"
+  },
+  "plans": {
+    "plus": {
+      "name": "Plus",
+      "description": "Web prezentacija",
+      "audience": "Za preduzetnike, male firme, zanatske radnje i druge poslovne korisnike kojima je potrebna profesionalna internet prezentacija."
+    },
+    "pro": {
+      "name": "Pro",
+      "description": "Osnovna online prodavnica",
+      "audience": "Za preduzetnike i kompanije koji žele da pokrenu internet prodaju i razviju sopstveni kanal online prodaje."
+    },
+    "napredni": {
+      "name": "Napredni",
+      "description": "Napredna online prodavnica",
+      "audience": "Za poslovne korisnike kojima je potrebno naprednije rešenje za internet prodaju, sa obradom fotografija, hostingom, domenom i održavanjem."
+    }
+  },
+  "months": "Broj meseci",
+  "unitPrice": "Jedinična cena po mesecu",
+  "savings": "Godišnja ušteda",
+  "total": "Ukupno za uplatu",
+  "rsdEquivalent": "Protivvrednost za uplatu u RSD",
+  "buyer": "Ime firme / naručioca",
+  "email": "E-mail",
+  "note": "Napomena (opciono)",
+  "payment": "Uplata na poslovni račun. Nema automatske naplate, obnove pretplate ni izdavanja konačne fakture. Datum početka korišćenja dogovara se pri aktivaciji.",
+  "created": "Zahtev je primljen. Predračun je izrađen. Konačna faktura nije izdata.",
+  "download": "Preuzmi PDF predračuna",
+  "loading": "Učitavanje web paketa…",
+  "error": "Zahtev nije uspeo. Podaci su sačuvani u formi; pokušajte ponovo.",
+  "retry": "Pokušaj ponovo",
+  "sending": "Slanje…",
+  "validation": {
+    "name": "Unesite ime firme ili naručioca.",
+    "email": "Unesite ispravnu e-mail adresu."
+  }
+},
   "pricingPage": {
   "title": "Cene i paketi",
   "intro": "Odaberite softver za poslovanje ili web rešenje za svoj sledeći korak. Jasne cene, periodi i način ugovaranja na jednom mestu.",
@@ -8,7 +92,7 @@
   "web": "Izrada sajtova i aplikacija",
   "support": "Podrška i održavanje",
   "digital": "Dizajn i digitalne usluge",
-  "webPlansNote": "Web paketi iz postojeće ponude. Mesečni prikaz i godišnji obračun možete izabrati ispod.",
+  "webPlansNote": "Izaberite web paket koji odgovara vašem poslovanju. Plaćajte mesečno ili ostvarite uštedu godišnjim plaćanjem.",
   "period": "Obračunski period",
   "addCart": "Dodaj u korpu",
   "allPrices": "Prikaži sve cene i proizvode"

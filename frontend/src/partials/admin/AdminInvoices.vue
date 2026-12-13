@@ -19,7 +19,7 @@
           <td class="px-4 py-2">{{ invoice.id }}</td>
           <td class="px-4 py-2">{{ invoice.name }}</td>
           <td class="px-4 py-2">{{ invoice.email }}</td>
-          <td class="px-4 py-2">{{ invoice.currency }}<p v-if="invoice.software_snapshot">{{ invoice.software_snapshot.name }} · {{ $t('software.period.' + invoice.software_snapshot.period) }}</p></td>
+          <td class="px-4 py-2">{{ invoice.currency }}<p v-if="invoice.software_snapshot">{{ invoice.software_snapshot.name }} · {{ $t('software.period.' + invoice.software_snapshot.period) }}</p><p v-if="invoice.software_snapshot?.document_type === 'web_package'">{{ $t('webPackages.months') }}: {{ invoice.software_snapshot.months }} · {{ $t('webPackages.unitPrice') }}: {{ formatPrice(invoice.software_snapshot.unit_price_cents, invoice.currency, true) }}</p></td>
           <td class="px-4 py-2">{{ formatPrice((invoice.total_cents ?? invoice.amount), invoice.currency, !!invoice.software_snapshot) }}</td>
           <td class="px-4 py-2">
             <p v-if="invoice.software_snapshot">{{ $t('software.created') }}</p>

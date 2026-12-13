@@ -12,6 +12,10 @@ class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
 
+    public const DEFAULT_ROLE = 'user';
+
+    protected $attributes = ['role' => self::DEFAULT_ROLE];
+
     /**
      * The attributes that are mass assignable.
      *
@@ -23,7 +27,6 @@ class User extends Authenticatable
             'password',
             'message',
             'referrer',
-            'role',
             ];
 
     /**

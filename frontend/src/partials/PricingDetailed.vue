@@ -25,19 +25,12 @@
               📩 {{ $t('pricing_global.request') }}
             </button>
 
-            <!-- <StripeCheckout /> -->
             <button
               @click="addProductToCart(item, item.id - 1)"
               class="inline-block px-3 py-1 text-sm bg-purple-600 hover:bg-purple-700 text-white rounded"
             >
               {{ $t('pricingPage.addCart') }}
             </button>
-           <!--  <button
-            @click="handleStripePayment"
-            class="bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded font-semibold text-sm mt-4"
-          >
-            💳 Testiraj Stripe naplatu
-          </button> -->
           </div>
         </transition>
       </li>
@@ -52,10 +45,8 @@
 </template>
 
 <script>
-import api from '@/api/http'
 import Particles from './Particles.vue'
 import RequestOfferModal from './RequestOfferModal.vue'
-import StripeCheckout from './StripeCheckout.vue'
 import { addToCart } from '../utils/CartService'
 
 export default {
@@ -64,8 +55,7 @@ export default {
   computed: { visibleServices() { return this.services.filter(item => !this.serviceIds.length || this.serviceIds.includes(item.id)).map(item => ({ ...item, title: this.$t(`pricing_global.services.${item.id}.title`), price: this.$t(`pricing_global.services.${item.id}.price`), description: this.$t(`pricing_global.services.${item.id}.description`) })) } },
   components: {
     Particles,
-    RequestOfferModal,
-    StripeCheckout
+    RequestOfferModal
 
   },
   data() {
@@ -109,28 +99,6 @@ export default {
       if (!m) return 0
       const normalized = m[1].replace(',', '.')
       return Math.round(parseFloat(normalized) * 100) || 0
-    },
-    async handleStripePayment() {
-      try {
-        const token = 'tok_visa'
-
-        const res = await api.post('/stripe/checkout', {
-          amount: 3000,
-          currency: 'eur',
-          description: 'Premium plan test',
-          plan: 'premium',
-          token
-        }, {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem('token')}`
-          }
-        })
-
-        alert('✅ Plaćanje uspešno: ' + res.data.charge.id)
-      } catch (err) {
-        console.error('❌ Stripe greška:', err)
-        alert('❌ Plaćanje nije uspelo.')
-      }
     }
   }
 }

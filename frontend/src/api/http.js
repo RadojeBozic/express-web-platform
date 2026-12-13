@@ -2,19 +2,18 @@ import axios from 'axios'
 
 // BASE URLS
 const isBrowser = typeof window !== 'undefined'
-const isLocal   = isBrowser && /(localhost|127\.0\.0\.1)/.test(window.location.hostname)
 const RUNTIME_API = isBrowser && window.__API_BASE_URL
 const RUNTIME_WEB = isBrowser && window.__WEB_BASE_URL
 
 const API_BASE =
   RUNTIME_API ||
   import.meta.env?.VITE_API_URL ||
-  (isLocal ? 'http://localhost:8000/api' : '/api')
+  '/api'
 
 const WEB_BASE =
   RUNTIME_WEB ||
   import.meta.env?.VITE_WEB_BASE_URL ||
-  (isLocal ? 'http://localhost:8000' : '/')
+  '/'
 
 // INSTANCES
 export const web = axios.create({

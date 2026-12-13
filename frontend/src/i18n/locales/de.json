@@ -1,4 +1,88 @@
 {
+  "webPackages": {
+  "intro": "Wählen Sie das passende Webpaket für Ihr Unternehmen. Zahlen Sie monatlich oder sparen Sie bei jährlicher Zahlung.",
+  "period": "Abrechnungszeitraum",
+  "periods": {
+    "month": "Monatlich",
+    "year": "Jährlich"
+  },
+  "per": {
+    "month": "/ Monat",
+    "year": "/ Jahr"
+  },
+  "monthlyEquivalent": "{price} pro Monat bei jährlicher Zahlung",
+  "savingsAmount": "Jährliche Ersparnis: {price}",
+  "annualPayment": "Der gesamte Jahresbetrag wird einmalig für alle 12 Monate bezahlt.",
+  "monthlyPayment": "Ein gewählter Monatszeitraum ohne automatische Verlängerung.",
+  "details": "Paketbeschreibung",
+  "request": "Proforma anfordern",
+  "detailsTitle": "Paketbeschreibung — {plan}",
+  "requestTitle": "Webpaket {plan} — Proforma",
+  "close": "Schließen",
+  "audience": "Für wen ist das Paket geeignet?",
+  "included": "Im Preis enthalten",
+  "additional": "Gegen Aufpreis",
+  "noListedExtras": "Hosting, Domain und Wartung sind in diesem Paket enthalten.",
+  "comparison": "Funktionsvergleich",
+  "feature": "Funktion",
+  "features": {
+    "html": "HTML-Seiten",
+    "css": "CSS-Gestaltung",
+    "bootstrap": "Bootstrap-Gestaltung",
+    "javascript": "JavaScript-Funktionen",
+    "frameworks": "React / Vue / Angular je nach Projektbedarf",
+    "effects": "Visuelle Effekte und Animationen",
+    "logo": "Logoerstellung",
+    "photos": "Fotobearbeitung",
+    "responsive": "Responsives Design",
+    "hosting": "Hosting und Domain",
+    "maintenance": "Wartung"
+  },
+  "values": {
+    "included": "Enthalten",
+    "no": "Nicht enthalten",
+    "five": "Bis zu 5 Seiten",
+    "limited": "Grundlegend / begrenzt",
+    "unlimited": "Erweitert / unbegrenzt",
+    "extra": "Gegen Aufpreis"
+  },
+  "plans": {
+    "plus": {
+      "name": "Plus",
+      "description": "Unternehmenswebsite",
+      "audience": "Für Selbstständige, kleine Unternehmen, Handwerksbetriebe und weitere Geschäftskunden, die eine professionelle Website benötigen."
+    },
+    "pro": {
+      "name": "Pro",
+      "description": "Grundlegender Onlineshop",
+      "audience": "Für Selbstständige und Unternehmen, die mit dem Onlineverkauf beginnen und einen eigenen Onlinevertrieb aufbauen möchten."
+    },
+    "napredni": {
+      "name": "Erweitert",
+      "description": "Erweiterter Onlineshop",
+      "audience": "Für Geschäftskunden, die einen erweiterten Onlineshop mit Fotobearbeitung, Hosting, Domain und Wartung benötigen."
+    }
+  },
+  "months": "Anzahl der Monate",
+  "unitPrice": "Einzelpreis pro Monat",
+  "savings": "Jährliche Ersparnis",
+  "total": "Gesamtbetrag",
+  "rsdEquivalent": "RSD-Gegenwert für die Überweisung",
+  "buyer": "Firmen- / Kundenname",
+  "email": "E-Mail",
+  "note": "Anmerkung (optional)",
+  "payment": "Überweisung auf das Geschäftskonto. Keine automatische Abbuchung, Aboverlängerung oder Ausstellung einer endgültigen Rechnung. Der Nutzungsbeginn wird bei Aktivierung vereinbart.",
+  "created": "Anfrage eingegangen. Proforma erstellt. Endgültige Rechnung wurde nicht ausgestellt.",
+  "download": "Proforma als PDF herunterladen",
+  "loading": "Webpakete werden geladen…",
+  "error": "Die Anfrage ist fehlgeschlagen. Ihre Eingaben bleiben erhalten; bitte erneut versuchen.",
+  "retry": "Erneut versuchen",
+  "sending": "Wird gesendet…",
+  "validation": {
+    "name": "Geben Sie den Firmen- oder Kundennamen ein.",
+    "email": "Geben Sie eine gültige E-Mail-Adresse ein."
+  }
+},
   "pricingPage": {
   "title": "Preise und Pakete",
   "intro": "Wählen Sie Unternehmenssoftware oder eine Weblösung für Ihren nächsten Schritt. Preise, Abrechnungszeiträume und Angebote an einem Ort.",
@@ -8,7 +92,7 @@
   "web": "Websites und Anwendungen",
   "support": "Support und Wartung",
   "digital": "Design und digitale Dienste",
-  "webPlansNote": "Webpakete aus dem bestehenden Angebot. Wählen Sie monatliche oder jährliche Abrechnung.",
+  "webPlansNote": "Wählen Sie das passende Webpaket für Ihr Unternehmen. Zahlen Sie monatlich oder sparen Sie bei jährlicher Zahlung.",
   "period": "Abrechnungszeitraum",
   "addCart": "In den Warenkorb",
   "allPrices": "Alle Preise und Produkte ansehen"

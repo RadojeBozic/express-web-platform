@@ -25,6 +25,7 @@ export default {
   },
   methods: {
     async payNow() {
+      if (!import.meta.env.DEV) return
       if (this.loading) return
       this.success = false
       this.error = ''

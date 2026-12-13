@@ -54,7 +54,7 @@
           {{ invoice.name }} – {{ invoice.currency.toUpperCase() }} – 
           {{ formatPrice((invoice.total_cents ?? invoice.amount), invoice.currency, !!invoice.software_snapshot) }} –
           Status: {{ invoice.status }}
-          <p v-if="invoice.software_snapshot">{{ invoice.software_snapshot.name }} · {{ $t('software.period.' + invoice.software_snapshot.period) }} · {{ $t('software.created') }}</p>
+          <p v-if="invoice.software_snapshot">{{ invoice.software_snapshot.name }} · {{ $t('software.period.' + invoice.software_snapshot.period) }} · {{ $t('software.created') }}</p><p v-if="invoice.software_snapshot?.document_type === 'web_package'">{{ $t('webPackages.months') }}: {{ invoice.software_snapshot.months }} · {{ $t('webPackages.unitPrice') }}: {{ formatPrice(invoice.software_snapshot.unit_price_cents, invoice.currency, true) }}</p>
           <br />
           <a
             :href="`/api/invoice-request/${invoice.id}/pdf`"

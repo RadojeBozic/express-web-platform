@@ -7,31 +7,27 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
 use App\Models\User;
+use App\Http\Requests\PublicRegistrationRequest;
 
 class AuthController extends Controller
 {
     /**
      * Registracija novog korisnika
      */
-    public function register(Request $request)
+    public function register(PublicRegistrationRequest $request)
     {
-        $fields = $request->validate([
-            'name' => 'required|string|max:100',
-            'email' => 'required|email|unique:users,email',
-            'password' => 'required|string|min:6',
-            'message' => 'nullable|string',
-            'referrer' => 'nullable|string',
-            'role' => 'nullable|in:superadmin,user',
-        ]);
+        $fields = $request->validated();
 
-        $user = User::create([
+        $user = new User([
             'name' => $fields['name'],
             'email' => $fields['email'],
             'password' => Hash::make($fields['password']),
             'message' => $fields['message'] ?? null,
             'referrer' => $fields['referrer'] ?? null,
-            'role' => $fields['role'] ?? ($fields['email'] === 'admin@example.com' ? 'superadmin' : 'user'),
         ]);
+
+        $user->role = User::DEFAULT_ROLE;
+        $user->save();
 
         $token = $user->createToken('auth_token')->plainTextToken;
 

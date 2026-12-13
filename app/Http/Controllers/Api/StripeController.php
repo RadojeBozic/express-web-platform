@@ -12,6 +12,11 @@ class StripeController extends Controller
 {
     public function checkout(Request $request)
     {
+        // Production uses bank-transfer pro formas; Stripe remains local test infrastructure.
+        abort_unless(app()->environment(['local', 'testing']), 404);
+        $stripeSecret = (string) config('services.stripe.secret');
+        abort_unless(str_starts_with($stripeSecret, 'sk_test_'), 503, 'Stripe test configuration is required.');
+
         $request->validate([
             'amount' => 'required|integer',
             'currency' => 'string|in:eur,usd',
@@ -19,8 +24,6 @@ class StripeController extends Controller
             'token' => 'required|string',
             'plan' => 'nullable|string',
         ]);
-
-        $stripeSecret = config('services.stripe.secret');
 
         $response = Http::withToken($stripeSecret)
             ->asForm()

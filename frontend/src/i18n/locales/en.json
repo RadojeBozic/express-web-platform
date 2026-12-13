@@ -1,4 +1,88 @@
 {
+  "webPackages": {
+  "intro": "Choose a web package that fits your business. Pay monthly or save with annual payment.",
+  "period": "Billing period",
+  "periods": {
+    "month": "Monthly",
+    "year": "Annually"
+  },
+  "per": {
+    "month": "/ month",
+    "year": "/ year"
+  },
+  "monthlyEquivalent": "{price} per month with annual payment",
+  "savingsAmount": "Save {price} per year",
+  "annualPayment": "The full annual amount is paid at once for all 12 months.",
+  "monthlyPayment": "One selected monthly period, without automatic renewal.",
+  "details": "Package details",
+  "request": "Request proforma",
+  "detailsTitle": "Package details — {plan}",
+  "requestTitle": "Web package {plan} — proforma",
+  "close": "Close",
+  "audience": "Who this package is for",
+  "included": "Included in the price",
+  "additional": "At an additional charge",
+  "noListedExtras": "Hosting, domain and maintenance are included in this package.",
+  "comparison": "Feature comparison",
+  "feature": "Feature",
+  "features": {
+    "html": "HTML pages",
+    "css": "CSS styling",
+    "bootstrap": "Bootstrap styling",
+    "javascript": "JavaScript functionality",
+    "frameworks": "React / Vue / Angular as required by the project",
+    "effects": "Visual effects and animations",
+    "logo": "Logo design",
+    "photos": "Photo editing",
+    "responsive": "Responsive design",
+    "hosting": "Hosting and domain",
+    "maintenance": "Maintenance"
+  },
+  "values": {
+    "included": "Included",
+    "no": "Not included",
+    "five": "Up to 5 pages",
+    "limited": "Basic / limited",
+    "unlimited": "Advanced / unlimited",
+    "extra": "Additional charge"
+  },
+  "plans": {
+    "plus": {
+      "name": "Plus",
+      "description": "Business website",
+      "audience": "For entrepreneurs, small businesses, craft businesses and other business users who need a professional website."
+    },
+    "pro": {
+      "name": "Pro",
+      "description": "Basic online store",
+      "audience": "For entrepreneurs and companies looking to start selling online and develop their own online sales channel."
+    },
+    "napredni": {
+      "name": "Advanced",
+      "description": "Advanced online store",
+      "audience": "For business users who need a more advanced online store with photo editing, hosting, domain and maintenance."
+    }
+  },
+  "months": "Number of months",
+  "unitPrice": "Unit price per month",
+  "savings": "Annual savings",
+  "total": "Total payable",
+  "rsdEquivalent": "RSD payment equivalent",
+  "buyer": "Company / customer name",
+  "email": "Email",
+  "note": "Note (optional)",
+  "payment": "Payment by bank transfer. No automatic charging, subscription renewal or final invoice issuance. The service start date is agreed on activation.",
+  "created": "Request received. Proforma created. Final invoice has not been issued.",
+  "download": "Download proforma PDF",
+  "loading": "Loading web packages…",
+  "error": "The request failed. Your form entries have been kept; please try again.",
+  "retry": "Retry",
+  "sending": "Sending…",
+  "validation": {
+    "name": "Enter the company or customer name.",
+    "email": "Enter a valid email address."
+  }
+},
   "pricingPage": {
   "title": "Pricing and plans",
   "intro": "Choose business software or a web solution for your next step. Prices, billing periods and purchase options in one place.",
@@ -8,7 +92,7 @@
   "web": "Websites and applications",
   "support": "Support and maintenance",
   "digital": "Design and digital services",
-  "webPlansNote": "Web plans from the existing offer. Choose monthly or annual billing below.",
+  "webPlansNote": "Choose a web package that fits your business. Pay monthly or save with annual payment.",
   "period": "Billing period",
   "addCart": "Add to cart",
   "allPrices": "View all prices and products"

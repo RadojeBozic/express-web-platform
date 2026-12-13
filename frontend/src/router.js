@@ -439,12 +439,11 @@ const routes = [
   // STRIPE
   // ======================================================
 
-  {
+  ...(import.meta.env.DEV ? [{
     path: '/stripe-test',
     name: 'StripeTest',
-    component: () =>
-      import('./partials/StripeTest.vue'),
-  },
+    component: () => import('./partials/StripeTest.vue'),
+  }] : []),
 
   // ======================================================
   // KORPA I NAPLATA

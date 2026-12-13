@@ -5,18 +5,21 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\User;
+use Illuminate\Support\Facades\Gate;
 
 class UserController extends Controller
 {
     public function index()
     {
+        Gate::authorize('manage-users');
         return User::orderBy('created_at', 'desc')->get();
     }
     public function changeRole(Request $request, $id)
     {
+        Gate::authorize('manage-users');
         $user = User::findOrFail($id);
 
-        $request->validate([
+        $fields = $request->validate([
             'role' => 'required|in:user,admin'
         ]);
 
@@ -25,7 +28,7 @@ class UserController extends Controller
             return response()->json(['message' => 'Ne možete menjati superadmina.'], 403);
         }
 
-        $user->role = $request->role;
+        $user->role = $fields['role'];
         $user->save();
 
         return response()->json(['message' => 'Uloga promenjena.']);
@@ -33,6 +36,7 @@ class UserController extends Controller
 
     public function destroy($id)
     {
+        Gate::authorize('manage-users');
         $user = User::findOrFail($id);
 
         if ($user->role === 'superadmin') {

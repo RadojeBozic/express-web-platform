@@ -138,7 +138,10 @@ class InvoiceRequest extends Model
         }
 
         // Render
-        $pdf = Pdf::loadView($this->software_snapshot ? 'pdf.software-invoice' : 'pdf.invoice', ['invoice' => $this]);
+        $view = ($this->software_snapshot['document_type'] ?? null) === 'web_package'
+            ? 'pdf.web-package'
+            : ($this->software_snapshot ? 'pdf.software-invoice' : 'pdf.invoice');
+        $pdf = Pdf::loadView($view, ['invoice' => $this]);
 
         // Snimi
         Storage::put($path, $pdf->output());

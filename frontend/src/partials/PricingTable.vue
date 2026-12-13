@@ -1,442 +1,101 @@
 <template>
-  <div class="relative">
-    <!-- Blurred shape -->
-    <div class="max-md:hidden absolute bottom-0 -mb-20 left-2/3 -translate-x-1/2 blur-2xl opacity-70 pointer-events-none" aria-hidden="true">
-      <svg xmlns="http://www.w3.org/2000/svg" width="434" height="427">
-        <defs>
-          <linearGradient id="bs5-a" x1="19.609%" x2="50%" y1="14.544%" y2="100%">
-            <stop offset="0%" stop-color="#A855F7" />
-            <stop offset="100%" stop-color="#6366F1" stop-opacity="0" />
-          </linearGradient>
-        </defs>
-        <path fill="url(#bs5-a)" fill-rule="evenodd" d="m661 736 461 369-284 58z" transform="matrix(1 0 0 -1 -661 1163)" />
-      </svg>
+  <div data-web-packages :lang="locale">
+    <div class="flex flex-wrap items-center gap-2 mb-7" role="group" :aria-label="t('webPackages.period')">
+      <button v-for="value in ['month','year']" :key="value" type="button" :aria-pressed="period === value" :class="period === value ? 'bg-purple-600 text-white' : 'bg-slate-800 text-slate-300'" class="rounded-xl px-5 py-3 font-medium" @click="period = value">{{ t('webPackages.periods.' + value) }}</button>
     </div>
-    <!-- Content -->
-    <div class="grid md:grid-cols-4 xl:-mx-6 text-sm [&>div:nth-of-type(-n+4)]:py-6 [&>div:nth-last-of-type(-n+4)]:pb-6 max-md:[&>div:nth-last-of-type(-n+4)]:mb-8 max-md:[&>div:nth-of-type(-n+4):nth-of-type(n+1)]:rounded-t-3xl max-md:[&>div:nth-last-of-type(-n+4)]:rounded-b-3xl md:[&>div:nth-of-type(2)]:rounded-tl-3xl md:[&>div:nth-of-type(4)]:rounded-tr-3xl md:[&>div:nth-last-of-type(3)]:rounded-bl-3xl md:[&>div:nth-last-of-type(1)]:rounded-br-3xl [&>div]:bg-slate-700/20 [&>div:nth-of-type(4n+1)]:bg-transparent max-md:[&>div:nth-of-type(4n+5)]:hidden max-md:[&>div:nth-of-type(4n+2)]:order-1 max-md:[&>div:nth-of-type(4n+3)]:order-2 max-md:[&>div:nth-of-type(4n+4)]:order-3 max-md:md:[&>div:nth-of-type(n)]:mb-0 [&>div:nth-of-type(4n+3)]:relative [&>div:nth-of-type(4n+3)]:before:absolute [&>div:nth-of-type(4n+3)]:before:-inset-px [&>div:nth-of-type(4n+3)]:before:rounded-[inherit] [&>div:nth-of-type(4n+3)]:before:border-x-2 [&>div:nth-of-type(3)]:before:border-t-2 [&>div:nth-last-of-type(2)]:before:border-b-2 [&>div:nth-of-type(4n+3)]:before:border-purple-500 [&>div:nth-of-type(4n+3)]:before:-z-10 [&>div:nth-of-type(4n+3)]:before:pointer-events-none">
-      <!-- Pricing toggle -->
-      <div class="px-6 flex flex-col justify-end">
-        <div class="pb-5 md:border-b border-slate-800">
-          <!-- Toggle switch -->
-          <div class="max-md:text-center">
-            <div class="inline-flex items-center whitespace-nowrap">
-              <div class="text-sm text-slate-500 font-medium mr-2 md:max-lg:hidden">{{ $t('pricing.toggle.monthly') }}</div>
-              <div class="relative">
-                <input type="checkbox" id="toggle" class="peer sr-only" v-model="annual" />
-                <label for="toggle" class="relative flex h-6 w-11 cursor-pointer items-center rounded-full bg-slate-400 px-0.5 outline-slate-400 transition-colors before:h-5 before:w-5 before:rounded-full before:bg-white before:shadow-xs before:transition-transform before:duration-150 peer-checked:bg-purple-500 peer-checked:before:translate-x-full peer-focus-visible:outline peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gray-400 peer-focus-visible:peer-checked:outline-purple-500">
-                  <span class="sr-only">{{ $t('pricing.toggle.pay yearly') }}</span>
-                </label>
-              </div>
-              <div class="text-sm text-slate-500 font-medium ml-2">{{ $t('pricing.toggle.yearly') }}<span class="text-teal-500">(-20%)</span></div>
-            </div>
-          </div>
+    <p v-if="loadError" role="alert" class="mb-6 text-red-300">{{ t('webPackages.error') }} <button class="underline" @click="load">{{ t('webPackages.retry') }}</button></p>
+    <p v-else-if="!plans.length" role="status" class="text-slate-400">{{ t('webPackages.loading') }}</p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6 items-stretch">
+      <article v-for="plan in plans" :key="plan.code" :data-web-plan="plan.code" :class="plan.key === 'pro' ? 'border-purple-400 bg-purple-500/10 ring-1 ring-purple-400' : 'border-slate-700 bg-slate-900'" class="flex min-w-0 flex-col rounded-2xl border p-5 lg:p-7">
+        <h3 class="text-xl font-semibold uppercase tracking-wide text-purple-200">{{ planName(plan) }}</h3>
+        <p class="mt-5 mb-2"><strong class="text-4xl font-bold tracking-tight text-white">{{ money(tariff(plan).total_cents) }}</strong><span class="block mt-2 text-sm text-slate-300">{{ t('webPackages.per.' + period) }}</span></p>
+        <div class="mb-5 min-h-24 text-sm text-slate-400">
+          <template v-if="period === 'year'"><p>{{ t('webPackages.monthlyEquivalent', { price: money(tariff(plan).unit_price_cents) }) }}</p><p class="mt-2 text-teal-300">{{ t('webPackages.savingsAmount', { price: money(tariff(plan).savings_cents) }) }}</p><p class="mt-2">{{ t('webPackages.annualPayment') }}</p></template>
+          <p v-else>{{ t('webPackages.monthlyPayment') }}</p>
         </div>
-      </div>
-      <!-- Pro price -->
-      <div class="px-6 flex flex-col justify-end">
-        <div class="grow pb-4 mb-4 border-b border-slate-800">
-          <div class="text-base font-medium bg-clip-text text-transparent bg-linear-to-r from-purple-500 to-purple-200 pb-0.5">{{ $t('pricing.plans.pro.title') }}</div>
-          <div class="mb-1">
-            <span class="text-lg font-medium text-slate-500">€</span><span class="text-3xl font-bold text-slate-50">{{ annual ? '34' : '41' }}</span><span class="text-sm text-slate-600 font-medium">/{{ $t('pricing.plans.pro.mo') }}</span>
-          </div>
-          <div class="text-slate-500">{{ $t('pricing.plans.pro.label') }}</div>
+        <p class="mb-6 font-medium text-slate-200">{{ t('webPackages.plans.' + plan.key + '.description') }}</p>
+        <div class="mt-auto grid gap-3">
+          <button type="button" class="w-full whitespace-normal rounded-lg border border-slate-600 px-3 py-3 hover:bg-slate-800" @click="open(plan, 'details')">{{ t('webPackages.details') }}</button>
+          <button type="button" class="w-full whitespace-normal rounded-lg bg-purple-600 px-3 py-3 font-medium text-white hover:bg-purple-500" @click="open(plan, 'request')">{{ t('webPackages.request') }}</button>
         </div>
-        <div class="pb-4 border-b border-slate-800">
-           <router-link
-                    to="/services/saas" class="btn-sm text-slate-900 bg-linear-to-r from-white/80 via-white to-white/80 hover:bg-white w-full transition duration-150 ease-in-out group">
-            {{ $t('pricing.plans.pro.get_started') }}<span class="tracking-normal text-purple-500 group-hover:translate-x-0.5 transition-transform duration-150 ease-in-out ml-1">-&gt;</span>
-           </router-link>
-        </div>
-      </div>
-      <!-- Team price -->
-      <div class="px-6 flex flex-col justify-end">
-        <div class="grow pb-4 mb-4 border-b border-slate-800">
-          <div class="text-base font-medium bg-clip-text text-transparent bg-linear-to-r from-purple-500 to-purple-200 pb-0.5">{{ $t('pricing.plans.team.title') }}</div>
-          <div class="mb-1">
-            <span class="text-lg font-medium text-slate-500">€</span><span class="text-3xl font-bold text-slate-50">{{ annual ? '49' : '59' }}</span><span class="text-sm text-slate-600 font-medium">/{{ $t('pricing.plans.team.mo') }}</span>
-          </div>
-          <div class="text-slate-500">{{ $t('pricing.plans.team.label') }}</div>
-        </div>
-        <div class="pb-4 border-b border-slate-800">
-          <router-link
-                    to="/services/onlineshop" class="btn-sm text-white bg-purple-500 hover:bg-purple-600 w-full transition duration-150 ease-in-out group">
-            {{ $t('pricing.plans.team.get_started') }}<span class="tracking-normal text-purple-300 group-hover:translate-x-0.5 transition-transform duration-150 ease-in-out ml-1">-&gt;</span>
-          </router-link>
-        </div>
-      </div>
-      <!-- Enterprise price -->
-      <div class="px-6 flex flex-col justify-end">
-        <div class="grow pb-4 mb-4 border-b border-slate-800">
-          <div class="text-base font-medium bg-clip-text text-transparent bg-linear-to-r from-purple-500 to-purple-200 pb-0.5">{{ $t('pricing.plans.enterprise.title') }}</div>
-          <div class="mb-1">
-            <span class="text-lg font-medium text-slate-500">€</span><span class="text-3xl font-bold text-slate-50">{{ annual ? '79' : '95' }}</span><span class="text-sm text-slate-600 font-medium">/{{ $t('pricing.plans.enterprise.mo') }}</span>
-          </div>
-          <div class="text-slate-500">{{ $t('pricing.plans.enterprise.label') }}</div>
-        </div>
-        <div class="pb-4 border-b border-slate-800">
-          <router-link
-                    to="/services/onlineshop" class="btn-sm text-slate-900 bg-linear-to-r from-white/80 via-white to-white/80 hover:bg-white w-full transition duration-150 ease-in-out group">
-            {{ $t('pricing.plans.enterprise.get_started') }}<span class="tracking-normal text-purple-500 group-hover:translate-x-0.5 transition-transform duration-150 ease-in-out ml-1">-&gt;</span>
-          </router-link>
-        </div>
-      </div>
-      <!-- # Usage -->
-      <div class="px-6 flex flex-col justify-end">
-        <div class="py-2 text-slate-50 font-medium mt-4">{{ $t('pricing.plans.usage') }}</div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="py-2 text-slate-50 font-medium mt-4 md:hidden">{{ $t('pricing.plans.usage') }}</div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="py-2 text-slate-50 font-medium mt-4 md:hidden">{{ $t('pricing.plans.usage') }}</div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="py-2 text-slate-50 font-medium mt-4 md:hidden">{{ $t('pricing.plans.usage') }}</div>
-      </div>
-      <!-- Social Connections -->
-      <div class="px-6 flex flex-col justify-end">
-        <div class="py-2 text-slate-400 border-b border-slate-800">{{ $t('pricing.plans.social') }}</div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="flex items-center h-full border-b border-slate-800 py-2 text-slate-400">
-          <svg class="shrink-0 fill-purple-500 mr-3" xmlns="http://www.w3.org/2000/svg" width="12" height="9">
-            <path d="M10.28.28 3.989 6.575 1.695 4.28A1 1 0 0 0 .28 5.695l3 3a1 1 0 0 0 1.414 0l7-7A1 1 0 0 0 10.28.28Z" />
-          </svg>
-          <span>5<span class="md:hidden">{{ $t('pricing.plans.social') }}</span></span>
-        </div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="flex items-center h-full border-b border-slate-800 py-2 text-slate-400">
-          <svg class="shrink-0 fill-purple-500 mr-3" xmlns="http://www.w3.org/2000/svg" width="12" height="9">
-            <path d="M10.28.28 3.989 6.575 1.695 4.28A1 1 0 0 0 .28 5.695l3 3a1 1 0 0 0 1.414 0l7-7A1 1 0 0 0 10.28.28Z" />
-          </svg>
-          <span><span class="md:hidden">{{ $t('pricing.plans.social') }}</span></span>
-        </div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="flex items-center h-full border-b border-slate-800 py-2 text-slate-400">
-          <svg class="shrink-0 fill-purple-500 mr-3" xmlns="http://www.w3.org/2000/svg" width="12" height="9">
-            <path d="M10.28.28 3.989 6.575 1.695 4.28A1 1 0 0 0 .28 5.695l3 3a1 1 0 0 0 1.414 0l7-7A1 1 0 0 0 10.28.28Z" />
-          </svg>
-          <span><span class="md:hidden">{{ $t('pricing.plans.social') }}</span></span>
-        </div>
-      </div>
-      <!-- Custom Domains -->
-      <div class="px-6 flex flex-col justify-end">
-        <div class="py-2 text-slate-400 border-b border-slate-800">{{ $t('pricing.plans.custom') }}</div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="flex items-center h-full border-b border-slate-800 py-2 text-slate-400">
-          <svg class="shrink-0 fill-purple-500 mr-3" xmlns="http://www.w3.org/2000/svg" width="12" height="9">
-            <path d="M10.28.28 3.989 6.575 1.695 4.28A1 1 0 0 0 .28 5.695l3 3a1 1 0 0 0 1.414 0l7-7A1 1 0 0 0 10.28.28Z" />
-          </svg>
-          <span><span class="md:hidden">{{ $t('pricing.plans.custom') }}</span></span>
-        </div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="flex items-center h-full border-b border-slate-800 py-2 text-slate-400">
-          <svg class="shrink-0 fill-purple-500 mr-3" xmlns="http://www.w3.org/2000/svg" width="12" height="9">
-            <path d="M10.28.28 3.989 6.575 1.695 4.28A1 1 0 0 0 .28 5.695l3 3a1 1 0 0 0 1.414 0l7-7A1 1 0 0 0 10.28.28Z" />
-          </svg>
-          <span>{{ $t('pricing.plans.unlimited') }}<span class="md:hidden">{{ $t('pricing.plans.custom') }}</span></span>
-        </div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="flex items-center h-full border-b border-slate-800 py-2 text-slate-400">
-          <svg class="shrink-0 fill-purple-500 mr-3" xmlns="http://www.w3.org/2000/svg" width="12" height="9">
-            <path d="M10.28.28 3.989 6.575 1.695 4.28A1 1 0 0 0 .28 5.695l3 3a1 1 0 0 0 1.414 0l7-7A1 1 0 0 0 10.28.28Z" />
-          </svg>
-          <span>{{ $t('pricing.plans.unlimited') }}<span class="md:hidden">{{ $t('pricing.plans.custom') }}</span></span>
-        </div>
-      </div>
-      <!-- User Role Management -->
-      <div class="px-6 flex flex-col justify-end">
-        <div class="py-2 text-slate-400 border-b border-slate-800">{{ $t('pricing.plans.use_role') }}</div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="flex items-center h-full border-b border-slate-800 py-2 text-slate-400">
-          <svg class="shrink-0 fill-purple-500 mr-3" xmlns="http://www.w3.org/2000/svg" width="12" height="9">
-            <path d="M10.28.28 3.989 6.575 1.695 4.28A1 1 0 0 0 .28 5.695l3 3a1 1 0 0 0 1.414 0l7-7A1 1 0 0 0 10.28.28Z" />
-          </svg>
-          <span>{{ $t('pricing.plans.limited') }}<span class="md:hidden">{{ $t('pricing.plans.use_role') }}</span></span>
-        </div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="flex items-center h-full border-b border-slate-800 py-2 text-slate-400">
-          <svg class="shrink-0 fill-purple-500 mr-3" xmlns="http://www.w3.org/2000/svg" width="12" height="9">
-            <path d="M10.28.28 3.989 6.575 1.695 4.28A1 1 0 0 0 .28 5.695l3 3a1 1 0 0 0 1.414 0l7-7A1 1 0 0 0 10.28.28Z" />
-          </svg>
-          <span>{{ $t('pricing.plans.unlimited') }}<span class="md:hidden">{{ $t('pricing.plans.use_role') }}</span></span>
-        </div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="flex items-center h-full border-b border-slate-800 py-2 text-slate-400">
-          <svg class="shrink-0 fill-purple-500 mr-3" xmlns="http://www.w3.org/2000/svg" width="12" height="9">
-            <path d="M10.28.28 3.989 6.575 1.695 4.28A1 1 0 0 0 .28 5.695l3 3a1 1 0 0 0 1.414 0l7-7A1 1 0 0 0 10.28.28Z" />
-          </svg>
-          <span>{{ $t('pricing.plans.unlimited') }}<span class="md:hidden">{{ $t('pricing.plans.use_role') }}</span></span>
-        </div>
-      </div>
-      <!-- External Databases -->
-      <div class="px-6 flex flex-col justify-end">
-        <div class="py-2 text-slate-400 border-b border-slate-800">{{ $t('pricing.plans.external') }}</div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="flex items-center h-full border-b border-slate-800 py-2 text-slate-400">
-          <svg class="shrink-0 fill-purple-500 mr-3" xmlns="http://www.w3.org/2000/svg" width="12" height="9">
-            <path d="M10.28.28 3.989 6.575 1.695 4.28A1 1 0 0 0 .28 5.695l3 3a1 1 0 0 0 1.414 0l7-7A1 1 0 0 0 10.28.28Z" />
-          </svg>
-          <span> <span class="md:hidden">{{ $t('pricing.plans.external') }}</span></span>
-        </div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="flex items-center h-full border-b border-slate-800 py-2 text-slate-400">
-          <svg class="shrink-0 fill-purple-500 mr-3" xmlns="http://www.w3.org/2000/svg" width="12" height="9">
-            <path d="M10.28.28 3.989 6.575 1.695 4.28A1 1 0 0 0 .28 5.695l3 3a1 1 0 0 0 1.414 0l7-7A1 1 0 0 0 10.28.28Z" />
-          </svg>
-          <span> <span class="md:hidden">{{ $t('pricing.plans.external') }}</span></span>
-        </div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="flex items-center h-full border-b border-slate-800 py-2 text-slate-400">
-          <svg class="shrink-0 fill-purple-500 mr-3" xmlns="http://www.w3.org/2000/svg" width="12" height="9">
-            <path d="M10.28.28 3.989 6.575 1.695 4.28A1 1 0 0 0 .28 5.695l3 3a1 1 0 0 0 1.414 0l7-7A1 1 0 0 0 10.28.28Z" />
-          </svg>
-          <span>{{ $t('pricing.plans.unlimited') }}<span class="md:hidden">{{ $t('pricing.plans.external') }}</span></span>
-        </div>
-      </div>
-      <!-- # Features -->
-      <div class="px-6 flex flex-col justify-end">
-        <div class="py-2 text-slate-50 font-medium mt-4">{{ $t('pricing.plans.features') }}</div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="py-2 text-slate-50 font-medium mt-4 md:hidden">{{ $t('pricing.plans.features') }}</div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="py-2 text-slate-50 font-medium mt-4 md:hidden">{{ $t('pricing.plans.features') }}</div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="py-2 text-slate-50 font-medium mt-4 md:hidden">{{ $t('pricing.plans.features') }}</div>
-      </div>
-      <!-- Custom Connection -->
-      <div class="px-6 flex flex-col justify-end">
-        <div class="py-2 text-slate-400 border-b border-slate-800">{{ $t('pricing.plans.customs') }}</div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="flex items-center h-full border-b border-slate-800 py-2 text-slate-400">
-          <!-- <svg class="shrink-0 fill-purple-500 mr-3" xmlns="http://www.w3.org/2000/svg" width="12" height="9">
-            <path d="M10.28.28 3.989 6.575 1.695 4.28A1 1 0 0 0 .28 5.695l3 3a1 1 0 0 0 1.414 0l7-7A1 1 0 0 0 10.28.28Z" />
-          </svg> -->
-          <span><span class="md:hidden">{{ $t('pricing.plans.customs') }}</span></span>
-        </div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="flex items-center h-full border-b border-slate-800 py-2 text-slate-400">
-          <svg class="shrink-0 fill-purple-500 mr-3" xmlns="http://www.w3.org/2000/svg" width="12" height="9">
-            <path d="M10.28.28 3.989 6.575 1.695 4.28A1 1 0 0 0 .28 5.695l3 3a1 1 0 0 0 1.414 0l7-7A1 1 0 0 0 10.28.28Z" />
-          </svg>
-          <span><span class="md:hidden">{{ $t('pricing.plans.customs') }}</span></span>
-        </div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="flex items-center h-full border-b border-slate-800 py-2 text-slate-400">
-          <svg class="shrink-0 fill-purple-500 mr-3" xmlns="http://www.w3.org/2000/svg" width="12" height="9">
-            <path d="M10.28.28 3.989 6.575 1.695 4.28A1 1 0 0 0 .28 5.695l3 3a1 1 0 0 0 1.414 0l7-7A1 1 0 0 0 10.28.28Z" />
-          </svg>
-          <span><span class="md:hidden">{{ $t('pricing.plans.customs') }}</span></span>
-        </div>
-      </div>
-      <!-- Advanced Deployment Options -->
-      <div class="px-6 flex flex-col justify-end">
-        <div class="py-2 text-slate-400 border-b border-slate-800">{{ $t('pricing.plans.advance') }}</div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="flex items-center h-full border-b border-slate-800 py-2 text-slate-400">
-          <!-- <svg class="shrink-0 fill-purple-500 mr-3" xmlns="http://www.w3.org/2000/svg" width="12" height="9">
-            <path d="M10.28.28 3.989 6.575 1.695 4.28A1 1 0 0 0 .28 5.695l3 3a1 1 0 0 0 1.414 0l7-7A1 1 0 0 0 10.28.28Z" />
-          </svg> -->
-          <span><span class="md:hidden">{{ $t('pricing.plans.advance') }}</span></span>
-        </div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="flex items-center h-full border-b border-slate-800 py-2 text-slate-400">
-          <svg class="shrink-0 fill-purple-500 mr-3" xmlns="http://www.w3.org/2000/svg" width="12" height="9">
-            <path d="M10.28.28 3.989 6.575 1.695 4.28A1 1 0 0 0 .28 5.695l3 3a1 1 0 0 0 1.414 0l7-7A1 1 0 0 0 10.28.28Z" />
-          </svg>
-          <span><span class="md:hidden">{{ $t('pricing.plans.advance') }}</span></span>
-        </div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="flex items-center h-full border-b border-slate-800 py-2 text-slate-400">
-          <svg class="shrink-0 fill-purple-500 mr-3" xmlns="http://www.w3.org/2000/svg" width="12" height="9">
-            <path d="M10.28.28 3.989 6.575 1.695 4.28A1 1 0 0 0 .28 5.695l3 3a1 1 0 0 0 1.414 0l7-7A1 1 0 0 0 10.28.28Z" />
-          </svg>
-          <span><span class="md:hidden">{{ $t('pricing.plans.advance') }}</span></span>
-        </div>
-      </div>
-      <!-- Extra Add-ons -->
-      <div class="px-6 flex flex-col justify-end">
-        <div class="py-2 text-slate-400 border-b border-slate-800">{{ $t('pricing.plans.extra') }}</div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="flex items-center h-full border-b border-slate-800 py-2 text-slate-400">
-          <!-- <svg class="shrink-0 fill-purple-500 mr-3" xmlns="http://www.w3.org/2000/svg" width="12" height="9">
-            <path d="M10.28.28 3.989 6.575 1.695 4.28A1 1 0 0 0 .28 5.695l3 3a1 1 0 0 0 1.414 0l7-7A1 1 0 0 0 10.28.28Z" />
-          </svg> -->
-          <span><span class="md:hidden">{{ $t('pricing.plans.extra') }}</span></span>
-        </div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="flex items-center h-full border-b border-slate-800 py-2 text-slate-400">
-          <svg class="shrink-0 fill-purple-500 mr-3" xmlns="http://www.w3.org/2000/svg" width="12" height="9">
-            <path d="M10.28.28 3.989 6.575 1.695 4.28A1 1 0 0 0 .28 5.695l3 3a1 1 0 0 0 1.414 0l7-7A1 1 0 0 0 10.28.28Z" />
-          </svg>
-          <span><span class="md:hidden">{{ $t('pricing.plans.extra') }}</span></span>
-        </div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="flex items-center h-full border-b border-slate-800 py-2 text-slate-400">
-          <svg class="shrink-0 fill-purple-500 mr-3" xmlns="http://www.w3.org/2000/svg" width="12" height="9">
-            <path d="M10.28.28 3.989 6.575 1.695 4.28A1 1 0 0 0 .28 5.695l3 3a1 1 0 0 0 1.414 0l7-7A1 1 0 0 0 10.28.28Z" />
-          </svg>
-          <span><span class="md:hidden">{{ $t('pricing.plans.extra') }}</span></span>
-        </div>
-      </div>
-      <!-- Admin Roles -->
-      <div class="px-6 flex flex-col justify-end">
-        <div class="py-2 text-slate-400 border-b border-slate-800">{{ $t('pricing.plans.ad_roles') }}</div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="flex items-center border-b border-slate-800 py-2 text-slate-400 max-md:hidden">
-          <span><span class="md:hidden">{{ $t('pricing.plans.ad_roles') }}</span></span>
-        </div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="flex items-center border-b border-slate-800 py-2 text-slate-400 max-md:hidden">
-          <span><span class="md:hidden">{{ $t('pricing.plans.ad_roles') }}</span></span>
-        </div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="flex items-center h-full border-b border-slate-800 py-2 text-slate-400">
-          <svg class="shrink-0 fill-purple-500 mr-3" xmlns="http://www.w3.org/2000/svg" width="12" height="9">
-            <path d="M10.28.28 3.989 6.575 1.695 4.28A1 1 0 0 0 .28 5.695l3 3a1 1 0 0 0 1.414 0l7-7A1 1 0 0 0 10.28.28Z" />
-          </svg>
-          <span><span class="md:hidden">{{ $t('pricing.plans.ad_roles') }}</span></span>
-        </div>
-      </div>
-      <!-- Deploy and Monitor -->
-      <div class="px-6 flex flex-col justify-end">
-        <div class="py-2 text-slate-400 border-b border-slate-800">{{ $t('pricing.plans.deploy') }}</div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="flex items-center border-b border-slate-800 py-2 text-slate-400 max-md:hidden">
-          <svg class="shrink-0 fill-purple-500 mr-3" xmlns="http://www.w3.org/2000/svg" width="12" height="9">
-            <path d="M10.28.28 3.989 6.575 1.695 4.28A1 1 0 0 0 .28 5.695l3 3a1 1 0 0 0 1.414 0l7-7A1 1 0 0 0 10.28.28Z" />
-          </svg>
-          <span><span class="md:hidden">{{ $t('pricing.plans.deploy') }}</span></span>
-        </div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="flex items-center border-b border-slate-800 py-2 text-slate-400 max-md:hidden">
-          <svg class="shrink-0 fill-purple-500 mr-3" xmlns="http://www.w3.org/2000/svg" width="12" height="9">
-            <path d="M10.28.28 3.989 6.575 1.695 4.28A1 1 0 0 0 .28 5.695l3 3a1 1 0 0 0 1.414 0l7-7A1 1 0 0 0 10.28.28Z" />
-          </svg>
-          <span><span class="md:hidden">{{ $t('pricing.plans.deploy') }}</span></span>
-        </div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="flex items-center h-full border-b border-slate-800 py-2 text-slate-400">
-          <svg class="shrink-0 fill-purple-500 mr-3" xmlns="http://www.w3.org/2000/svg" width="12" height="9">
-            <path d="M10.28.28 3.989 6.575 1.695 4.28A1 1 0 0 0 .28 5.695l3 3a1 1 0 0 0 1.414 0l7-7A1 1 0 0 0 10.28.28Z" />
-          </svg>
-          <span><span class="md:hidden">{{ $t('pricing.plans.deploy') }}</span></span>
-        </div>
-      </div>
-      <!-- Enterprise Add-ons -->
-      <div class="px-6 flex flex-col justify-end">
-        <div class="py-2 text-slate-400 border-b border-slate-800">{{ $t('pricing.plans.enterprises') }}</div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="flex items-center border-b border-slate-800 py-2 text-slate-400 max-md:hidden">
-          <svg class="shrink-0 fill-purple-500 mr-3" xmlns="http://www.w3.org/2000/svg" width="12" height="9">
-            <path d="M10.28.28 3.989 6.575 1.695 4.28A1 1 0 0 0 .28 5.695l3 3a1 1 0 0 0 1.414 0l7-7A1 1 0 0 0 10.28.28Z" />
-          </svg>
-          <span>{{ $t('pricing.plans.spec') }}<span class="md:hidden">{{ $t('pricing.plans.enterprises') }}</span></span>
-        </div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="flex items-center border-b border-slate-800 py-2 text-slate-400 max-md:hidden">
-          <svg class="shrink-0 fill-purple-500 mr-3" xmlns="http://www.w3.org/2000/svg" width="12" height="9">
-            <path d="M10.28.28 3.989 6.575 1.695 4.28A1 1 0 0 0 .28 5.695l3 3a1 1 0 0 0 1.414 0l7-7A1 1 0 0 0 10.28.28Z" />
-          </svg>
-          <span>{{ $t('pricing.plans.spec') }}<span class="md:hidden">{{ $t('pricing.plans.enterprises') }}</span></span>
-        </div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="flex items-center h-full border-b border-slate-800 py-2 text-slate-400">
-          <svg class="shrink-0 fill-purple-500 mr-3" xmlns="http://www.w3.org/2000/svg" width="12" height="9">
-            <path d="M10.28.28 3.989 6.575 1.695 4.28A1 1 0 0 0 .28 5.695l3 3a1 1 0 0 0 1.414 0l7-7A1 1 0 0 0 10.28.28Z" />
-          </svg>
-          <span><span class="md:hidden">{{ $t('pricing.plans.enterprises') }}</span></span>
-        </div>
-      </div>
-      <!-- # Support -->
-      <div class="px-6 flex flex-col justify-end">
-        <div class="py-2 text-slate-50 font-medium mt-4">{{ $t('pricing.plans.support') }}</div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="py-2 text-slate-50 font-medium mt-4 hidden">{{ $t('pricing.plans.support') }}</div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="py-2 text-slate-50 font-medium mt-4 md:hidden">{{ $t('pricing.plans.support') }}</div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="py-2 text-slate-50 font-medium mt-4 md:hidden">{{ $t('pricing.plans.support') }}</div>
-      </div>
-      <!-- Premium Support -->
-      <div class="px-6 flex flex-col justify-end">
-        <div class="py-2 text-slate-400 border-b border-slate-800">{{ $t('pricing.plans.premium_supp') }}</div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="flex items-center border-b border-slate-800 py-2 text-slate-400 max-md:hidden">
-          <svg class="shrink-0 fill-purple-500 mr-3" xmlns="http://www.w3.org/2000/svg" width="12" height="9">
-            <path d="M10.28.28 3.989 6.575 1.695 4.28A1 1 0 0 0 .28 5.695l3 3a1 1 0 0 0 1.414 0l7-7A1 1 0 0 0 10.28.28Z" />
-          </svg>
-          <span>{{ $t('pricing.plans.spec') }}<span class="md:hidden">{{ $t('pricing.plans.premium_supp') }}</span></span>
-        </div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="flex items-center h-full border-b border-slate-800 py-2 text-slate-400">
-          <svg class="shrink-0 fill-purple-500 mr-3" xmlns="http://www.w3.org/2000/svg" width="12" height="9">
-            <path d="M10.28.28 3.989 6.575 1.695 4.28A1 1 0 0 0 .28 5.695l3 3a1 1 0 0 0 1.414 0l7-7A1 1 0 0 0 10.28.28Z" />
-          </svg>
-          <span>{{ $t('pricing.plans.spec') }}<span class="md:hidden">{{ $t('pricing.plans.premium_supp') }}</span></span>
-        </div>
-      </div>
-      <div class="px-6 flex flex-col justify-end">
-        <div class="flex items-center h-full border-b border-slate-800 py-2 text-slate-400">
-          <svg class="shrink-0 fill-purple-500 mr-3" xmlns="http://www.w3.org/2000/svg" width="12" height="9">
-            <path d="M10.28.28 3.989 6.575 1.695 4.28A1 1 0 0 0 .28 5.695l3 3a1 1 0 0 0 1.414 0l7-7A1 1 0 0 0 10.28.28Z" />
-          </svg>
-          <span><span class="md:hidden">{{ $t('pricing.plans.premium_supp') }}</span></span>
-        </div>
-      </div>
+      </article>
     </div>
+    <div v-if="plans.length" class="mt-10 overflow-hidden rounded-2xl border border-slate-700">
+      <table class="w-full table-fixed text-xs sm:text-sm">
+        <caption class="bg-slate-900 p-4 text-left text-lg font-semibold text-white">{{ t('webPackages.comparison') }}</caption>
+        <thead class="bg-slate-800 text-slate-100"><tr><th scope="col" class="w-[34%] p-2 sm:p-4 text-left">{{ t('webPackages.feature') }}</th><th v-for="plan in plans" :key="plan.code" scope="col" :class="plan.key === 'pro' ? 'text-purple-200' : ''" class="break-words p-2 sm:p-4">{{ planName(plan) }}</th></tr></thead>
+        <tbody><tr v-for="key in featureKeys" :key="key" class="border-t border-slate-800"><th scope="row" class="break-words p-2 sm:p-4 text-left font-medium text-slate-300">{{ t('webPackages.features.' + key) }}</th><td v-for="plan in plans" :key="plan.code" class="break-words p-2 sm:p-4 text-center text-slate-300" :class="plan.key === 'pro' ? 'bg-purple-500/5' : ''"><span v-if="plan.features[key] === 'included'" class="text-teal-300" role="img" :aria-label="t('webPackages.values.included')">✓</span><span v-else>{{ t('webPackages.values.' + plan.features[key]) }}</span></td></tr></tbody>
+      </table>
+    </div>
+    <WebPackageDialog v-if="selected" :title="t('webPackages.' + (mode === 'details' ? 'detailsTitle' : 'requestTitle'), { plan: planName(selected) })" :busy="sending" @close="selected = null">
+      <template v-if="mode === 'details'">
+        <p class="text-lg text-purple-200 mb-5">{{ t('webPackages.plans.' + selected.key + '.description') }}</p>
+        <h4 class="font-semibold mb-2">{{ t('webPackages.audience') }}</h4><p class="text-slate-300 mb-6">{{ t('webPackages.plans.' + selected.key + '.audience') }}</p>
+        <h4 class="font-semibold mb-3">{{ t('webPackages.included') }}</h4>
+        <ul class="list-disc pl-5 space-y-2 mb-6 text-slate-300"><li v-for="key in includedKeys(selected)" :key="key">{{ t('webPackages.features.' + key) }}<span v-if="!['included'].includes(selected.features[key])"> — {{ t('webPackages.values.' + selected.features[key]) }}</span></li></ul>
+        <h4 class="font-semibold mb-3">{{ t('webPackages.additional') }}</h4>
+        <ul v-if="additionalKeys(selected).length" class="list-disc pl-5 mb-6 space-y-2 text-slate-300"><li v-for="key in additionalKeys(selected)" :key="key">{{ t('webPackages.features.' + key) }}</li></ul><p v-else class="mb-6 text-slate-300">{{ t('webPackages.noListedExtras') }}</p>
+      </template>
+      <div v-if="!result" class="rounded-xl bg-slate-800 p-4 mb-5">
+        <label class="block text-sm font-medium">{{ t('webPackages.period') }}<select v-model="period" :disabled="sending" class="mt-2 w-full rounded-lg border-slate-600 bg-slate-900 text-white"><option value="month">{{ t('webPackages.periods.month') }}</option><option value="year">{{ t('webPackages.periods.year') }}</option></select></label>
+        <dl class="mt-4 space-y-3 text-sm"><div class="flex flex-wrap justify-between gap-2"><dt>{{ t('webPackages.months') }}</dt><dd>{{ tariff(selected).months }}</dd></div><div class="flex flex-wrap justify-between gap-2"><dt>{{ t('webPackages.unitPrice') }}</dt><dd>{{ money(tariff(selected).unit_price_cents) }}</dd></div><div v-if="period === 'year'" class="flex flex-wrap justify-between gap-2 text-teal-300"><dt>{{ t('webPackages.savings') }}</dt><dd>{{ money(tariff(selected).savings_cents) }}</dd></div><div class="border-t border-slate-600 pt-3"><dt>{{ t('webPackages.total') }}</dt><dd class="text-2xl font-bold text-white mt-2">{{ money(tariff(selected).total_cents) }}</dd></div></dl>
+        <p class="text-sm mt-4 text-slate-300">{{ t('webPackages.' + (period === 'year' ? 'annualPayment' : 'monthlyPayment')) }}</p>
+        <p class="text-xs mt-3 text-slate-400">{{ t('webPackages.rsdEquivalent') }}: {{ money(Math.round(tariff(selected).total_cents * rate), 'RSD') }} · 1 EUR = {{ rate }} RSD</p>
+      </div>
+      <button v-if="mode === 'details'" type="button" class="w-full rounded-lg bg-purple-600 py-3 px-4 font-semibold hover:bg-purple-500" @click="mode = 'request'; focusName()">{{ t('webPackages.request') }}</button>
+      <form v-else-if="!result" novalidate class="space-y-5" @submit.prevent="submit">
+        <p class="text-sm text-slate-400">{{ t('webPackages.payment') }}</p>
+        <label class="block text-sm">{{ t('webPackages.buyer') }}<input ref="nameInput" data-initial-focus v-model="form.name" required maxlength="255" autocomplete="organization" :aria-invalid="!!errors.name" :aria-describedby="errors.name ? 'web-error-name' : undefined" class="block mt-2 w-full rounded-lg border-slate-600 bg-slate-800 text-white" /><span v-if="errors.name" id="web-error-name" class="block mt-2 text-red-300" role="alert">{{ firstError(errors.name) }}</span></label>
+        <label class="block text-sm">{{ t('webPackages.email') }}<input v-model="form.email" required type="email" maxlength="255" autocomplete="email" :aria-invalid="!!errors.email" :aria-describedby="errors.email ? 'web-error-email' : undefined" class="block mt-2 w-full rounded-lg border-slate-600 bg-slate-800 text-white" /><span v-if="errors.email" id="web-error-email" class="block mt-2 text-red-300" role="alert">{{ firstError(errors.email) }}</span></label>
+        <label class="block text-sm">{{ t('webPackages.note') }}<textarea v-model="form.description" maxlength="1000" rows="3" :aria-invalid="!!errors.description" class="block mt-2 w-full rounded-lg border-slate-600 bg-slate-800 text-white" /><span v-if="errors.description" class="block mt-2 text-red-300" role="alert">{{ firstError(errors.description) }}</span></label>
+        <p v-for="field in ['package_code','period','locale']" :key="field" v-show="errors[field]" class="text-red-300 text-sm" role="alert">{{ firstError(errors[field]) }}</p>
+        <p v-if="submitError" class="text-red-300 text-sm" role="alert">{{ t('webPackages.error') }}</p>
+        <button type="submit" :disabled="sending" class="w-full whitespace-normal rounded-lg bg-purple-600 py-3 px-4 font-semibold disabled:opacity-50 hover:bg-purple-500">{{ sending ? t('webPackages.sending') : t('webPackages.request') }}</button>
+      </form>
+      <div v-else role="status" class="space-y-5">
+        <p>{{ t('webPackages.created') }}</p><p class="text-lg font-semibold">{{ result.invoice.software_snapshot.name }} · {{ t('webPackages.periods.' + result.invoice.software_snapshot.period) }}</p>
+        <p>{{ result.invoice.software_snapshot.months }} × {{ money(result.invoice.software_snapshot.unit_price_cents) }} = <strong>{{ money(result.invoice.software_snapshot.amount_minor) }}</strong></p>
+        <a ref="downloadLink" :href="result.pdf_url" target="_blank" rel="noopener" class="inline-block rounded-lg bg-purple-600 py-3 px-4 font-semibold hover:bg-purple-500">{{ t('webPackages.download') }}</a>
+      </div>
+    </WebPackageDialog>
   </div>
 </template>
-
-<script>
-import { ref } from 'vue'
-
-export default {
-  name: 'PricingTable',
-  setup() {
-
-    const annual = ref(true)
-
-    return {
-      annual,
-    }
-  },
+<script setup>
+import { ref, computed, onMounted, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
+import api from '@/api/http'
+import WebPackageDialog from './WebPackageDialog.vue'
+const { t, locale } = useI18n()
+const plans = ref([]), rate = ref(0), period = ref('year'), selected = ref(null), mode = ref('details')
+const loadError = ref(false), sending = ref(false), result = ref(null), errors = ref({}), submitError = ref(false), nameInput = ref(null), downloadLink = ref(null)
+const form = ref({ name: '', email: '', description: '' })
+const featureKeys = computed(() => Object.keys(plans.value[0]?.features || {}))
+const planName = plan => t('webPackages.plans.' + plan.key + '.name')
+const tariff = plan => plan.tariffs[period.value]
+const money = (value, currency = 'EUR') => new Intl.NumberFormat({ sr: 'sr-RS', en: 'en-GB', de: 'de-DE' }[locale.value] || 'sr-RS', { style: 'currency', currency, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value / 100)
+const includedKeys = plan => Object.keys(plan.features).filter(key => !['no', 'extra'].includes(plan.features[key]))
+const additionalKeys = plan => Object.keys(plan.features).filter(key => plan.features[key] === 'extra')
+const firstError = error => Array.isArray(error) ? error[0] : error
+async function load() {
+  loadError.value = false
+  try { const { data } = await api.get('/web-packages'); plans.value = data.plans; rate.value = data.exchange_rate } catch { loadError.value = true }
 }
+function open(plan, target) { selected.value = plan; mode.value = target; result.value = null; errors.value = {}; submitError.value = false; form.value = { name: '', email: '', description: '' }; if (target === 'request') focusName() }
+async function focusName() { await nextTick(); nameInput.value?.focus() }
+async function submit() {
+  if (sending.value) return
+  errors.value = {}; submitError.value = false
+  if (!form.value.name.trim()) errors.value.name = t('webPackages.validation.name')
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.value.email.trim())) errors.value.email = t('webPackages.validation.email')
+  if (Object.keys(errors.value).length) return
+  sending.value = true
+  try {
+    const { data } = await api.post('/web-invoice-request', { package_code: selected.value.code, period: period.value, name: form.value.name.trim(), email: form.value.email.trim(), description: form.value.description.trim() || null, locale: locale.value })
+    result.value = data; await nextTick(); downloadLink.value?.focus()
+  } catch (error) {
+    if (error.response?.status === 422) errors.value = error.response.data.errors || {}
+    else submitError.value = true
+  } finally { sending.value = false }
+}
+onMounted(load)
 </script>

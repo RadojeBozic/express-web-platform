@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Auth\Events\Registered;
 
 use App\Models\User;
+use App\Http\Requests\PublicRegistrationRequest;
 
 
 
@@ -24,35 +25,13 @@ class SpaAuthController extends Controller
 
 {
 
-    public function register(Request $request)
+    public function register(PublicRegistrationRequest $request)
 
     {
 
-        $rules = [
+        $v = $request->validated();
 
-            'name'      => ['required','string','max:255'],
-
-            'email'     => ['required','string','email','max:255','unique:users,email'],
-
-            'password'  => ['required','string','min:6'],
-
-            'referrer'  => ['nullable','string','max:50'],
-
-        ];
-
-        if ($request->has('password_confirmation')) {
-
-            $rules['password'][] = 'confirmed';
-
-        }
-
-
-
-        $v = $request->validate($rules);
-
-
-
-        $user = User::create([
+        $user = new User([
 
             'name'     => $v['name'],
 
@@ -63,6 +42,9 @@ class SpaAuthController extends Controller
         ]);
 
 
+
+        $user->role = User::DEFAULT_ROLE;
+        $user->save();
 
         event(new Registered($user));
 

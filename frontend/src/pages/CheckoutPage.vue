@@ -64,6 +64,7 @@
         <!-- Plaćanje / Faktura -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6">
           <button
+            v-if="stripeTesting"
             @click="handleStripeCheckout"
             class="bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 rounded disabled:opacity-50"
             :disabled="processing || totalAmount === 0"
@@ -113,7 +114,7 @@ import InvoiceModal from '@/partials/InvoiceModal.vue'
 
 import { useCart } from '@/utils/CartService'
 import { track, trackOnce } from '@/utils/analytics'
-import api from '@/api/http'
+const stripeTesting = import.meta.env.DEV
 
 const { t } = useI18n()
 
@@ -185,6 +186,7 @@ function closeInvoiceModal() {
 }
 
 async function handleStripeCheckout() {
+  if (!import.meta.env.DEV) return
   if (!totalAmount.value) {
     alert('❌ ' + (t('checkout.empty') || 'Korpa je prazna.'))
     return
@@ -193,13 +195,8 @@ async function handleStripeCheckout() {
 
   processing.value = true
   try {
-    const token = 'tok_visa' // Stripe test token
-    const res = await api.post('/stripe/checkout', {
-      amount: totalAmount.value,   // u centima
-      currency: 'eur',
-      description: 'ExpressWeb Checkout',
-      token
-    })
+    const { testCheckout } = await import('@/utils/stripeTesting')
+    const res = await testCheckout(totalAmount.value)
 
     alert('✅ ' + (t('checkout.paymentSuccess') || `Plaćanje uspešno: ${res?.data?.charge?.id || ''}`))
     track('Payment Success', { method: 'stripe', amount_cents: totalAmount.value })

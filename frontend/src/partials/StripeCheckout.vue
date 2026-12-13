@@ -21,6 +21,7 @@
 
 <script>
 import { loadStripe } from '@stripe/stripe-js'
+import api from '@/api/http'
 
 export default {
   name: 'StripeCheckout',
@@ -35,13 +36,21 @@ export default {
     }
   },
   async mounted() {
-    this.stripe = await loadStripe('pk_test_51RMGurIiKepfHWu2UAZx2ChE4J4euAdIABde4ErXiiVaFl8BbCraRXPGpgdkBlRUqxXkaQYesIZCvf0yyMcRrBdI003cqJ5BRq') 
+    if (!import.meta.env.DEV) return
+    const key = import.meta.env.VITE_STRIPE_TEST_PUBLISHABLE_KEY
+    if (!key?.startsWith('pk_test_')) {
+      this.error = 'Configure a Stripe test publishable key for local testing.'
+      return
+    }
+    this.stripe = await loadStripe(key)
+    if (!this.stripe) return
     this.elements = this.stripe.elements()
     this.card = this.elements.create('card')
     this.card.mount('#card-element')
   },
   methods: {
     async handleSubmit() {
+      if (!import.meta.env.DEV || !this.stripe || this.processing) return
       this.processing = true
       this.error = ''
       this.success = ''
@@ -55,24 +64,12 @@ export default {
       }
 
       try {
-        const res = await fetch('http://localhost:8080/api/stripe/checkout', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${localStorage.getItem('token')}`
-          },
-          body: JSON.stringify({
-            amount: 3000,
-            currency: 'eur',
-            description: 'Plaćanje Premium plana',
-            plan: 'premium',
-            token: token.id
-          })
+        const { data } = await api.post('/stripe/checkout', {
+          amount: 3000, currency: 'eur', description: 'Local Premium plan test',
+          plan: 'premium', token: token.id,
         })
 
-        const data = await res.json()
-
-        if (res.ok) {
+        if (data.success) {
           this.success = 'Plaćanje uspešno! ✅'
         } else {
           this.error = data.error || 'Greška pri naplati.'

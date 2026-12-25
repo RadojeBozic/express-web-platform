@@ -20,7 +20,8 @@
             <span v-if="chosen(group).offer === 'beta'" class="rounded-full bg-purple-500/15 px-2 py-1 text-xs text-purple-200">Beta</span>
           </div>
           <p class="font-bold tracking-tight mt-5 mb-2" :class="product === 'gbs' ? 'text-2xl' : 'text-3xl'">{{ price(chosen(group)) }}</p>
-          <label v-if="group.plans.length > 1" class="block text-sm text-slate-300 my-3">{{ t('pricingPage.period') }}
+          <p v-if="product === 'gbs' && chosen(group).name === 'Basic'" class="my-3 flex items-center text-sm text-slate-300 md:min-h-[4.5rem]">{{ t('software.gbsFreeForever') }}</p>
+          <label v-else-if="group.plans.length > 1" class="block text-sm text-slate-300 my-3">{{ t('pricingPage.period') }}
             <select v-model="choices[group.key]" class="block mt-2 w-full rounded-lg border-slate-600 bg-slate-800 text-white">
               <option v-for="plan in group.plans" :key="plan.code" :value="plan.code">{{ t('software.period.' + plan.period) }}</option>
             </select>

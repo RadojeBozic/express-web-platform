@@ -87,8 +87,12 @@ class SoftwarePackagesTest extends TestCase
         foreach ([
             'ekomplet-start-regular-monthly' => 149900,
             'ekomplet-start-beta-monthly' => 99900,
-            'gbs-basic-month' => 399000,
-            'gbs-basic-year' => 4070000,
+            'gbs-plus-month' => 399000,
+            'gbs-plus-year' => 4070000,
+            'gbs-pro-month' => 999000,
+            'gbs-pro-year' => 10190000,
+            'gbs-enterprise-month' => 1999000,
+            'gbs-enterprise-year' => 20390000,
         ] as $code => $amount) {
             $result = $this->postJson('/api/software-invoice-request', [
                 'name' => 'Test Company', 'email' => 'test@example.test', 'package_code' => $code,
@@ -117,6 +121,25 @@ class SoftwarePackagesTest extends TestCase
         }
     }
 
+    public function test_gbs_capacity_and_free_basic_for_both_periods(): void
+    {
+        $plans = collect($this->getJson('/api/software-packages')->assertOk()->json('packages'))->keyBy('code');
+        foreach (['month', 'year'] as $period) {
+            foreach (['Basic' => 1, 'Plus' => 5, 'Pro' => 10, 'Enterprise' => 20] as $name => $capacity) {
+                $plan = $plans['gbs-'.strtolower($name).'-'.$period];
+                $this->assertSame(['gbs', $name, $capacity, $period], [$plan['product'], $plan['name'], $plan['capacity'], $plan['period']]);
+                $this->assertSame($name === 'Basic' ? 'free' : 'regular', $plan['offer']);
+            }
+            $code = 'gbs-basic-'.$period;
+            $this->assertSame(0, $plans[$code]['amount_minor']);
+            $this->assertFalse($plans[$code]['billable']);
+            $this->postJson('/api/software-invoice-request', [
+                'package_code' => $code, 'name' => 'Test', 'email' => 'test@example.test', 'amount_minor' => 399000,
+            ])->assertUnprocessable()->assertJsonValidationErrors('package_code');
+        }
+        $this->assertSame(0, InvoiceRequest::count());
+    }
+
     public function test_unknown_and_custom_offers_cannot_create_documents(): void
     {
         foreach (['unknown', 'ekomplet-custom', 'gbs-custom'] as $code) {
@@ -128,13 +151,13 @@ class SoftwarePackagesTest extends TestCase
 
     public function test_validation_does_not_save_incomplete_requests(): void
     {
-        $this->postJson('/api/software-invoice-request', ['package_code' => 'gbs-basic-month'])->assertUnprocessable();
+        $this->postJson('/api/software-invoice-request', ['package_code' => 'gbs-plus-month'])->assertUnprocessable();
         $this->assertSame(0, InvoiceRequest::count());
     }
 
     public function test_software_price_snapshot_cannot_be_overwritten(): void
     {
-        $id = $this->postJson('/api/software-invoice-request', ['name' => 'Test', 'email' => 'test@example.test', 'package_code' => 'gbs-basic-month'])->assertCreated()->json('invoice.id');
+        $id = $this->postJson('/api/software-invoice-request', ['name' => 'Test', 'email' => 'test@example.test', 'package_code' => 'gbs-plus-month'])->assertCreated()->json('invoice.id');
         $invoice = InvoiceRequest::findOrFail($id);
         $invoice->total_cents = 1;
         $this->expectException(\LogicException::class);
@@ -143,7 +166,7 @@ class SoftwarePackagesTest extends TestCase
 
     public function test_admin_can_review_and_mark_paid_without_issuing_final_invoice_or_converting_currency(): void
     {
-        $id = $this->postJson('/api/software-invoice-request', ['name' => 'Test', 'email' => 'test@example.test', 'package_code' => 'gbs-basic-year'])->assertCreated()->json('invoice.id');
+        $id = $this->postJson('/api/software-invoice-request', ['name' => 'Test', 'email' => 'test@example.test', 'package_code' => 'gbs-plus-year'])->assertCreated()->json('invoice.id');
         $admin = new \App\Models\User;
         $admin->forceFill(['id' => 1, 'name' => 'Admin', 'email' => 'admin@example.test', 'role' => 'admin']);
         $this->actingAs($admin, 'sanctum');
@@ -158,7 +181,7 @@ class SoftwarePackagesTest extends TestCase
 
     public function test_non_admin_cannot_change_status(): void
     {
-        $id = $this->postJson('/api/software-invoice-request', ['name' => 'Test', 'email' => 'test@example.test', 'package_code' => 'gbs-basic-month'])->assertCreated()->json('invoice.id');
+        $id = $this->postJson('/api/software-invoice-request', ['name' => 'Test', 'email' => 'test@example.test', 'package_code' => 'gbs-plus-month'])->assertCreated()->json('invoice.id');
         $user = new \App\Models\User;
         $user->forceFill(['id' => 2, 'name' => 'User', 'email' => 'test@example.test', 'role' => 'user']);
         $this->actingAs($user, 'sanctum');

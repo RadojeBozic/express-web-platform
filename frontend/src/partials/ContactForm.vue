@@ -30,6 +30,10 @@
       </div>
 
       <!-- 📬 Kontakt forma -->
+      <div v-if="$route.query.product === 'gbs'" class="relative mx-auto max-w-xl pt-6 text-slate-300">
+        <p>GBS Platform · {{ $t('software.gbsNote') }}</p>
+        <a :href="gbsLinks.register" class="text-purple-300 underline">{{ $t('software.gbsStart') }} ↗</a>
+      </div>
       <div v-if="selectedProduct" class="mx-auto max-w-xl pt-6 text-slate-300" role="status">
         <h2 class="h3 mb-3 text-slate-100">{{ $t('products.formTitle') }}</h2>
         <p>{{ $t('products.selected') }}: <strong>{{ selectedProduct.name }}</strong></p>
@@ -78,7 +82,7 @@
 <script>
 import Particles from './Particles.vue'
 import api from '@/api/http'
-import { findProduct } from '../data/products'
+import { findProduct, gbsLinks } from '../data/products'
 
 export default {
   name: 'ContactForm',
@@ -92,7 +96,8 @@ export default {
     }
   },
   computed: {
-    selectedProduct() { return findProduct(this.$route.query.product) },
+    gbsLinks() { return gbsLinks },
+    selectedProduct() { return this.$route.query.product === 'agrobim' ? findProduct('agrobim') : undefined },
   },
   watch: {
     '$route.query.product'() { this.success = ''; this.error = '' },
